@@ -96,8 +96,52 @@
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
+        }
+
+        .header-profile-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(254, 240, 138, 0.15) 100%);
+            border: 1.5px solid var(--gold);
+            color: var(--gold-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+            white-space: nowrap;
+        }
+
+        .header-profile-btn:hover, .header-profile-btn:active {
+            background: var(--gold-gradient);
+            color: #070d1e;
+            transform: scale(0.97);
+        }
+
+        .top-profile-avatar-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #070d1e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 900;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+        }
+
+        .top-profile-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .icon-btn {
@@ -1094,11 +1138,16 @@
             </div>
         </div>
         <div class="header-actions">
-            <div class="live-indicator" id="topLiveIndicator" onclick="switchTab('live')">
+            <div class="live-indicator" id="topLiveIndicator" onclick="switchTab('live')" title="Direct">
                 <div class="live-dot" id="topLiveDot"></div>
                 <span id="topLiveText">DIRECT</span>
             </div>
-            <button class="icon-btn" onclick="switchTab('profile')" title="Mon Profil & Espace Pasteur" style="background:rgba(212,175,55,0.15); border:1px solid var(--gold);"><i class="fa-solid fa-user" style="color:var(--gold-light);"></i></button>
+            <button class="header-profile-btn" id="topHeaderProfileBtn" onclick="switchTab('profile')" title="Mon Profil & Espace Pasteur">
+                <div class="top-profile-avatar-circle" id="topAvatarMini">
+                    <i class="fa-solid fa-user" id="topHeaderUserIcon"></i>
+                </div>
+                <span id="topProfileBtnText">Profil</span>
+            </button>
         </div>
     </header>
 
@@ -2558,6 +2607,8 @@
         function updateProfileAvatarUI() {
             const avatarProfile = document.getElementById('userProfileAvatarDisplay');
             const avatarLive = document.getElementById('pastorAvatarLive');
+            const avatarMini = document.getElementById('topAvatarMini');
+            const topProfileText = document.getElementById('topProfileBtnText');
             const nameDisplay = document.getElementById('userProfileNameDisplay');
             const roleDisplay = document.getElementById('userProfileRole');
             const livePastorName = document.getElementById('livePastorName');
@@ -2571,12 +2622,18 @@
                 if (avatarLive) {
                     avatarLive.innerHTML = `<img src="${savedProfilePhoto}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
                 }
+                if (avatarMini) {
+                    avatarMini.innerHTML = `<img src="${savedProfilePhoto}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+                }
             } else {
                 if (avatarProfile) {
                     avatarProfile.innerHTML = `<i class="fa-solid fa-user"></i>`;
                 }
                 if (avatarLive) {
                     avatarLive.innerHTML = `<i class="fa-solid fa-dove"></i>`;
+                }
+                if (avatarMini) {
+                    avatarMini.innerHTML = `<i class="fa-solid fa-user"></i>`;
                 }
             }
 
@@ -2586,6 +2643,7 @@
                 if (nameDisplay) nameDisplay.innerHTML = `<span style="color:var(--gold-light);">${pastorName}</span>`;
                 if (roleDisplay) roleDisplay.innerText = "Ministère & Prédication de Réveil";
                 if (livePastorName) livePastorName.innerText = pastorName.toUpperCase();
+                if (topProfileText) topProfileText.innerText = "Pasteur";
             } else {
                 if (nameDisplay) nameDisplay.innerText = savedName || "Mon Profil Spirituel";
                 if (roleDisplay) roleDisplay.innerText = "Espace Fidèle & Disciple";
@@ -2593,6 +2651,7 @@
                     const currentPastorName = savedName ? (savedName.toLowerCase().startsWith('pasteur') ? savedName.toUpperCase() : "PASTEUR " + savedName.toUpperCase()) : "MINISTÈRE DE RÉVEIL & PRIÈRE";
                     livePastorName.innerText = currentPastorName;
                 }
+                if (topProfileText) topProfileText.innerText = "Profil";
             }
         }
 
