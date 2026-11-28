@@ -48,7 +48,7 @@
             top: 0;
             z-index: 100;
             border-bottom: 1px solid var(--border);
-            padding: 8px 12px;
+            padding: 8px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -59,25 +59,25 @@
         .logo-box {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
             min-width: 0;
             flex: 1 1 auto;
         }
 
         .logo-icon {
-            width: 34px;
-            height: 34px;
-            min-width: 34px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 9px;
             background: var(--gold-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #070d1e;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: 900;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
         }
 
         .logo-text {
@@ -86,9 +86,9 @@
         }
 
         .logo-text h1 {
-            font-size: 0.92rem;
+            font-size: clamp(0.75rem, 3.4vw, 0.88rem);
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 0px;
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -98,10 +98,10 @@
         }
 
         .logo-text p {
-            font-size: 0.60rem;
+            font-size: clamp(0.52rem, 2.3vw, 0.58rem);
             color: var(--blue-accent);
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             white-space: nowrap;
             line-height: 1.1;
             margin: 0;
@@ -1295,6 +1295,28 @@
                 </button>
             </div>
             
+            <!-- Option 0: Programmer le Prochain Rendez-vous de Prière -->
+            <div style="background:rgba(212,175,55,0.1); border:1.5px solid var(--gold); padding:12px; border-radius:12px; margin-bottom:12px;">
+                <h5 style="color:var(--gold-light); font-size:0.86rem; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-calendar-check" style="color:var(--gold);"></i> Fixer le Prochain Rendez-vous de Prière
+                </h5>
+                <p style="font-size:0.75rem; color:#cbd5e1; margin-bottom:8px;">
+                    Indiquez le jour et l'heure du prochain direct (affiché aux fidèles quand vous êtes hors-ligne) :
+                </p>
+                <div style="display:flex; gap:8px; margin-bottom:6px;">
+                    <input type="text" id="pastorScheduleInput" placeholder="Ex: Dimanche 06h00 ou Mercredi 19h00" style="flex:1; min-width:0; background:rgba(0,0,0,0.5); border:1px solid var(--border-light); padding:9px 12px; border-radius:8px; color:white; font-size:0.82rem; outline:none; box-sizing:border-box;">
+                    <button type="button" onclick="savePastorSchedule()" style="background:var(--gold-gradient); border:none; padding:9px 14px; border-radius:8px; font-weight:800; color:#070d1e; cursor:pointer; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">
+                        Enregistrer
+                    </button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem;">
+                    <span id="currentSavedScheduleLabel" style="color:var(--blue-accent); font-weight:600;"></span>
+                    <button type="button" onclick="clearPastorSchedule()" style="background:none; border:none; color:#fca5a5; font-size:0.72rem; cursor:pointer; text-decoration:underline;">
+                        Effacer
+                    </button>
+                </div>
+            </div>
+
             <!-- Option 1: Live Caméra Directe -->
             <div style="background:rgba(255,255,255,0.06); padding:12px; border-radius:12px; margin-bottom:12px;">
                 <h5 style="color:var(--gold-light); font-size:0.84rem; margin-bottom:4px;">
@@ -1782,8 +1804,51 @@
                 screenDot.classList.add('offline');
                 statusText.innerText = 'PASTEUR ACTUELLEMENT HORS-LIGNE';
                 avatar.classList.add('offline');
-                themeText.innerText = 'Prochain rendez-vous de prière : Dimanche 06h00';
+                const schedule = localStorage.getItem('kanguka_pastor_schedule') || '';
+                if (schedule) {
+                    themeText.innerText = `Prochain rendez-vous de prière : ${schedule}`;
+                } else {
+                    themeText.innerText = 'En attente de programmation par le Pasteur';
+                }
                 frameBox.style.display = 'none';
+            }
+        }
+
+        // PROGRAMMATION DU PROCHAIN RENDEZ-VOUS DE PRIÈRE PAR LE PASTEUR
+        let pastorSchedule = localStorage.getItem('kanguka_pastor_schedule') || '';
+
+        function savePastorSchedule() {
+            const input = document.getElementById('pastorScheduleInput');
+            const val = input ? input.value.trim() : '';
+            if (!val) {
+                showCustomAlert("Rendez-vous", "Veuillez préciser le jour et l'heure (ex: Dimanche 06h00 ou Mercredi 19h30).");
+                return;
+            }
+            pastorSchedule = val;
+            localStorage.setItem('kanguka_pastor_schedule', pastorSchedule);
+            updateLiveUI();
+            updatePastorScheduleUI();
+            showToast("Prochain rendez-vous de prière enregistré avec succès !");
+        }
+
+        function clearPastorSchedule() {
+            pastorSchedule = '';
+            localStorage.removeItem('kanguka_pastor_schedule');
+            const input = document.getElementById('pastorScheduleInput');
+            if (input) input.value = '';
+            updateLiveUI();
+            updatePastorScheduleUI();
+            showToast("Programmation du rendez-vous effacée.");
+        }
+
+        function updatePastorScheduleUI() {
+            const input = document.getElementById('pastorScheduleInput');
+            const label = document.getElementById('currentSavedScheduleLabel');
+            if (input && pastorSchedule) {
+                input.value = pastorSchedule;
+            }
+            if (label) {
+                label.innerText = pastorSchedule ? `Programmé : ${pastorSchedule}` : 'Aucun rendez-vous fixé.';
             }
         }
 
@@ -2793,6 +2858,7 @@
         updateDailyEpisodeUI();
         renderPastorLiveRequests();
         renderPastorConfidentialPrayers();
+        updatePastorScheduleUI();
         updateLiveUI();
     </script>
 
