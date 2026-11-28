@@ -1924,7 +1924,7 @@
             );
         }
 
-        // RENDER PRAYERS (CONFIDENTIAL TO USER & PASTOR)
+        // RENDER PRAYERS (CONFIDENTIAL TO USER & PASTOR - NOM & NUMÉRO SEULEMENT)
         function renderPrayers() {
             const wall = document.getElementById('myPrivatePrayersList');
             if (!wall) return;
@@ -1944,11 +1944,11 @@
                 <div class="prayer-card" id="pray-${item.id}" style="border-left:3px solid var(--gold); margin-bottom:12px;">
                     <div class="prayer-header">
                         <div>
-                            <strong style="color:var(--gold-light); font-size:0.88rem;">${item.author}</strong>
-                            <span style="font-size:0.7rem; background:rgba(16,185,129,0.15); color:#6ee7b7; padding:2px 8px; border-radius:10px; margin-left:6px; font-weight:700;">${item.status || 'Reçue par le Pasteur'}</span>
+                            <strong style="color:var(--gold-light); font-size:0.9rem;">${item.author}</strong>
+                            ${item.phone ? `<span style="font-size:0.75rem; color:var(--blue-accent); margin-left:8px; font-weight:600;"><i class="fa-solid fa-phone"></i> ${item.phone}</span>` : ''}
                         </div>
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:0.72rem; color:var(--text-muted);">${item.date}</span>
+                            <span style="font-size:0.7rem; background:rgba(16,185,129,0.15); color:#6ee7b7; padding:2px 8px; border-radius:10px; font-weight:700;">${item.status || 'Reçue par le Pasteur'}</span>
                             <button class="delete-btn-corner" onclick="deletePrayer('${item.id}')" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
@@ -1971,10 +1971,9 @@
             listEl.innerHTML = PRAYERS.map(item => `
                 <div style="background:rgba(0,0,0,0.4); border-left:3px solid var(--gold); border-radius:8px; padding:10px; margin-bottom:8px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <strong style="color:var(--gold-light); font-size:0.85rem;">${item.author}</strong>
-                        <span style="font-size:0.7rem; color:var(--text-muted);">${item.date}</span>
+                        <strong style="color:var(--gold-light); font-size:0.88rem;">${item.author}</strong>
+                        ${item.phone ? `<span style="font-size:0.8rem; color:var(--blue-accent); font-weight:700;"><i class="fa-solid fa-phone"></i> ${item.phone}</span>` : ''}
                     </div>
-                    ${item.phone ? `<p style="font-size:0.75rem; color:var(--blue-accent); margin-bottom:4px;"><i class="fa-solid fa-phone"></i> Contact : ${item.phone}</p>` : ''}
                     <p style="font-size:0.82rem; color:#f1f5f9; background:rgba(255,255,255,0.05); padding:8px; border-radius:6px; margin:6px 0;">« ${item.text} »</p>
                     <div style="display:flex; justify-content:flex-end; gap:8px;">
                         <button type="button" onclick="deletePrayer('${item.id}')" style="background:rgba(239,68,68,0.2); border:1px solid var(--red-live); color:#fca5a5; padding:3px 8px; border-radius:6px; font-size:0.72rem; cursor:pointer;">
