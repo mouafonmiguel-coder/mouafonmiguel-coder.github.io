@@ -1506,33 +1506,33 @@
             </div>
 
             <!-- SECTION NOM D'UTILISATEUR PERSONNALISÉ -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:18px; margin-bottom:18px;">
-                <h4 style="color:var(--gold-light); font-size:0.95rem; margin-bottom:4px;">
-                    <i class="fa-solid fa-id-badge" style="margin-right:6px;"></i> Mon Identité Spirituelle
+            <div style="background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:16px; margin-bottom:18px;">
+                <h4 style="color:var(--gold-light); font-size:0.95rem; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-id-badge" style="color:var(--gold);"></i> Mon Identité Spirituelle
                 </h4>
-                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
                     Enregistrez votre nom pour signer automatiquement vos témoignages et prières.
                 </p>
-                <div style="display:flex; gap:8px;">
-                    <input type="text" id="userSavedNameInput" placeholder="Votre Nom" style="flex:1; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:10px 14px; border-radius:10px; color:white; font-size:0.88rem; outline:none;">
-                    <button onclick="saveUserProfileName()" style="background:var(--gold-gradient); border:none; padding:10px 16px; border-radius:10px; font-weight:800; color:#070d1e; cursor:pointer; font-size:0.85rem;">
-                        Enregistrer
+                <div style="display:flex; gap:8px; align-items:stretch; width:100%;">
+                    <input type="text" id="userSavedNameInput" placeholder="Votre Nom (ex: Paul)" style="flex:1 1 0; min-width:0; width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:10px 12px; border-radius:10px; color:white; font-size:0.88rem; outline:none; box-sizing:border-box;">
+                    <button onclick="saveUserProfileName()" style="flex:0 0 auto; background:var(--gold-gradient); border:none; padding:10px 16px; border-radius:10px; font-weight:800; color:#070d1e; cursor:pointer; font-size:0.82rem; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                        <i class="fa-solid fa-check"></i> Enregistrer
                     </button>
                 </div>
             </div>
 
             <!-- SECTION CONNEXION PASTEUR SÉCURISÉE -->
-            <div id="pastorLoginSection" style="background:linear-gradient(135deg, #0e1a38 0%, #081024 100%); border:1.5px solid var(--gold); border-radius:16px; padding:18px; margin-bottom:18px;">
-                <h4 style="color:var(--gold-light); font-size:0.95rem; margin-bottom:4px;">
-                    <i class="fa-solid fa-key" style="margin-right:6px;"></i> Accès Réservé au Pasteur / Admin
+            <div id="pastorLoginSection" style="background:linear-gradient(135deg, #0e1a38 0%, #081024 100%); border:1.5px solid var(--gold); border-radius:16px; padding:16px; margin-bottom:18px;">
+                <h4 style="color:var(--gold-light); font-size:0.95rem; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-key" style="color:var(--gold);"></i> Accès Réservé au Pasteur / Admin
                 </h4>
-                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
                     Entrez votre code secret pour accéder au Studio de Diffusion et publier les émissions.
                 </p>
-                <div style="display:flex; gap:8px;">
-                    <input type="password" id="pastorPinInput" placeholder="Code PIN (ex: 7777)" style="flex:1; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:10px 14px; border-radius:10px; color:white; font-size:0.9rem; outline:none;">
-                    <button onclick="loginPastor()" style="background:var(--gold-gradient); border:none; padding:10px 18px; border-radius:10px; font-weight:800; color:#070d1e; cursor:pointer;">
-                        Valider
+                <div style="display:flex; gap:8px; align-items:stretch; width:100%;">
+                    <input type="password" id="pastorPinInput" placeholder="Code PIN (ex: 7777)" style="flex:1 1 0; min-width:0; width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:10px 12px; border-radius:10px; color:white; font-size:0.88rem; outline:none; box-sizing:border-box;">
+                    <button onclick="loginPastor()" style="flex:0 0 auto; background:var(--gold-gradient); border:none; padding:10px 18px; border-radius:10px; font-weight:800; color:#070d1e; cursor:pointer; font-size:0.82rem; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                        <i class="fa-solid fa-lock-open"></i> Valider
                     </button>
                 </div>
             </div>
