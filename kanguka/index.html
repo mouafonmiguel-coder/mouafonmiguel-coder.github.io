@@ -59,36 +59,40 @@
         .logo-box {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             cursor: pointer;
             min-width: 0;
             flex: 1 1 auto;
         }
 
         .logo-icon {
-            width: 32px;
-            height: 32px;
-            min-width: 32px;
-            border-radius: 9px;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 8px;
             background: var(--gold-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #070d1e;
-            font-size: 0.98rem;
+            font-size: 0.92rem;
             font-weight: 900;
             box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
+            flex-shrink: 0;
         }
 
         .logo-text {
             min-width: 0;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .logo-text h1 {
-            font-size: clamp(0.75rem, 3.4vw, 0.88rem);
+            font-size: clamp(0.72rem, 3.2vw, 0.85rem);
             font-weight: 900;
-            letter-spacing: 0px;
+            letter-spacing: -0.2px;
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -98,10 +102,10 @@
         }
 
         .logo-text p {
-            font-size: clamp(0.52rem, 2.3vw, 0.58rem);
+            font-size: clamp(0.50rem, 2.2vw, 0.56rem);
             color: var(--blue-accent);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             white-space: nowrap;
             line-height: 1.1;
             margin: 0;
@@ -109,7 +113,7 @@
 
         .header-actions {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             align-items: center;
             flex-shrink: 0;
         }
@@ -118,13 +122,13 @@
             background: rgba(212, 175, 55, 0.15);
             border: 1.5px solid var(--gold);
             color: var(--gold-light);
-            padding: 4px 10px;
+            padding: 4px 8px;
             border-radius: 20px;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             transition: all 0.2s;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -162,13 +166,13 @@
             background: rgba(239, 68, 68, 0.2);
             border: 1px solid var(--red-live);
             color: #fca5a5;
-            padding: 4px 8px;
+            padding: 4px 7px;
             border-radius: 20px;
-            font-size: 0.72rem;
+            font-size: 0.70rem;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             animation: pulse-live 1.8s infinite;
             flex-shrink: 0;
@@ -1256,13 +1260,6 @@
                     <iframe id="liveIframe" width="100%" height="200" style="border-radius:12px; border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             </div>
-
-            <div class="live-reactions-bar">
-                <button class="reaction-btn" onclick="sendReaction('Amen')">Amen</button>
-                <button class="reaction-btn" onclick="sendReaction('Feu')">Feu</button>
-                <button class="reaction-btn" onclick="sendReaction('Gloire')">Gloire</button>
-                <button class="reaction-btn" onclick="sendReaction('Foi')">Foi</button>
-            </div>
         </div>
 
         <!-- ACTIONS DE PRIÈRE EN DIRECT AVEC LE PASTEUR -->
@@ -1270,17 +1267,12 @@
             <h3 style="font-size:0.95rem; color:var(--gold-light); display:flex; align-items:center; gap:8px;">
                 <i class="fa-solid fa-hands-praying"></i> PRIÈRE EN DIRECT
             </h3>
-            <p style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">
-                Rejoignez le moment d'intercession pour recevoir la grâce et la paix de Dieu.
+            <p style="font-size:0.8rem; color:#cbd5e1; margin-top:4px; margin-bottom:12px;">
+                Rejoignez le moment d'intercession pour que le Pasteur prie pour vous en direct.
             </p>
-            <div class="live-prayer-cta">
-                <button class="btn-live-prayer" onclick="requestLiveIntercession()">
-                    <i class="fa-solid fa-hand"></i> Demander la Prière en Direct
-                </button>
-                <button class="btn-hand-screen" onclick="openBlessingModal()">
-                    <i class="fa-solid fa-hand-holding-heart"></i> Poser la main sur l'écran
-                </button>
-            </div>
+            <button class="btn-live-prayer" onclick="requestLiveIntercession()" style="width:100%; padding:14px; font-size:0.9rem;">
+                <i class="fa-solid fa-hand"></i> Demander la Prière en Direct
+            </button>
         </div>
 
         <!-- ESPACE RÉSERVÉ AU PASTEUR (INVISIBLE POUR LES FIDÈLES TANT QU'IL N'EST PAS CONNECTÉ) -->
@@ -2861,19 +2853,5 @@
         updatePastorScheduleUI();
         updateLiveUI();
     </script>
-
-    <!-- MODAL POSE DE MAIN / GUÉRISON EN DIRECT (CACHÉE PAR DÉFAUT) -->
-    <div id="modalBlessing" class="modal-blessing" style="display:none;" onclick="closeBlessingModal(event)">
-        <div class="hand-blessing-circle" onclick="receiveHealing(event)">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-        </div>
-        <h2 style="font-size: 1.4rem; color: var(--gold-light); margin-bottom: 8px;">PRIÈRE DE GUÉRISON & DÉLIVRANCE</h2>
-        <p style="font-size: 0.9rem; color: #cbd5e1; max-width: 320px; margin-bottom: 20px;">
-            Posez votre main sur le cercle doré ci-dessus avec foi pendant que le Pasteur prie pour vous en ce moment précis.
-        </p>
-        <button onclick="closeBlessingModalDirect()" style="background: rgba(255,255,255,0.15); border: 1px solid var(--border-light); color: white; padding: 10px 24px; border-radius: 50px; font-weight: 700; cursor: pointer;">
-            Fermer & Garder ma Bénédiction
-        </button>
-    </div>
 </body>
 </html>
