@@ -59,7 +59,7 @@
             min-height: 100vh;
         }
 
-        /* ================= TOP NAVBAR ================= */
+        /* ================= TOP NAVBAR (RESPONSIVE NO WRAP) ================= */
         .site-header {
             background: rgba(6, 18, 44, 0.98);
             backdrop-filter: blur(18px);
@@ -67,48 +67,54 @@
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid rgba(0, 210, 255, 0.22);
-            padding: 10px 14px;
+            padding: 8px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
+            gap: 6px;
         }
 
         .header-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
             min-width: 0;
+            flex-shrink: 1;
         }
 
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
             text-decoration: none;
             min-width: 0;
         }
 
         .logo-emblem {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #06122c;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 900;
-            box-shadow: 0 3px 12px rgba(0, 210, 255, 0.4);
+            box-shadow: 0 3px 10px rgba(0, 210, 255, 0.4);
             flex-shrink: 0;
         }
 
+        .logo-title {
+            min-width: 0;
+        }
+
         .logo-title h1 {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -116,11 +122,13 @@
         }
 
         .logo-title p {
-            font-size: 0.65rem;
+            font-size: 0.60rem;
             color: var(--gold-light);
             font-weight: 800;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.1px;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .nav-links-desktop {
@@ -152,7 +160,7 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -161,25 +169,25 @@
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 2px 4px;
+            padding: 2px 3px;
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .lang-btn {
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             font-weight: 800;
-            padding: 3px 7px;
-            border-radius: 14px;
+            padding: 3px 6px;
+            border-radius: 12px;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .lang-btn.active {
@@ -192,14 +200,14 @@
             background: var(--gold-gradient);
             color: #06122c;
             border: none;
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             white-space: nowrap;
             box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
             transition: transform 0.2s;
@@ -215,7 +223,7 @@
                         radial-gradient(circle at 10% 80%, rgba(0, 132, 255, 0.14) 0%, transparent 40%),
                         linear-gradient(135deg, #071738 0%, #030b1c 100%);
             border-bottom: 1px solid rgba(0, 210, 255, 0.2);
-            padding: 32px 18px 28px 18px;
+            padding: 30px 16px 26px 16px;
             position: relative;
             overflow: hidden;
         }
@@ -225,7 +233,7 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 24px;
+            gap: 22px;
             align-items: center;
         }
 
@@ -254,7 +262,7 @@
         }
 
         .hero-main-title {
-            font-size: 1.95rem;
+            font-size: 1.85rem;
             font-weight: 900;
             color: #ffffff;
             line-height: 1.2;
@@ -281,7 +289,7 @@
             align-items: center;
             font-size: 0.78rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 700;
         }
 
@@ -344,19 +352,20 @@
             background: var(--primary-gradient);
             color: #06122c !important;
             border: none;
-            padding: 10px 18px;
+            padding: 12px 20px;
             border-radius: 30px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 900;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
             transition: transform 0.2s;
             box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
             white-space: normal;
             text-align: center;
+            line-height: 1.3;
         }
 
         .btn-search-match:hover {
@@ -751,7 +760,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.82);
+            background: rgba(0, 0, 0, 0.84);
             backdrop-filter: blur(8px);
             z-index: 2000;
             display: none;
@@ -790,7 +799,7 @@
             font-size: 0.9rem;
         }
 
-        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICT 4 TABS, NO ADMIN) ================= */
+        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS) ================= */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -854,6 +863,8 @@
             z-index: 3000;
             display: none;
             animation: slideUp 0.3s ease;
+            text-align: center;
+            max-width: 90%;
         }
 
         @keyframes slideUp {
@@ -890,8 +901,8 @@
                 <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')" title="English Version">🇬🇧 EN</button>
             </div>
 
-            <!-- Header Login/Sign Up Button -->
-            <button class="btn-header-auth" id="authBtnHeader" onclick="openAuthModal()">
+            <!-- Header Login/Account Button -->
+            <button class="btn-header-auth" id="authBtnHeader" onclick="handleHeaderAuthClick()">
                 <i class="fa-solid fa-circle-user"></i> <span id="authBtnHeaderText" data-i18n="btn_login_signup">Connexion</span>
             </button>
         </div>
@@ -1023,34 +1034,56 @@
         </div>
     </main>
 
-    <!-- TAB 2: ANNUAIRE DES RÉPÉTITEURS -->
+    <!-- TAB 2: ANNUAIRE DES RÉPÉTITEURS (VERROUILLÉ SI NON CONNECTÉ) -->
     <main id="tab-tutors" class="tab-view app-container">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés (R.A.D)</span>
-            </h2>
-            <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
-        </div>
-
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px; margin-bottom:18px;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
-                <input type="text" id="dirKeywordInput" class="form-control-custom" placeholder="Nom, Matière ou Quartier..." oninput="applyDirectoryFilters()">
-                <select id="dirLevelSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
-                    <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
-                    <option value="Primaire">Primaire</option>
-                    <option value="Collège">Collège</option>
-                    <option value="Lycée">Lycée</option>
-                    <option value="Supérieur">Supérieur</option>
-                </select>
-                <select id="dirStatusSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
-                    <option value="" data-i18n="opt_all_tutors">Tous les Enseignants</option>
-                    <option value="certified" selected data-i18n="opt_certified_only">Badge Certifié Uniquement</option>
-                </select>
+        <!-- LOCKED STATE WHEN NOT LOGGED IN -->
+        <div id="tutorsLockedView" style="display:none; background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:32px 20px; text-align:center; max-width:540px; margin:20px auto;">
+            <div style="width:64px; height:64px; border-radius:50%; background:rgba(245, 158, 11, 0.18); color:var(--gold); font-size:2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; border:2px solid var(--gold);">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="locked_dir_title">Accès Réservé aux Membres R.A.D</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:8px auto 20px auto; max-width:440px;" data-i18n="locked_dir_desc">
+                Veuillez vous connecter ou créer un compte gratuit pour voir les fiches complètes des répétiteurs, leurs diplômes et leurs contacts WhatsApp.
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button class="btn-submit-certif" style="max-width:240px;" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="tab_login">Se Connecter (Login)</span>
+                </button>
+                <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.08); border:1.5px solid var(--border); color:white; padding:12px 20px; border-radius:14px; font-weight:800; font-size:0.88rem; cursor:pointer;">
+                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte</span>
+                </button>
             </div>
         </div>
 
-        <!-- LISTING GRID -->
-        <div class="tutors-grid" id="directoryTutorsGrid"></div>
+        <!-- UNLOCKED DIRECTORY VIEW (WHEN LOGGED IN) -->
+        <div id="tutorsUnlockedView">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés (R.A.D)</span>
+                </h2>
+                <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
+            </div>
+
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px; margin-bottom:18px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
+                    <input type="text" id="dirKeywordInput" class="form-control-custom" placeholder="Nom, Matière ou Quartier..." oninput="applyDirectoryFilters()">
+                    <select id="dirLevelSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
+                        <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
+                        <option value="Primaire">Primaire</option>
+                        <option value="Collège">Collège</option>
+                        <option value="Lycée">Lycée</option>
+                        <option value="Supérieur">Supérieur</option>
+                    </select>
+                    <select id="dirStatusSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
+                        <option value="" data-i18n="opt_all_tutors">Tous les Enseignants</option>
+                        <option value="certified" selected data-i18n="opt_certified_only">Badge Certifié Uniquement</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- LISTING GRID -->
+            <div class="tutors-grid" id="directoryTutorsGrid"></div>
+        </div>
     </main>
 
     <!-- TAB 3: DÉPÔT DE CERTIFICATION (SANS LE CHAMP PRÉSENTATION & AVEC BOUTON RESPONSIVE) -->
@@ -1153,7 +1186,7 @@
                 </div>
                 <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="t_portal_title">Espace Compte & Authentification</h2>
                 <p style="font-size:0.80rem; color:var(--text-muted); margin-top:4px;" data-i18n="t_portal_desc">
-                    Connectez-vous ou créez votre compte R.A.D pour suivre votre badge de certification et recevoir des cours.
+                    Connectez-vous ou créez votre compte R.A.D pour accéder aux répétiteurs et gérer votre profil.
                 </p>
             </div>
 
@@ -1200,31 +1233,36 @@
             </form>
         </div>
 
-        <!-- LOGGED IN VIEW (TEACHER DASHBOARD) -->
+        <!-- LOGGED IN VIEW (TEACHER OR PARENT DASHBOARD) -->
         <div id="teacherLoggedInState" style="display:none;">
             <div style="background:linear-gradient(135deg, #0e224d 0%, #06122c 100%); border:1.5px solid var(--primary); border-radius:var(--radius-xl); padding:18px; margin-bottom:16px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                     <div style="display:flex; gap:12px; align-items:center;">
-                        <div style="position:relative; width:68px; height:68px;">
-                            <img id="dashAvatarImg" src="icons/icon-192.png" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
+                        <div style="position:relative; width:64px; height:64px;">
+                            <img id="dashAvatarImg" src="icons/icon-192.png" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
                             <div id="dashVerifiedIcon" class="verified-badge-floating" style="display:none;"><i class="fa-solid fa-check"></i></div>
                         </div>
                         <div>
-                            <h2 style="font-size:1.1rem; color:white; font-weight:800;" id="dashTutorName">Professeur</h2>
-                            <p style="font-size:0.78rem; color:var(--gold-light); font-weight:700;" id="dashTutorDiploma">Diplôme</p>
+                            <h2 style="font-size:1.1rem; color:white; font-weight:800;" id="dashTutorName">Utilisateur</h2>
+                            <p style="font-size:0.78rem; color:var(--gold-light); font-weight:700;" id="dashTutorDiploma">Membre R.A.D</p>
                             <div id="dashBadgeStatusBox"></div>
                         </div>
                     </div>
-                    <button onclick="logoutTutor()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:20px; font-size:0.72rem; font-weight:700; cursor:pointer;">
-                        <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">Déconnexion</span>
-                    </button>
+                    <div style="display:flex; gap:6px;">
+                        <button onclick="switchTab('tutors')" style="background:var(--primary-gradient); color:#06122c; border:none; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:800; cursor:pointer;">
+                            <i class="fa-solid fa-chalkboard-user"></i> Voir les Répétiteurs
+                        </button>
+                        <button onclick="logoutUser()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:800; cursor:pointer;">
+                            <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">Déconnexion</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Booking Requests Received -->
+            <!-- Booking Requests / Activity -->
             <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:18px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <h3 style="font-size:1rem; color:white; font-weight:800;"><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="req_h3">Demandes de Cours Reçues</span></h3>
+                    <h3 style="font-size:1rem; color:white; font-weight:800;"><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="req_h3">Demandes de Cours & Réservations</span></h3>
                     <span id="dashRequestsBadgeCount" style="background:var(--gold); color:#06122c; padding:2px 8px; border-radius:12px; font-weight:800; font-size:0.72rem;">0</span>
                 </div>
                 <div id="dashBookingsContainer"></div>
@@ -1277,8 +1315,8 @@
 
             <div style="text-align:center; margin-bottom:14px;">
                 <div class="logo-emblem" style="margin:0 auto 6px auto;"><i class="fa-solid fa-user-graduate"></i></div>
-                <h3 style="font-size:1.1rem; color:white; font-weight:900;" id="authModalTitle">Connexion Enseignant</h3>
-                <p style="font-size:0.75rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à votre espace R.A.D</p>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" id="authModalTitle">Connexion R.A.D</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="authModalSubtitle">Connectez-vous pour débloquer l'annuaire des répétiteurs</p>
             </div>
 
             <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:14px;">
@@ -1477,7 +1515,7 @@
         </div>
     </div>
 
-    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS, AUCUN ADMIN) ================= -->
+    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS) ================= -->
     <nav class="bottom-nav">
         <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
             <i class="fa-solid fa-house"></i>
@@ -1500,7 +1538,7 @@
     <!-- ================= CORE JAVASCRIPT ================= -->
     <script>
         // ================= BILINGUAL TRANSLATION (FR / EN) =================
-        let currentLang = localStorage.getItem('rad_lang') || localStorage.getItem('repet_lang') || 'fr';
+        let currentLang = localStorage.getItem('rad_lang') || 'fr';
 
         const i18n = {
             fr: {
@@ -1540,7 +1578,7 @@
                 opt_certified_only: "Badge Certifié Uniquement",
                 certif_title: "Dépôt des Pièces de Certification R.A.D",
                 certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.",
-                lbl_name: "Nom complet de l'Enseignant *",
+                lbl_name: "Nom complet *",
                 lbl_phone: "Numéro Téléphone / WhatsApp *",
                 lbl_email: "Adresse E-mail *",
                 lbl_subjects: "Matières enseignées *",
@@ -1553,11 +1591,11 @@
                 up_diploma: "3. Diplôme Académique",
                 btn_submit_certif: "Soumettre mon Dossier pour Certification",
                 t_portal_title: "Espace Compte & Authentification",
-                t_portal_desc: "Connectez-vous ou créez votre compte R.A.D pour suivre votre badge de certification et recevoir des cours.",
+                t_portal_desc: "Connectez-vous ou créez votre compte R.A.D pour accéder aux répétiteurs et gérer votre profil.",
                 tab_login: "Se Connecter (Login)",
                 tab_signup: "Créer un Compte (Sign Up)",
                 btn_logout: "Déconnexion",
-                req_h3: "Demandes de Cours Reçues",
+                req_h3: "Demandes de Cours & Réservations",
                 lbl_password: "Mot de passe *",
                 btn_login_submit: "Valider & Se Connecter",
                 book_modal_h3: "Réserver un Cours à Domicile",
@@ -1573,7 +1611,9 @@
                 lbl_admin_pin: "Code PIN Secret *",
                 btn_enter_admin: "Déverrouiller le Dashboard",
                 admin_dash_title: "Dashboard Administrateur R.A.D — Contrôle & Gestion",
-                admin_dash_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille."
+                admin_dash_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.",
+                locked_dir_title: "Accès Réservé aux Membres R.A.D",
+                locked_dir_desc: "Veuillez vous connecter ou créer un compte gratuit pour voir les fiches complètes des répétiteurs, leurs diplômes et leurs contacts WhatsApp."
             },
             en: {
                 nav_home: "Home",
@@ -1612,7 +1652,7 @@
                 opt_certified_only: "Certified Badge Only",
                 certif_title: "R.A.D Tutor Certification Portal",
                 certif_subtitle: "Submit your genuine credentials (Profile picture, National ID / receipt, and Degrees). Once validated by admin, your Verified Badge is activated.",
-                lbl_name: "Teacher Full Name *",
+                lbl_name: "Full Name *",
                 lbl_phone: "Phone / WhatsApp Number *",
                 lbl_email: "Email Address *",
                 lbl_subjects: "Subjects Taught *",
@@ -1625,11 +1665,11 @@
                 up_diploma: "3. Academic Diploma",
                 btn_submit_certif: "Submit Documents for Certification",
                 t_portal_title: "Account & Authentication Portal",
-                t_portal_desc: "Sign in or create your R.A.D profile to track your certification badge and receive lesson requests.",
+                t_portal_desc: "Sign in or create your R.A.D profile to access tutors and manage your profile.",
                 tab_login: "Sign In (Login)",
                 tab_signup: "Register (Sign Up)",
                 btn_logout: "Sign Out",
-                req_h3: "Lesson Requests Received",
+                req_h3: "Lesson Requests & Bookings",
                 lbl_password: "Password *",
                 btn_login_submit: "Sign In Now",
                 book_modal_h3: "Book Home Tutoring Lessons",
@@ -1645,7 +1685,9 @@
                 lbl_admin_pin: "Secret PIN Code *",
                 btn_enter_admin: "Unlock Admin Dashboard",
                 admin_dash_title: "R.A.D Admin Dashboard — Control & Management",
-                admin_dash_desc: "Inspect IDs (National ID / receipt) and degrees, edit tutor info or delete profiles permanently."
+                admin_dash_desc: "Inspect IDs (National ID / receipt) and degrees, edit tutor info or delete profiles permanently.",
+                locked_dir_title: "R.A.D Members Only",
+                locked_dir_desc: "Please sign in or create a free account to view certified tutor profiles, degrees, and WhatsApp contacts."
             }
         };
 
@@ -1699,9 +1741,8 @@
             'Paul Ndongo', 'Prof. Michel', 'Dr. Jeanne', 'Ing. David', 'Mme Sandrine'
         ];
 
-        let rawStored = JSON.parse(localStorage.getItem('rad_tutors') || localStorage.getItem('repet_tutors') || '[]');
+        let rawStored = JSON.parse(localStorage.getItem('rad_tutors') || '[]');
         
-        // Strictly filter out any demo profiles
         let TUTORS = rawStored.filter(t => {
             if (!t || !t.name) return false;
             if (t.isDemo) return false;
@@ -1709,15 +1750,23 @@
         });
 
         localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
-        localStorage.removeItem('repet_tutors'); // Erase old key
 
-        let BOOKINGS = JSON.parse(localStorage.getItem('rad_bookings') || localStorage.getItem('repet_bookings') || '[]');
-        let currentTutor = JSON.parse(localStorage.getItem('rad_current_teacher') || localStorage.getItem('repet_current_teacher') || 'null');
+        let BOOKINGS = JSON.parse(localStorage.getItem('rad_bookings') || '[]');
+        let USERS = JSON.parse(localStorage.getItem('rad_users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('rad_current_user') || 'null');
+        let currentTutor = JSON.parse(localStorage.getItem('rad_current_teacher') || 'null');
         let isAdminLoggedIn = false;
+        let pendingSearch = null;
 
         function saveState() {
             localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
             localStorage.setItem('rad_bookings', JSON.stringify(BOOKINGS));
+            localStorage.setItem('rad_users', JSON.stringify(USERS));
+            if (currentUser) {
+                localStorage.setItem('rad_current_user', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('rad_current_user');
+            }
             if (currentTutor) {
                 localStorage.setItem('rad_current_teacher', JSON.stringify(currentTutor));
             } else {
@@ -1725,8 +1774,19 @@
             }
         }
 
-        // ================= NAVIGATION (4 STRICT PUBLIC TABS, NO ADMIN IN NAV) =================
+        function isUserAuthenticated() {
+            return (currentUser !== null || currentTutor !== null);
+        }
+
+        // ================= NAVIGATION (LOCKED TUTORS DIRECTORY UNLESS LOGGED IN) =================
         function switchTab(tabId) {
+            // Require login for tutors directory
+            if (tabId === 'tutors' && !isUserAuthenticated()) {
+                showToast(currentLang === 'fr' ? "🔒 Veuillez vous connecter pour accéder aux répétiteurs." : "🔒 Please sign in to access tutors directory.");
+                openAuthModal('login');
+                return;
+            }
+
             if (tabId === 'admin' && !isAdminLoggedIn) {
                 openAdminPinModal();
                 return;
@@ -1756,14 +1816,30 @@
             if (!toast) return;
             toast.innerText = msg;
             toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 3200);
+            setTimeout(() => { toast.style.display = 'none'; }, 3400);
         }
 
-        // ================= HERO MATCH SEARCH =================
+        function handleHeaderAuthClick() {
+            if (isUserAuthenticated()) {
+                switchTab('teacher');
+            } else {
+                openAuthModal('login');
+            }
+        }
+
+        // ================= HERO MATCH SEARCH (LOGIN REQUIRED) =================
         function handleHeroSearch() {
             const subj = document.getElementById('heroSubjectInput').value.trim();
             const level = document.getElementById('heroLevelSelect').value;
             const city = document.getElementById('heroCitySelect').value;
+
+            // If user is not logged in, prompt login before allowing access
+            if (!isUserAuthenticated()) {
+                pendingSearch = { subj, level, city };
+                showToast(currentLang === 'fr' ? "🔒 Veuillez vous connecter pour trouver votre répétiteur." : "🔒 Please sign in to find your tutor.");
+                openAuthModal('login');
+                return;
+            }
 
             document.getElementById('dirKeywordInput').value = subj || city;
             document.getElementById('dirLevelSelect').value = level;
@@ -1773,6 +1849,11 @@
 
         // ================= TUTORS DIRECTORY =================
         function applyDirectoryFilters() {
+            if (!isUserAuthenticated()) {
+                renderTutorsDirectory();
+                return;
+            }
+
             const kw = (document.getElementById('dirKeywordInput')?.value || '').toLowerCase().trim();
             const level = document.getElementById('dirLevelSelect')?.value || '';
             const status = document.getElementById('dirStatusSelect')?.value || '';
@@ -1792,6 +1873,18 @@
         }
 
         function renderTutorsDirectory() {
+            const lockedView = document.getElementById('tutorsLockedView');
+            const unlockedView = document.getElementById('tutorsUnlockedView');
+
+            if (!isUserAuthenticated()) {
+                if (lockedView) lockedView.style.display = 'block';
+                if (unlockedView) unlockedView.style.display = 'none';
+                return;
+            }
+
+            if (lockedView) lockedView.style.display = 'none';
+            if (unlockedView) unlockedView.style.display = 'block';
+
             applyDirectoryFilters();
         }
 
@@ -1804,7 +1897,7 @@
                     <div style="grid-column: 1 / -1; text-align:center; padding:35px 20px; background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
                         <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
                         <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
-                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Créez votre compte R.A.D, déposez vos pièces justificatives et obtenez votre Badge Officiel !' : 'Are you a home tutor? Create your R.A.D profile, upload your credentials and get your official certified badge!'}</p>
+                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Déposez vos pièces justificatives pour obtenir votre Badge Officiel !' : 'Are you a home tutor? Submit your credentials to get your official certified badge!'}</p>
                         <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="switchTab('certif')">
                             <i class="fa-solid fa-id-card-clip"></i> <span>${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}</span>
                         </button>
@@ -1928,6 +2021,7 @@
 
             TUTORS.unshift(newTeacher);
             currentTutor = newTeacher;
+            currentUser = { id: newTeacher.id, name: newTeacher.name, email: newTeacher.email, phone: newTeacher.phone, role: 'teacher' };
             saveState();
 
             showToast(currentLang === 'fr' ? "Dossier soumis avec succès ! L'administrateur va valider votre badge." : "Documents submitted! Admin will review and validate your badge.");
@@ -1966,8 +2060,8 @@
             document.getElementById('signupGroupFields').style.display = isLogin ? 'none' : 'block';
 
             document.getElementById('authModalTitle').innerText = isLogin 
-                ? (currentLang === 'fr' ? "Connexion Enseignant" : "Teacher Sign In")
-                : (currentLang === 'fr' ? "Créer un Compte Enseignant" : "Create Teacher Account");
+                ? (currentLang === 'fr' ? "Connexion R.A.D" : "R.A.D Sign In")
+                : (currentLang === 'fr' ? "Créer un Compte R.A.D" : "Create R.A.D Account");
 
             document.getElementById('authSubmitBtn').innerHTML = isLogin 
                 ? `<span>${currentLang === 'fr' ? 'Valider & Se Connecter' : 'Sign In Now'}</span>`
@@ -2015,50 +2109,80 @@
 
         function processAuthUser(mode, email, password, name, phone, fromModal) {
             if (mode === 'login') {
-                const found = TUTORS.find(t => t.email && t.email.toLowerCase() === email);
-                if (found) {
-                    currentTutor = found;
+                const foundTutor = TUTORS.find(t => t.email && t.email.toLowerCase() === email);
+                const foundUser = USERS.find(u => u.email && u.email.toLowerCase() === email);
+
+                if (foundTutor) {
+                    currentTutor = foundTutor;
+                    currentUser = { id: foundTutor.id, name: foundTutor.name, email: foundTutor.email, phone: foundTutor.phone, role: 'teacher' };
                     saveState();
                     if (fromModal) closeAuthModal();
                     showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
-                    switchTab('teacher');
+                    
+                    if (pendingSearch) {
+                        executePendingSearch();
+                    } else {
+                        switchTab('tutors');
+                    }
+                } else if (foundUser) {
+                    currentUser = foundUser;
+                    currentTutor = null;
+                    saveState();
+                    if (fromModal) closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Bienvenue ${currentUser.name} !` : `Welcome ${currentUser.name}!`);
+                    
+                    if (pendingSearch) {
+                        executePendingSearch();
+                    } else {
+                        switchTab('tutors');
+                    }
                 } else {
+                    // Create account on the fly or prompt sign up
                     showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez créer un compte (Sign Up)." : "Account not found. Please register first.");
                     if (fromModal) switchAuthTab('signup');
                     else switchDirectAuthTab('signup');
                 }
             } else {
-                const newT = {
-                    id: 'tut-' + Date.now(),
-                    name: name || 'Enseignant',
+                // Sign Up (Parent or User)
+                const newUser = {
+                    id: 'usr-' + Date.now(),
+                    name: name || 'Utilisateur',
                     email: email,
                     phone: phone || '+237 600 00 00 00',
-                    diplomaTitle: 'Licence Académique',
-                    university: 'Université',
-                    subjects: ['Mathématiques', 'Français'],
-                    levels: ['Collège', 'Lycée'],
-                    city: 'Douala',
-                    areas: 'Akwa, Bonamoussadi',
-                    rate: '3 500 FCFA / h',
-                    status: 'pending',
-                    badgeCode: null,
-                    photoUrl: 'icons/icon-192.png',
-                    cniDocUrl: '',
-                    diplomaDocUrl: ''
+                    role: 'parent'
                 };
-                TUTORS.unshift(newT);
-                currentTutor = newT;
+                USERS.unshift(newUser);
+                currentUser = newUser;
+                currentTutor = null;
                 saveState();
                 if (fromModal) closeAuthModal();
-                showToast(currentLang === 'fr' ? "Compte créé ! Veuillez déposer vos justificatifs." : "Account created! Please submit your certification docs.");
-                switchTab('certif');
+                showToast(currentLang === 'fr' ? "Compte créé avec succès ! Bienvenue sur R.A.D." : "Account created! Welcome to R.A.D.");
+                
+                if (pendingSearch) {
+                    executePendingSearch();
+                } else {
+                    switchTab('tutors');
+                }
             }
+
+            updateTeacherDashboard();
         }
 
-        function logoutTutor() {
+        function executePendingSearch() {
+            if (!pendingSearch) return;
+            document.getElementById('dirKeywordInput').value = pendingSearch.subj || pendingSearch.city || '';
+            document.getElementById('dirLevelSelect').value = pendingSearch.level || '';
+            pendingSearch = null;
+            switchTab('tutors');
+            applyDirectoryFilters();
+        }
+
+        function logoutUser() {
+            currentUser = null;
             currentTutor = null;
             saveState();
             updateTeacherDashboard();
+            switchTab('home');
             showToast(currentLang === 'fr' ? "Déconnecté avec succès." : "Signed out successfully.");
         }
 
@@ -2067,7 +2191,7 @@
             const inState = document.getElementById('teacherLoggedInState');
             const authText = document.getElementById('authBtnHeaderText');
 
-            if (!currentTutor) {
+            if (!isUserAuthenticated()) {
                 if (outState) outState.style.display = 'block';
                 if (inState) inState.style.display = 'none';
                 if (authText) authText.innerText = currentLang === 'fr' ? "Connexion" : "Sign In";
@@ -2076,27 +2200,37 @@
 
             if (outState) outState.style.display = 'none';
             if (inState) inState.style.display = 'block';
-            if (authText) authText.innerText = currentTutor.name.split(' ')[0] || "Compte";
 
-            document.getElementById('dashTutorName').innerText = currentTutor.name;
-            document.getElementById('dashTutorDiploma').innerText = currentTutor.diplomaTitle;
-            document.getElementById('dashAvatarImg').src = currentTutor.photoUrl || 'icons/icon-192.png';
+            const userDisplayName = (currentTutor ? currentTutor.name : (currentUser ? currentUser.name : "Membre"));
+            if (authText) authText.innerText = userDisplayName.split(' ')[0] || "Compte";
 
-            const isCert = currentTutor.status === 'certified';
+            document.getElementById('dashTutorName').innerText = userDisplayName;
+            document.getElementById('dashTutorDiploma').innerText = currentTutor ? currentTutor.diplomaTitle : (currentLang === 'fr' ? "Parent / Membre R.A.D" : "Parent / Member R.A.D");
+            document.getElementById('dashAvatarImg').src = (currentTutor && currentTutor.photoUrl) ? currentTutor.photoUrl : 'icons/icon-192.png';
+
+            const isCert = currentTutor && currentTutor.status === 'certified';
             document.getElementById('dashVerifiedIcon').style.display = isCert ? 'flex' : 'none';
 
             const statusBox = document.getElementById('dashBadgeStatusBox');
             if (statusBox) {
-                if (isCert) {
-                    statusBox.innerHTML = `
-                        <div class="verified-pill-label">
-                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié Actif' : 'Certified Badge Active'} (${currentTutor.badgeCode || 'CERT-RAD-2026'})
-                        </div>
-                    `;
+                if (currentTutor) {
+                    if (isCert) {
+                        statusBox.innerHTML = `
+                            <div class="verified-pill-label">
+                                <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié Actif' : 'Certified Badge Active'} (${currentTutor.badgeCode || 'CERT-RAD-2026'})
+                            </div>
+                        `;
+                    } else {
+                        statusBox.innerHTML = `
+                            <div class="verified-pill-label" style="background:rgba(245,158,11,0.2); border-color:var(--gold); color:var(--gold-light);">
+                                <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'Pièces en attente d\'audit par l\'administrateur' : 'Pending Admin Verification'}
+                            </div>
+                        `;
+                    }
                 } else {
                     statusBox.innerHTML = `
-                        <div class="verified-pill-label" style="background:rgba(245,158,11,0.2); border-color:var(--gold); color:var(--gold-light);">
-                            <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'Pièces en attente d\'audit par l\'administrateur' : 'Pending Admin Verification'}
+                        <div class="verified-pill-label" style="background:rgba(0,210,255,0.15); border-color:var(--primary); color:var(--primary);">
+                            <i class="fa-solid fa-circle-check"></i> ${currentLang === 'fr' ? 'Compte Membre Actif' : 'Active Member Account'}
                         </div>
                     `;
                 }
@@ -2110,13 +2244,19 @@
             const badgeCount = document.getElementById('dashRequestsBadgeCount');
             if (!listEl) return;
 
-            const myBookings = BOOKINGS.filter(b => b.teacherId === currentTutor?.id);
+            let myBookings = [];
+            if (currentTutor) {
+                myBookings = BOOKINGS.filter(b => b.teacherId === currentTutor.id);
+            } else if (currentUser) {
+                myBookings = BOOKINGS.filter(b => b.parentEmail === currentUser.email || b.parentPhone === currentUser.phone);
+            }
+
             if (badgeCount) badgeCount.innerText = myBookings.length;
 
             if (myBookings.length === 0) {
                 listEl.innerHTML = `
                     <p style="color:var(--text-muted); font-size:0.80rem; text-align:center; padding:16px;">
-                        ${currentLang === 'fr' ? 'Aucune demande reçue pour le moment. Vos réservations de cours apparaîtront ici.' : 'No bookings yet. Requests from parents will appear here.'}
+                        ${currentLang === 'fr' ? 'Aucune demande pour le moment. Vos réservations de cours apparaîtront ici.' : 'No bookings yet. Lesson requests will appear here.'}
                     </p>
                 `;
                 return;
@@ -2132,7 +2272,7 @@
                     <p style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${b.address} • Créneaux: ${b.prefDays}</p>
                     <div style="display:flex; justify-content:flex-end; margin-top:6px;">
                         <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur R.A.D.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 10px; border-radius:15px; font-size:0.72rem; text-decoration:none; font-weight:700;">
-                            <i class="fa-brands fa-whatsapp"></i> Répondre WhatsApp
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
                         </a>
                     </div>
                 </div>
@@ -2141,11 +2281,23 @@
 
         // ================= BOOKING MODAL =================
         function openBookingModal(teacherId) {
+            if (!isUserAuthenticated()) {
+                showToast(currentLang === 'fr' ? "Veuillez vous connecter pour réserver un cours." : "Please sign in to book a lesson.");
+                openAuthModal('login');
+                return;
+            }
+
             const t = TUTORS.find(tut => tut.id === teacherId);
             if (!t) return;
 
             document.getElementById('bookTutorId').value = t.id;
             document.getElementById('bookTutorTargetInfo').innerText = `${t.name} (${t.rate})`;
+            
+            if (currentUser) {
+                document.getElementById('bParentName').value = currentUser.name || '';
+                document.getElementById('bPhone').value = currentUser.phone || '';
+            }
+
             document.getElementById('modalBooking').style.display = 'flex';
         }
 
@@ -2172,10 +2324,11 @@
                 id: 'book-' + Date.now(),
                 teacherId: tutorId,
                 parentName: parentName,
+                parentPhone: phone,
+                parentEmail: currentUser ? currentUser.email : '',
                 studentClass: sClass,
                 subject: subject,
                 address: address,
-                parentPhone: phone,
                 prefDays: days,
                 date: new Date().toISOString().split('T')[0]
             };
@@ -2234,6 +2387,8 @@
             if (confirm(currentLang === 'fr' ? "Voulez-vous vraiment effacer tous les enseignants et réinitialiser la base de données à zéro ?" : "Do you really want to reset the database and clear all records?")) {
                 TUTORS = [];
                 BOOKINGS = [];
+                USERS = [];
+                currentUser = null;
                 currentTutor = null;
                 saveState();
                 renderAdminTable();
