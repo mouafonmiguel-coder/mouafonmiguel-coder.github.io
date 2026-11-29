@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#071124">
+    <title>REPET-PRO — Cours de Répétition & Enseignants Certifiés à Domicile</title>
+    
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #071124;
+            --bg-card: #0e1d38;
+            --bg-card-hover: #14284d;
+            --bg-card-light: #162c54;
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --gold: #f59e0b;
+            --gold-light: #fef08a;
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #fef08a 50%, #d97706 100%);
+            --green: #10b981;
+            --green-light: #6ee7b7;
+            --green-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            --red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(56, 189, 248, 0.2);
+            --border-gold: rgba(245, 158, 11, 0.35);
+            --border-light: rgba(255, 255, 255, 0.08);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 95px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+        .app-header {
+            background: rgba(7, 17, 36, 0.95);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #071124;
+            font-size: 1.2rem;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            flex-shrink: 0;
+        }
+
+        .logo-text h1 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+
+        .logo-text p {
+            font-size: 0.65rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+        }
+
+        .header-nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .desktop-nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .desktop-nav-link:hover, .desktop-nav-link.active {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Language Toggle */
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 3px 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #071124;
+        }
+
+        .auth-header-btn {
+            background: var(--gold-gradient);
+            color: #071124;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+            white-space: nowrap;
+        }
+
+        .auth-header-btn:hover {
+            transform: scale(0.98);
+        }
+
+        .admin-quick-btn {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ================= TABS & VIEWS ================= */
+        .tab-view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 16px;
+        }
+
+        .tab-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= HERO BANNER ================= */
+        .hero-section {
+            background: linear-gradient(135deg, #0e1d38 0%, #071124 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .hero-title span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 20px auto;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #071124;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Trust Stats Bar */
+        .trust-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .trust-stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .header-nav-desktop {
+                display: flex;
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.35rem;
+            color: var(--gold-light);
+            font-weight: 900;
+        }
+
+        .stat-card span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ================= SEARCH & FILTERS BAR ================= */
+        .search-filter-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .search-grid {
+                grid-template-columns: 1.5fr 1fr 1fr auto;
+            }
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(7, 17, 36, 0.6);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        select.form-control option {
+            background: #0e1d38;
+            color: white;
+        }
+
+        .search-btn {
+            background: var(--gold-gradient);
+            color: #071124;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 900;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Subject quick chips */
+        .chip-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0;
+            scrollbar-width: none;
+            margin-bottom: 18px;
+        }
+
+        .chip-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .subject-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .subject-chip:hover, .subject-chip.active {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ================= TUTOR CARD GRID ================= */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .tutors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .tutors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tutor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tutor-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            background: var(--bg-card-hover);
+        }
+
+        .tutor-top {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .tutor-avatar-wrapper {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+        }
+
+        .tutor-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--border);
+            background: #1e293b;
+        }
+
+        /* Official Certified Badge on Avatar */
+        .verified-badge-icon {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 24px;
+            height: 24px;
+            background: var(--green-gradient);
+            border: 2px solid #071124;
+            border-radius: 50%;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.5);
+            animation: pulse-badge 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .tutor-info h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tutor-diploma {
+            font-size: 0.78rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tutor-location {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Verified Pill Banner */
+        .verified-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: var(--green-light);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 0.70rem;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .unverified-pill {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+
+        .tutor-bio {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin: 8px 0 12px 0;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tutor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .subject-tag {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .level-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+        }
+
+        .tutor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 12px;
+            margin-top: auto;
+        }
+
+        .tutor-rate {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+
+        .tutor-rate span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .tutor-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-book-sm {
+            background: var(--gold-gradient);
+            color: #071124;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-wa-sm {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* ================= CERTIFICATION PROCESS VIEW ================= */
+        .certif-card-main {
+            background: var(--bg-card);
+            border: 1.5px solid var(--gold);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .steps-horizontal {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        @media (min-width: 640px) {
+            .steps-horizontal {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .step-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #071124;
+            font-weight: 900;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px auto;
+        }
+
+        .step-item h4 {
+            font-size: 0.82rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .step-item p {
+            font-size: 0.70rem;
+            color: var(--text-muted);
+        }
+
+        /* Upload Document Box */
+        .upload-field-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-field-card:hover {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .upload-preview-thumb {
+            max-height: 140px;
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        /* Official Badge Showcase Card */
+        .badge-showcase-box {
+            background: linear-gradient(135deg, #102a45 0%, #08172c 100%);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.25);
+            margin: 18px 0;
+        }
+
+        .badge-seal-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #071124;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+            border: 3px solid #ffffff;
+        }
+
+        /* ================= ADMIN VALIDATION BACKOFFICE ================= */
+        .admin-box-card {
+            background: linear-gradient(135deg, #122046 0%, #08122d 100%);
+            border: 2px solid var(--red);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .admin-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin-top: 10px;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .admin-table th {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-validate-sm {
+            background: var(--green-gradient);
+            color: #071124;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-reject-sm {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--red);
+            color: #fca5a5;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-view-doc-sm {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= MODALS & OVERLAYS ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.2s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .modal-close-btn:hover {
+            color: white;
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* ================= TOAST NOTIFICATION ================= */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-gradient);
+            color: #071124;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: none;
+            z-index: 6000;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* ================= BOTTOM NAVIGATION (MOBILE) ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(7, 17, 36, 0.98);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px 10px 4px;
+            z-index: 2000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .nav-item i {
+            font-size: 1.15rem;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="appToast" class="toast">Action effectuée avec succès !</div>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="app-header">
+        <div class="logo-box" onclick="switchTab('home')">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+                <h1>REPET-PRO</h1>
+                <p id="headerSubtitle">Répétiteurs Certifiés</p>
+            </div>
+        </div>
+
+        <nav class="header-nav-desktop">
+            <span class="desktop-nav-link active" id="desk-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Accueil</span></span>
+            <span class="desktop-nav-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Trouver un Prof</span></span>
+            <span class="desktop-nav-link" id="desk-certif" onclick="switchTab('certif')"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
+            <span class="desktop-nav-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-user-tie"></i> <span data-i18n="nav_teacher">Espace Enseignant</span></span>
+            <span class="desktop-nav-link" id="desk-admin" onclick="switchTab('admin')"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_admin">Admin</span></span>
+        </nav>
+
+        <div class="header-actions">
+            <!-- LANGUAGE TOGGLE -->
+            <div class="lang-switch">
+                <button class="lang-btn active" id="btnLangFr" onclick="setLanguage('fr')">FR</button>
+                <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <!-- LOGIN / SIGN UP BUTTON -->
+            <button class="auth-header-btn" id="authHeaderBtn" onclick="openAuthModal()">
+                <i class="fa-solid fa-circle-user"></i>
+                <span id="authHeaderBtnText" data-i18n="btn_login_signup">Connexion / Inscription</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= VIEW 1: HOME & PRESENTATION ================= -->
+    <main id="tab-home" class="tab-view active">
+        <!-- HERO BANNER -->
+        <section class="hero-section">
+            <div class="hero-badge-tag">
+                <i class="fa-solid fa-shield-check"></i> <span data-i18n="hero_badge">100% Enseignants Vérifiés & Diplômés</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-i18n="hero_title_1">Trouvez le Meilleur Répétiteur à Domicile</span><br>
+                <span data-i18n="hero_title_2">Certifié avec CNI & Diplômes Validés</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                Plateforme officielle de mise en relation entre parents et enseignants qualifiés pour cours de répétition à domicile. Chaque tuteur est rigoureusement audité par l'administration avant d'obtenir son badge officiel.
+            </p>
+
+            <div class="hero-cta-group">
+                <button class="btn-primary" onclick="switchTab('tutors')">
+                    <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btn_find_tutor">Trouver un Répétiteur</span>
+                </button>
+                <button class="btn-secondary" onclick="switchTab('certif')">
+                    <i class="fa-solid fa-award"></i> <span data-i18n="btn_become_certified">Devenir Enseignant Certifié</span>
+                </button>
+            </div>
+
+            <!-- TRUST STATS -->
+            <div class="trust-stats-grid">
+                <div class="stat-card">
+                    <strong id="statVerifiedCount">128+</strong>
+                    <span data-i18n="stat_tutors">Enseignants Certifiés</span>
+                </div>
+                <div class="stat-card">
+                    <strong>100%</strong>
+                    <span data-i18n="stat_verified">CNI & Diplômes Audités</span>
+                </div>
+                <div class="stat-card">
+                    <strong>98.5%</strong>
+                    <span data-i18n="stat_success">Taux de Réussite Scolaire</span>
+                </div>
+                <div class="stat-card">
+                    <strong>4.9 / 5</strong>
+                    <span data-i18n="stat_rating">Note Moyenne des Parents</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH BAR QUICK ACCESS -->
+        <section class="search-filter-box">
+            <h3 style="font-size:0.95rem; color:var(--gold-light); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="quick_search_title">Recherche Rapide de Cours à Domicile</span>
+            </h3>
+            <div class="search-grid">
+                <input type="text" id="quickSearchKeyword" class="form-control" placeholder="Matière ou Nom de l'enseignant..." oninput="applyFilters()">
+                <select id="quickSearchLevel" class="form-control" onchange="applyFilters()">
+                    <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
+                    <option value="Primaire" data-i18n="opt_primary">Primaire (SIL - CM2)</option>
+                    <option value="Collège" data-i18n="opt_college">Collège (6ème - 3ème)</option>
+                    <option value="Lycée" data-i18n="opt_lycee">Lycée (2nde - Tle)</option>
+                    <option value="Supérieur" data-i18n="opt_uni">Université / Supérieur</option>
+                </select>
+                <select id="quickSearchCity" class="form-control" onchange="applyFilters()">
+                    <option value="" data-i18n="opt_all_cities">Toutes les Villes</option>
+                    <option value="Douala">Douala (Akwa, Bonapriso, Bonamoussadi...)</option>
+                    <option value="Yaoundé">Yaoundé (Bastos, Biyem-Assi, Melen...)</option>
+                    <option value="Bafoussam">Bafoussam</option>
+                    <option value="Paris">Paris & Île-de-France</option>
+                    <option value="Autre">Autre Ville</option>
+                </select>
+                <button class="search-btn" onclick="switchTab('tutors')">
+                    <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btn_filter">Filtrer</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section style="margin-bottom: 24px;">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-circle-question" style="color:var(--primary);"></i> <span data-i18n="how_it_works_title">Comment fonctionne l'application ?</span></h2>
+            </div>
+            
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+                <!-- Card 1: For Parents -->
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px;">
+                    <div style="width:40px; height:40px; border-radius:10px; background:rgba(56, 189, 248, 0.15); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:12px;">
+                        <i class="fa-solid fa-family"></i>
+                    </div>
+                    <h3 style="font-size:1rem; color:white; margin-bottom:6px;" data-i18n="for_parents_title">Pour les Parents & Élèves</h3>
+                    <ul style="font-size:0.82rem; color:#cbd5e1; list-style:none; line-height:1.7;">
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--green); margin-right:6px;"></i> <span data-i18n="for_parents_1">Trouvez des professeurs qualifiés à proximité de chez vous.</span></li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--green); margin-right:6px;"></i> <span data-i18n="for_parents_2">Garantie 100% sécurité : CNI et diplômes vérifiés par l'admin.</span></li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--green); margin-right:6px;"></i> <span data-i18n="for_parents_3">Contact direct via WhatsApp & réservation instantanée.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: For Teachers -->
+                <div style="background:var(--bg-card); border:1px solid var(--border-gold); border-radius:var(--radius-lg); padding:18px;">
+                    <div style="width:40px; height:40px; border-radius:10px; background:rgba(245, 158, 11, 0.15); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:12px;">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 style="font-size:1rem; color:var(--gold-light); margin-bottom:6px;" data-i18n="for_teachers_title">Pour les Enseignants à Domicile</h3>
+                    <ul style="font-size:0.82rem; color:#cbd5e1; list-style:none; line-height:1.7;">
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--gold); margin-right:6px;"></i> <span data-i18n="for_teachers_1">Créez votre compte et téléchargez vos justificatifs (Photo, CNI, Diplômes).</span></li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--gold); margin-right:6px;"></i> <span data-i18n="for_teachers_2">Obtenez votre Badge Officiel Certifié & Vérifié après validation admin.</span></li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--gold); margin-right:6px;"></i> <span data-i18n="for_teachers_3">Recevez des demandes de cours régulières et boostez vos revenus.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED CERTIFIED TUTORS -->
+        <section>
+            <div class="section-header">
+                <h2><i class="fa-solid fa-star" style="color:var(--gold);"></i> <span data-i18n="featured_tutors_title">Répétiteurs Certifiés en Vedette</span></h2>
+                <span style="color:var(--primary); font-size:0.82rem; font-weight:700; cursor:pointer;" onclick="switchTab('tutors')"><span data-i18n="view_all">Tout voir</span> &rarr;</span>
+            </div>
+            <div class="tutors-grid" id="featuredTutorsGrid"></div>
+        </section>
+    </main>
+
+    <!-- ================= VIEW 2: TUTORS DIRECTORY ================= -->
+    <main id="tab-tutors" class="tab-view">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="directory_title">Annuaire des Répétiteurs Certifiés</span></h2>
+            <span id="tutorCountBadge" style="background:var(--primary); color:#071124; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
+        </div>
+
+        <!-- SUBJECT QUICK CHIPS -->
+        <div class="chip-scroll">
+            <div class="subject-chip active" onclick="filterBySubject('all', this)" data-i18n="chip_all">Toutes les Matières</div>
+            <div class="subject-chip" onclick="filterBySubject('Mathématiques', this)">Mathématiques</div>
+            <div class="subject-chip" onclick="filterBySubject('Physique-Chimie', this)">Physique-Chimie</div>
+            <div class="subject-chip" onclick="filterBySubject('Français', this)">Français & Littérature</div>
+            <div class="subject-chip" onclick="filterBySubject('Anglais', this)">Anglais / English</div>
+            <div class="subject-chip" onclick="filterBySubject('SVT', this)">SVT & Biologie</div>
+            <div class="subject-chip" onclick="filterBySubject('Informatique', this)">Informatique & Code</div>
+            <div class="subject-chip" onclick="filterBySubject('Économie', this)">Économie & Gestion</div>
+            <div class="subject-chip" onclick="filterBySubject('Philosophie', this)">Philosophie</div>
+        </div>
+
+        <!-- FULL SEARCH BAR -->
+        <div class="search-filter-box">
+            <div class="search-grid">
+                <input type="text" id="dirSearchKeyword" class="form-control" placeholder="Rechercher par nom, quartier..." oninput="applyFilters()">
+                <select id="dirSearchLevel" class="form-control" onchange="applyFilters()">
+                    <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
+                    <option value="Primaire">Primaire</option>
+                    <option value="Collège">Collège</option>
+                    <option value="Lycée">Lycée</option>
+                    <option value="Supérieur">Supérieur</option>
+                </select>
+                <select id="dirSearchCertifiedOnly" class="form-control" onchange="applyFilters()">
+                    <option value="" data-i18n="opt_all_status">Tous les Enseignants</option>
+                    <option value="certified" selected data-i18n="opt_certified_only">Badge Certifié Uniquement</option>
+                </select>
+                <button class="search-btn" onclick="applyFilters()">
+                    <i class="fa-solid fa-filter"></i> <span data-i18n="btn_apply_filter">Appliquer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LISTING GRID -->
+        <div class="tutors-grid" id="tutorsDirectoryGrid"></div>
+    </main>
+
+    <!-- ================= VIEW 3: TEACHER CERTIFICATION WORKFLOW ================= -->
+    <main id="tab-certif" class="tab-view">
+        <div class="certif-card-main">
+            <div style="text-align:center; margin-bottom:18px;">
+                <div class="badge-seal-large"><i class="fa-solid fa-award"></i></div>
+                <h2 style="font-size:1.45rem; color:white; font-weight:900;" data-i18n="certif_page_title">Espace Certification des Enseignants</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted); max-width:600px; margin:6px auto 0 auto;" data-i18n="certif_page_subtitle">
+                    Pour garantir la confiance des familles, chaque répétiteur doit obligatoirement fournir sa photo, sa CNI / Récépissé et ses diplômes authentiques. Dès validation par l'administrateur, votre Badge Officiel sera activé.
+                </p>
+            </div>
+
+            <!-- 4 STEPS INFOGRAPHIC -->
+            <div class="steps-horizontal">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4 data-i18n="step1_title">Identité</h4>
+                    <p data-i18n="step1_desc">Photo & CNI / Récépissé</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4 data-i18n="step2_title">Diplômes</h4>
+                    <p data-i18n="step2_desc">Licence, Master, DIPES...</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4 data-i18n="step3_title">Audit Admin</h4>
+                    <p data-i18n="step3_desc">Contrôle des pièces</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h4 data-i18n="step4_title">Badge Actif</h4>
+                    <p data-i18n="step4_desc">Profil certifié en ligne</p>
+                </div>
+            </div>
+
+            <!-- TEACHER CERTIFICATION SUBMISSION FORM -->
+            <div id="certificationFormContainer" style="background:rgba(0,0,0,0.3); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px; margin-top:20px;">
+                <h3 style="font-size:1rem; color:var(--gold-light); margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-file-arrow-up"></i> <span data-i18n="form_certif_heading">Dépôt de votre Dossier de Certification</span>
+                </h3>
+
+                <form id="teacherCertifForm" onsubmit="handleCertificationSubmit(event)">
+                    <!-- Nom & Email & Téléphone -->
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_fullname">Nom complet de l'Enseignant *</label>
+                            <input type="text" id="certifFullName" class="form-control" required placeholder="Ex: Prof. Michel Tchuente">
+                        </div>
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_phone">Numéro Téléphone / WhatsApp *</label>
+                            <input type="tel" id="certifPhone" class="form-control" required placeholder="+237 6XX XX XX XX">
+                        </div>
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                            <input type="email" id="certifEmail" class="form-control" required placeholder="professeur@gmail.com">
+                        </div>
+                    </div>
+
+                    <!-- Matières & Villes & Tarif -->
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_subjects">Matières enseignées *</label>
+                            <input type="text" id="certifSubjects" class="form-control" required placeholder="Ex: Mathématiques, Physique-Chimie">
+                        </div>
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_city_area">Ville & Quartiers desservis *</label>
+                            <input type="text" id="certifCityArea" class="form-control" required placeholder="Ex: Douala (Akwa, Bonapriso, Deido)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_hourly_rate">Tarif Horaire souhaité *</label>
+                            <input type="text" id="certifRate" class="form-control" required placeholder="Ex: 3 500 FCFA / h ou 20 € / h">
+                        </div>
+                    </div>
+
+                    <!-- Intitulé du Diplôme & Année -->
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_diploma_title">Diplôme le plus élevé *</label>
+                            <input type="text" id="certifDiplomaTitle" class="form-control" required placeholder="Ex: Master 2 en Mathématiques Pures / DIPES II">
+                        </div>
+                        <div>
+                            <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_university">Université / École d'obtention *</label>
+                            <input type="text" id="certifUniversity" class="form-control" required placeholder="Ex: Université de Yaoundé I / ENS">
+                        </div>
+                    </div>
+
+                    <!-- UPLOADS ZONE (PHOTO + CNI + DIPLOME) -->
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:16px;">
+                        
+                        <!-- 1. PHOTO DE PROFIL -->
+                        <div class="upload-field-card" onclick="document.getElementById('fileProfilePhoto').click()">
+                            <input type="file" id="fileProfilePhoto" accept="image/*" style="display:none;" onchange="handleFilePreview(event, 'previewProfilePhoto', 'nameProfilePhoto')">
+                            <i class="fa-solid fa-camera" style="font-size:1.8rem; color:var(--primary); margin-bottom:6px;"></i>
+                            <h4 style="font-size:0.85rem; color:white;" data-i18n="up_photo_title">1. Photo de Profil Professionnelle</h4>
+                            <p style="font-size:0.72rem; color:var(--text-muted);" id="nameProfilePhoto" data-i18n="up_photo_desc">Appuyez pour sélectionner votre photo nette</p>
+                            <img id="previewProfilePhoto" class="upload-preview-thumb" alt="Aperçu Photo">
+                        </div>
+
+                        <!-- 2. CNI OU RÉCÉPISSÉ -->
+                        <div class="upload-field-card" onclick="document.getElementById('fileCniDoc').click()">
+                            <input type="file" id="fileCniDoc" accept="image/*,application/pdf" style="display:none;" onchange="handleFilePreview(event, 'previewCniDoc', 'nameCniDoc')">
+                            <i class="fa-solid fa-id-card" style="font-size:1.8rem; color:var(--gold); margin-bottom:6px;"></i>
+                            <h4 style="font-size:0.85rem; color:white;" data-i18n="up_cni_title">2. CNI ou Récépissé d'Identité</h4>
+                            <p style="font-size:0.72rem; color:var(--text-muted);" id="nameCniDoc" data-i18n="up_cni_desc">Photo claire de la carte nationale d'identité</p>
+                            <img id="previewCniDoc" class="upload-preview-thumb" alt="Aperçu CNI">
+                        </div>
+
+                        <!-- 3. DIPLÔME ACADÉMIQUE -->
+                        <div class="upload-field-card" onclick="document.getElementById('fileDiplomaDoc').click()">
+                            <input type="file" id="fileDiplomaDoc" accept="image/*,application/pdf" style="display:none;" onchange="handleFilePreview(event, 'previewDiplomaDoc', 'nameDiplomaDoc')">
+                            <i class="fa-solid fa-graduation-cap" style="font-size:1.8rem; color:var(--green); margin-bottom:6px;"></i>
+                            <h4 style="font-size:0.85rem; color:white;" data-i18n="up_diploma_title">3. Diplôme ou Attestation</h4>
+                            <p style="font-size:0.72rem; color:var(--text-muted);" id="nameDiplomaDoc" data-i18n="up_diploma_desc">Scan ou photo de votre diplôme certifié</p>
+                            <img id="previewDiplomaDoc" class="upload-preview-thumb" alt="Aperçu Diplôme">
+                        </div>
+                    </div>
+
+                    <!-- BIO / DESCRIPTION -->
+                    <div style="margin-bottom:16px;">
+                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_bio">Présentation & Expérience pédagogique (Bio) *</label>
+                        <textarea id="certifBio" class="form-control" style="height:80px;" required placeholder="Expliquez votre méthode de travail, vos années d'expérience dans les répétitions à domicile et vos réussites..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:0.95rem;">
+                        <i class="fa-solid fa-shield-halved"></i> <span data-i18n="btn_submit_certif">Soumettre mon Dossier pour Certification</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= VIEW 4: TEACHER DASHBOARD ================= -->
+    <main id="tab-teacher" class="tab-view">
+        <div id="teacherNotLoggedInBox" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; text-align:center; margin-bottom:20px;">
+            <div style="font-size:2.5rem; color:var(--gold); margin-bottom:10px;"><i class="fa-solid fa-lock"></i></div>
+            <h2 style="font-size:1.25rem; color:white; font-weight:800;" data-i18n="t_login_title">Connexion à votre Espace Enseignant</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted); max-width:480px; margin:6px auto 16px auto;" data-i18n="t_login_desc">
+                Accédez à votre profil de répétiteur, suivez vos demandes de cours reçues des parents et gérez votre badge de certification.
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="btn_login_now">Se Connecter (Login)</span>
+                </button>
+                <button class="btn-secondary" onclick="openAuthModal('signup')">
+                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_signup_now">Créer un Compte (Sign Up)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LOGGED-IN TEACHER DASHBOARD VIEW -->
+        <div id="teacherLoggedInDashboard" style="display:none;">
+            <!-- Profile Overview Header Card -->
+            <div style="background:linear-gradient(135deg, #102142 0%, #081329 100%); border:1.5px solid var(--border); border-radius:var(--radius-lg); padding:20px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                    <div style="display:flex; gap:14px; align-items:center;">
+                        <div style="position:relative; width:75px; height:75px;">
+                            <img id="dashTeacherAvatar" src="icons/icon-192.png" style="width:75px; height:75px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
+                            <div id="dashVerifiedSeal" class="verified-badge-icon" style="display:none;"><i class="fa-solid fa-check"></i></div>
+                        </div>
+                        <div>
+                            <h2 style="font-size:1.15rem; color:white; font-weight:800;" id="dashTeacherName">Professeur</h2>
+                            <p style="font-size:0.8rem; color:var(--gold-light); font-weight:700;" id="dashTeacherDiploma">Diplôme en attente</p>
+                            <div id="dashStatusPillContainer"></div>
+                        </div>
+                    </div>
+                    <button onclick="logoutTeacher()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:700; cursor:pointer;">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">Déconnexion</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- OFFICIAL BADGE SHOWCASE (IF CERTIFIED) -->
+            <div id="dashOfficialBadgeBox" class="badge-showcase-box" style="display:none;">
+                <div class="badge-seal-large"><i class="fa-solid fa-shield-check"></i></div>
+                <h3 style="font-size:1.2rem; color:var(--gold-light); font-weight:900;" data-i18n="badge_active_title">BADGE OFFICIEL ENSEIGNANT CERTIFIÉ & VÉRIFIÉ</h3>
+                <p style="font-size:0.82rem; color:#e2e8f0; margin:6px 0 10px 0;" data-i18n="badge_active_desc">
+                    Votre identité, votre CNI et vos diplômes académiques ont été audités et validés par l'administration.
+                </p>
+                <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(0,0,0,0.4); border:1px solid var(--gold); padding:6px 16px; border-radius:20px; font-size:0.78rem; color:white; font-weight:800;">
+                    <i class="fa-solid fa-certificate" style="color:var(--gold);"></i> <span id="dashBadgeCode">ID: CERT-REPET-2026-001</span>
+                </div>
+            </div>
+
+            <!-- PARENT LESSON BOOKING REQUESTS -->
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; margin-bottom:18px;">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="bookings_received_title">Demandes de Cours à Domicile Reçues</span></h2>
+                    <span id="bookingRequestsCount" style="background:var(--gold); color:#071124; padding:2px 8px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
+                </div>
+                <div id="teacherRequestsList"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= VIEW 5: ADMIN VALIDATION BACKOFFICE ================= -->
+    <main id="tab-admin" class="tab-view">
+        <div class="admin-box-card">
+            <div class="admin-header-row">
+                <h2 style="font-size:1.2rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_panel_title">Espace Administrateur — Contrôle & Certification</span>
+                </h2>
+                <span style="font-size:0.75rem; background:rgba(239,68,68,0.2); color:#fca5a5; padding:3px 10px; border-radius:12px; font-weight:800;">Accès Sécurisé</span>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;" data-i18n="admin_panel_desc">
+                Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes des enseignants pour leur accorder le Badge de Répétiteur Certifié.
+            </p>
+
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="th_photo">Photo</th>
+                            <th data-i18n="th_name">Nom & Contact</th>
+                            <th data-i18n="th_diploma">Diplôme & Université</th>
+                            <th data-i18n="th_cni">CNI / Récépissé</th>
+                            <th data-i18n="th_status">Statut</th>
+                            <th data-i18n="th_actions">Décision Admin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTutorsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= MODAL: AUTHENTICATION (LOGIN / SIGN UP) ================= -->
+    <div id="modalAuth" class="modal-overlay" onclick="closeAuthModalOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:16px;">
+                <div class="logo-icon" style="margin:0 auto 8px auto;"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" id="authModalTitle">Connexion Enseignant</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à vos cours de répétition et votre certification</p>
+            </div>
+
+            <!-- Tab Switcher (Login vs Sign Up) -->
+            <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:16px;">
+                <button type="button" id="tabAuthLoginBtn" onclick="switchAuthMode('login')" style="flex:1; background:var(--gold-gradient); color:#071124; border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_login">
+                    Se Connecter (Login)
+                </button>
+                <button type="button" id="tabAuthSignupBtn" onclick="switchAuthMode('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_signup">
+                    Créer un Compte (Sign Up)
+                </button>
+            </div>
+
+            <!-- AUTH FORM -->
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <!-- Full Name (Only on Sign Up) -->
+                <div id="signupNameGroup" style="display:none; margin-bottom:10px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_fullname">Nom complet *</label>
+                    <input type="text" id="authNameInput" class="form-control" placeholder="Ex: Jean Paul Ndongo">
+                </div>
+
+                <!-- Phone (Only on Sign Up) -->
+                <div id="signupPhoneGroup" style="display:none; margin-bottom:10px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                    <input type="tel" id="authPhoneInput" class="form-control" placeholder="+237 6XX XX XX XX">
+                </div>
+
+                <!-- Email -->
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                    <input type="email" id="authEmailInput" class="form-control" required placeholder="nom@gmail.com">
+                </div>
+
+                <!-- Password -->
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_password">Mot de passe *</label>
+                    <input type="password" id="authPasswordInput" class="form-control" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" id="authSubmitBtn">
+                    <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: BOOK A HOME LESSON (POUR PARENTS) ================= -->
+    <div id="modalBooking" class="modal-overlay" onclick="closeBookingModalOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <h3 style="font-size:1.1rem; color:var(--gold-light); font-weight:900;" data-i18n="book_modal_title">Réserver un Cours à Domicile</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);" id="bookModalTeacherInfo">Avec l'enseignant sélectionné</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                <input type="hidden" id="bookTargetTeacherId">
+
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
+                    <input type="text" id="bookParentName" class="form-control" required placeholder="Ex: M. / Mme Kamga">
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                    <div>
+                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_student_class">Classe de l'élève *</label>
+                        <input type="text" id="bookStudentClass" class="form-control" required placeholder="Ex: Terminale C / 3ème">
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_subject_needed">Matière demandée *</label>
+                        <input type="text" id="bookSubject" class="form-control" required placeholder="Ex: Mathématiques">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_home_address">Quartier & Adresse du domicile *</label>
+                    <input type="text" id="bookAddress" class="form-control" required placeholder="Ex: Douala, Bonapriso (derrière la clinique)">
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_parent_phone">Téléphone / WhatsApp *</label>
+                        <input type="tel" id="bookParentPhone" class="form-control" required placeholder="+237 6XX XX XX XX">
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_pref_days">Jours & Heures souhaités *</label>
+                        <input type="text" id="bookPrefDays" class="form-control" required placeholder="Ex: Mercredi & Samedi 16h">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;">
+                    <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_send_booking">Confirmer & Transmettre la Demande</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ADMIN DOCUMENT INSPECTOR ================= -->
+    <div id="modalDocInspector" class="modal-overlay" onclick="closeDocInspectorOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeDocInspector()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <h3 style="font-size:1.1rem; color:var(--primary); font-weight:900;" data-i18n="doc_inspect_title">Inspection des Pièces de l'Enseignant</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);" id="inspectTeacherName">Nom</p>
+            </div>
+
+            <div id="inspectContentBox"></div>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE) ================= -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Accueil</span>
+        </div>
+        <div class="nav-item" id="nav-tutors" onclick="switchTab('tutors')">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span data-i18n="nav_tutors">Répétiteurs</span>
+        </div>
+        <div class="nav-item" id="nav-certif" onclick="switchTab('certif')">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <span data-i18n="nav_certif">Certification</span>
+        </div>
+        <div class="nav-item" id="nav-teacher" onclick="switchTab('teacher')">
+            <i class="fa-solid fa-user-tie"></i>
+            <span data-i18n="nav_teacher">Espace Prof</span>
+        </div>
+        <div class="nav-item" id="nav-admin" onclick="switchTab('admin')">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span data-i18n="nav_admin">Admin</span>
+        </div>
+    </nav>
+
+    <!-- ================= JAVASCRIPT APPLICATION CORE ================= -->
+    <script>
+        // ================= MULTILINGUAL (i18n) DICTIONARY =================
+        let currentLang = localStorage.getItem('repet_lang') || 'fr';
+
+        const i18n = {
+            fr: {
+                nav_home: "Accueil",
+                nav_tutors: "Trouver un Prof",
+                nav_certif: "Certification",
+                nav_teacher: "Espace Enseignant",
+                nav_admin: "Admin",
+                btn_login_signup: "Connexion / Inscription",
+                hero_badge: "100% Enseignants Vérifiés & Diplômés",
+                hero_title_1: "Trouvez le Meilleur Répétiteur à Domicile",
+                hero_title_2: "Certifié avec CNI & Diplômes Validés",
+                hero_subtitle: "Plateforme officielle de mise en relation entre parents et enseignants qualifiés pour cours de répétition à domicile. Chaque tuteur est rigoureusement audité par l'administration avant d'obtenir son badge officiel.",
+                btn_find_tutor: "Trouver un Répétiteur",
+                btn_become_certified: "Devenir Enseignant Certifié",
+                stat_tutors: "Enseignants Certifiés",
+                stat_verified: "CNI & Diplômes Audités",
+                stat_success: "Taux de Réussite Scolaire",
+                stat_rating: "Note Moyenne des Parents",
+                quick_search_title: "Recherche Rapide de Cours à Domicile",
+                opt_all_levels: "Tous les Niveaux",
+                opt_primary: "Primaire (SIL - CM2)",
+                opt_college: "Collège (6ème - 3ème)",
+                opt_lycee: "Lycée (2nde - Tle)",
+                opt_uni: "Université / Supérieur",
+                opt_all_cities: "Toutes les Villes",
+                btn_filter: "Filtrer",
+                how_it_works_title: "Comment fonctionne l'application ?",
+                for_parents_title: "Pour les Parents & Élèves",
+                for_parents_1: "Trouvez des professeurs qualifiés à proximité de chez vous.",
+                for_parents_2: "Garantie 100% sécurité : CNI et diplômes vérifiés par l'admin.",
+                for_parents_3: "Contact direct via WhatsApp & réservation instantanée.",
+                for_teachers_title: "Pour les Enseignants à Domicile",
+                for_teachers_1: "Créez votre compte et téléchargez vos justificatifs (Photo, CNI, Diplômes).",
+                for_teachers_2: "Obtenez votre Badge Officiel Certifié & Vérifié après validation admin.",
+                for_teachers_3: "Recevez des demandes de cours régulières et boostez vos revenus.",
+                featured_tutors_title: "Répétiteurs Certifiés en Vedette",
+                view_all: "Tout voir",
+                directory_title: "Annuaire des Répétiteurs Certifiés",
+                chip_all: "Toutes les Matières",
+                opt_all_status: "Tous les Enseignants",
+                opt_certified_only: "Badge Certifié Uniquement",
+                btn_apply_filter: "Appliquer",
+                certif_page_title: "Espace Certification des Enseignants",
+                certif_page_subtitle: "Pour garantir la confiance des familles, chaque répétiteur doit obligatoirement fournir sa photo, sa CNI / Récépissé et ses diplômes authentiques. Dès validation par l'administrateur, votre Badge Officiel sera activé.",
+                step1_title: "Identité",
+                step1_desc: "Photo & CNI / Récépissé",
+                step2_title: "Diplômes",
+                step2_desc: "Licence, Master, DIPES...",
+                step3_title: "Audit Admin",
+                step3_desc: "Contrôle des pièces",
+                step4_title: "Badge Actif",
+                step4_desc: "Profil certifié en ligne",
+                form_certif_heading: "Dépôt de votre Dossier de Certification",
+                lbl_fullname: "Nom complet de l'Enseignant *",
+                lbl_phone: "Numéro Téléphone / WhatsApp *",
+                lbl_email: "Adresse E-mail *",
+                lbl_subjects: "Matières enseignées *",
+                lbl_city_area: "Ville & Quartiers desservis *",
+                lbl_hourly_rate: "Tarif Horaire souhaité *",
+                lbl_diploma_title: "Diplôme le plus élevé *",
+                lbl_university: "Université / École d'obtention *",
+                up_photo_title: "1. Photo de Profil Professionnelle",
+                up_photo_desc: "Appuyez pour sélectionner votre photo nette",
+                up_cni_title: "2. CNI ou Récépissé d'Identité",
+                up_cni_desc: "Photo claire de la carte nationale d'identité",
+                up_diploma_title: "3. Diplôme ou Attestation",
+                up_diploma_desc: "Scan ou photo de votre diplôme certifié",
+                lbl_bio: "Présentation & Expérience pédagogique (Bio) *",
+                btn_submit_certif: "Soumettre mon Dossier pour Certification",
+                t_login_title: "Connexion à votre Espace Enseignant",
+                t_login_desc: "Accédez à votre profil de répétiteur, suivez vos demandes de cours reçues des parents et gérez votre badge de certification.",
+                btn_login_now: "Se Connecter (Login)",
+                btn_signup_now: "Créer un Compte (Sign Up)",
+                btn_logout: "Déconnexion",
+                badge_active_title: "BADGE OFFICIEL ENSEIGNANT CERTIFIÉ & VÉRIFIÉ",
+                badge_active_desc: "Votre identité, votre CNI et vos diplômes académiques ont été audités et validés par l'administration.",
+                bookings_received_title: "Demandes de Cours à Domicile Reçues",
+                admin_panel_title: "Espace Administrateur — Contrôle & Certification",
+                admin_panel_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes des enseignants pour leur accorder le Badge de Répétiteur Certifié.",
+                th_photo: "Photo",
+                th_name: "Nom & Contact",
+                th_diploma: "Diplôme & Université",
+                th_cni: "CNI / Récépissé",
+                th_status: "Statut",
+                th_actions: "Décision Admin",
+                tab_login: "Se Connecter (Login)",
+                tab_signup: "Créer un Compte (Sign Up)",
+                lbl_password: "Mot de passe *",
+                btn_login_submit: "Valider & Se Connecter",
+                book_modal_title: "Réserver un Cours à Domicile",
+                lbl_parent_name: "Nom du Parent / Responsable *",
+                lbl_student_class: "Classe de l'élève *",
+                lbl_subject_needed: "Matière demandée *",
+                lbl_home_address: "Quartier & Adresse du domicile *",
+                lbl_parent_phone: "Téléphone / WhatsApp *",
+                lbl_pref_days: "Jours & Heures souhaités *",
+                btn_send_booking: "Confirmer & Transmettre la Demande",
+                doc_inspect_title: "Inspection des Pièces de l'Enseignant"
+            },
+            en: {
+                nav_home: "Home",
+                nav_tutors: "Find a Tutor",
+                nav_certif: "Certification",
+                nav_teacher: "Tutor Portal",
+                nav_admin: "Admin",
+                btn_login_signup: "Login / Sign Up",
+                hero_badge: "100% Verified & Certified Tutors",
+                hero_title_1: "Find the Best Certified Home Tutor",
+                hero_title_2: "National ID & Degree Verified",
+                hero_subtitle: "Official platform connecting parents with vetted and certified home tutors. Every teacher is thoroughly verified by administration before receiving their official badge.",
+                btn_find_tutor: "Find a Tutor",
+                btn_become_certified: "Get Certified as a Tutor",
+                stat_tutors: "Certified Tutors",
+                stat_verified: "National ID & Degrees Audited",
+                stat_success: "Student Success Rate",
+                stat_rating: "Parent Rating",
+                quick_search_title: "Quick Home Lesson Search",
+                opt_all_levels: "All Levels",
+                opt_primary: "Primary School",
+                opt_college: "Middle School (Collège)",
+                opt_lycee: "High School (Lycée)",
+                opt_uni: "University / Higher Ed",
+                opt_all_cities: "All Cities",
+                btn_filter: "Filter",
+                how_it_works_title: "How does the platform work?",
+                for_parents_title: "For Parents & Students",
+                for_parents_1: "Find certified and qualified teachers near your home.",
+                for_parents_2: "100% safety guarantee: National ID and degrees verified by admin.",
+                for_parents_3: "Direct WhatsApp contact & instant home booking.",
+                for_teachers_title: "For Home Tutors",
+                for_teachers_1: "Create an account and upload credentials (Photo, National ID, Degrees).",
+                for_teachers_2: "Earn your Official Certified & Verified Badge upon admin approval.",
+                for_teachers_3: "Receive regular lesson bookings and boost your monthly income.",
+                featured_tutors_title: "Featured Certified Tutors",
+                view_all: "View all",
+                directory_title: "Directory of Certified Tutors",
+                chip_all: "All Subjects",
+                opt_all_status: "All Tutors",
+                opt_certified_only: "Certified Badge Only",
+                btn_apply_filter: "Apply Filters",
+                certif_page_title: "Tutor Certification Portal",
+                certif_page_subtitle: "To ensure maximum trust with families, every home tutor must provide a clear profile photo, National ID / receipt, and genuine diplomas. Your official badge is unlocked upon admin verification.",
+                step1_title: "Identity",
+                step1_desc: "Photo & National ID Card",
+                step2_title: "Degrees",
+                step2_desc: "Bachelor, Master, DIPES...",
+                step3_title: "Admin Audit",
+                step3_desc: "Document Review",
+                step4_title: "Active Badge",
+                step4_desc: "Live Certified Profile",
+                form_certif_heading: "Submit Your Certification Documents",
+                lbl_fullname: "Teacher Full Name *",
+                lbl_phone: "Phone / WhatsApp Number *",
+                lbl_email: "Email Address *",
+                lbl_subjects: "Subjects Taught *",
+                lbl_city_area: "City & Service Neighborhoods *",
+                lbl_hourly_rate: "Hourly Rate *",
+                lbl_diploma_title: "Highest Degree / Diploma *",
+                lbl_university: "University / Institution *",
+                up_photo_title: "1. Professional Profile Picture",
+                up_photo_desc: "Click to upload a clear face photo",
+                up_cni_title: "2. National ID Card / Receipt",
+                up_cni_desc: "Clear scan/photo of National ID card",
+                up_diploma_title: "3. Academic Diploma / Certificate",
+                up_diploma_desc: "Scan or photo of official degree",
+                lbl_bio: "Teaching Experience & Bio *",
+                btn_submit_certif: "Submit File for Certification",
+                t_login_title: "Login to Teacher Portal",
+                t_login_desc: "Access your tutor profile, manage home lesson booking requests from parents, and view your verification badge.",
+                btn_login_now: "Sign In (Login)",
+                btn_signup_now: "Create Account (Sign Up)",
+                btn_logout: "Sign Out",
+                badge_active_title: "OFFICIAL CERTIFIED & VERIFIED TUTOR BADGE",
+                badge_active_desc: "Your identity, National ID card, and academic degrees have been audited and officially approved by administration.",
+                bookings_received_title: "Home Lesson Booking Requests Received",
+                admin_panel_title: "Admin Backoffice — Verification & Certification",
+                admin_panel_desc: "Inspect teachers' National ID cards and academic diplomas to grant or reject Certified Tutor Badges.",
+                th_photo: "Photo",
+                th_name: "Name & Contact",
+                th_diploma: "Degree & School",
+                th_cni: "National ID",
+                th_status: "Status",
+                th_actions: "Admin Decision",
+                tab_login: "Sign In (Login)",
+                tab_signup: "Register (Sign Up)",
+                lbl_password: "Password *",
+                btn_login_submit: "Submit & Login",
+                book_modal_title: "Book a Home Tutoring Lesson",
+                lbl_parent_name: "Parent / Guardian Name *",
+                lbl_student_class: "Student Class / Level *",
+                lbl_subject_needed: "Subject Needed *",
+                lbl_home_address: "Neighborhood & Home Address *",
+                lbl_parent_phone: "Phone / WhatsApp Number *",
+                lbl_pref_days: "Preferred Days & Times *",
+                btn_send_booking: "Confirm & Send Home Lesson Request",
+                doc_inspect_title: "Inspect Teacher Credentials"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('repet_lang', lang);
+            document.getElementById('btnLangFr').classList.toggle('active', lang === 'fr');
+            document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.innerText = i18n[lang][key];
+                }
+            });
+
+            const sub = document.getElementById('headerSubtitle');
+            if (sub) sub.innerText = lang === 'fr' ? "Répétiteurs Certifiés" : "Certified Home Tutors";
+
+            renderTutors();
+            renderAdminTable();
+        }
+
+        // ================= DATABASE / INITIAL STATE =================
+        const DEFAULT_TUTORS = [
+            {
+                id: 'tut-1',
+                name: 'Prof. Michel Tchuente',
+                email: 'michel.tchuente@repetpro.cm',
+                phone: '+237 699 45 82 10',
+                diplomaTitle: 'Master 2 en Mathématiques & DIPES II',
+                university: 'Université de Yaoundé I & ENS',
+                subjects: ['Mathématiques', 'Physique-Chimie'],
+                levels: ['Collège', 'Lycée', 'Supérieur'],
+                city: 'Douala',
+                areas: 'Akwa, Bonapriso, Bonamoussadi, Bali',
+                rate: '3 500 FCFA / h',
+                bio: 'Enseignant chevronné avec 8 ans d\'expérience dans l\'encadrement intensif des classes d\'examen (3ème, Première, Terminale C & D). Nombreux admis avec mention.',
+                status: 'certified', // 'certified', 'pending', 'rejected'
+                badgeCode: 'CERT-REPET-2026-001',
+                photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                rating: 4.9,
+                reviewsCount: 28,
+                createdAt: '2026-11-20'
+            },
+            {
+                id: 'tut-2',
+                name: 'Dr. Jeanne Ngono',
+                email: 'jeanne.ngono@repetpro.cm',
+                phone: '+237 677 34 19 88',
+                diplomaTitle: 'Doctorat en Littérature & Agrégation',
+                university: 'Université de Douala',
+                subjects: ['Français', 'Philosophie', 'Littérature'],
+                levels: ['Collège', 'Lycée'],
+                city: 'Yaoundé',
+                areas: 'Bastos, Biyem-Assi, Melen, Omnisports',
+                rate: '4 000 FCFA / h',
+                bio: 'Spécialiste de la préparation au Baccalauréat et Probatoire en Français et Philosophie. Méthodologie claire, rigueur et astuces de dissertation.',
+                status: 'certified',
+                badgeCode: 'CERT-REPET-2026-002',
+                photoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                rating: 5.0,
+                reviewsCount: 34,
+                createdAt: '2026-11-22'
+            },
+            {
+                id: 'tut-3',
+                name: 'Ing. David Kamdem',
+                email: 'david.kamdem@repetpro.cm',
+                phone: '+237 655 89 21 04',
+                diplomaTitle: 'Ingénieur de Conception en Génie Informatique',
+                university: 'École Nationale Supérieure Polytechnique',
+                subjects: ['Informatique', 'Mathématiques', 'Physique-Chimie'],
+                levels: ['Lycée', 'Supérieur'],
+                city: 'Douala',
+                areas: 'Makepe, Kotto, Logpom, Bonamoussadi',
+                rate: '4 500 FCFA / h',
+                bio: 'Passionné de pédagogie moderne. Cours de programmation Python, algorithmique et renforcement en sciences exactes pour élèves et étudiants.',
+                status: 'certified',
+                badgeCode: 'CERT-REPET-2026-003',
+                photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                rating: 4.8,
+                reviewsCount: 19,
+                createdAt: '2026-11-25'
+            },
+            {
+                id: 'tut-4',
+                name: 'Mme Sandrine Bella',
+                email: 'sandrine.bella@repetpro.cm',
+                phone: '+237 690 12 44 77',
+                diplomaTitle: 'Licence en Sciences de l\'Éducation',
+                university: 'Université de Bafoussam',
+                subjects: ['Français', 'Mathématiques', 'Anglais'],
+                levels: ['Primaire', 'Collège'],
+                city: 'Bafoussam',
+                areas: 'Centre-ville, Djeleng, Banengo',
+                rate: '2 500 FCFA / h',
+                bio: 'Pédagogue patiente pour le cycle primaire et début de collège. Remise à niveau, aide aux devoirs et préparation au Concours d\'Entrée en 6ème / First School Leaving.',
+                status: 'pending',
+                badgeCode: null,
+                photoUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
+                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                rating: 4.7,
+                reviewsCount: 12,
+                createdAt: '2026-11-28'
+            }
+        ];
+
+        let TUTORS = JSON.parse(localStorage.getItem('repet_tutors')) || DEFAULT_TUTORS;
+        let BOOKINGS = JSON.parse(localStorage.getItem('repet_bookings')) || [];
+        let currentLoggedInTeacher = JSON.parse(localStorage.getItem('repet_current_teacher')) || null;
+
+        function saveState() {
+            localStorage.setItem('repet_tutors', JSON.stringify(TUTORS));
+            localStorage.setItem('repet_bookings', JSON.stringify(BOOKINGS));
+            if (currentLoggedInTeacher) {
+                localStorage.setItem('repet_current_teacher', JSON.stringify(currentLoggedInTeacher));
+            } else {
+                localStorage.removeItem('repet_current_teacher');
+            }
+        }
+
+        // ================= NAVIGATION =================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.desktop-nav-link').forEach(d => d.classList.remove('active'));
+
+            const targetView = document.getElementById('tab-' + tabId);
+            const targetNav = document.getElementById('nav-' + tabId);
+            const targetDesk = document.getElementById('desk-' + tabId);
+
+            if (targetView) targetView.classList.add('active');
+            if (targetNav) targetNav.classList.add('active');
+            if (targetDesk) targetDesk.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'tutors') applyFilters();
+            if (tabId === 'admin') renderAdminTable();
+            if (tabId === 'teacher') updateTeacherDashboardUI();
+        }
+
+        // ================= TOAST NOTIFICATION =================
+        function showToast(msg) {
+            const toast = document.getElementById('appToast');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3200);
+        }
+
+        // ================= RENDERING TUTORS DIRECTORY =================
+        let activeSubjectFilter = 'all';
+
+        function filterBySubject(subj, btnEl) {
+            activeSubjectFilter = subj;
+            document.querySelectorAll('.subject-chip').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const keyword = (document.getElementById('dirSearchKeyword')?.value || document.getElementById('quickSearchKeyword')?.value || '').toLowerCase().trim();
+            const level = document.getElementById('dirSearchLevel')?.value || document.getElementById('quickSearchLevel')?.value || '';
+            const city = document.getElementById('quickSearchCity')?.value || '';
+            const certifiedOnly = document.getElementById('dirSearchCertifiedOnly')?.value || '';
+
+            let list = TUTORS.filter(t => {
+                const matchKeyword = !keyword || t.name.toLowerCase().includes(keyword) || t.subjects.some(s => s.toLowerCase().includes(keyword)) || t.areas.toLowerCase().includes(keyword) || t.city.toLowerCase().includes(keyword);
+                const matchLevel = !level || t.levels.includes(level);
+                const matchCity = !city || t.city.toLowerCase().includes(city.toLowerCase());
+                const matchSubject = activeSubjectFilter === 'all' || t.subjects.includes(activeSubjectFilter);
+                const matchCertified = !certifiedOnly || t.status === 'certified';
+
+                return matchKeyword && matchLevel && matchCity && matchSubject && matchCertified;
+            });
+
+            renderTutorCards(list, 'tutorsDirectoryGrid');
+            renderTutorCards(TUTORS.filter(t => t.status === 'certified').slice(0, 3), 'featuredTutorsGrid');
+
+            const countEl = document.getElementById('tutorCountBadge');
+            if (countEl) countEl.innerText = list.length;
+            const statVerifEl = document.getElementById('statVerifiedCount');
+            if (statVerifEl) statVerifEl.innerText = TUTORS.filter(t => t.status === 'certified').length + '+';
+        }
+
+        function renderTutorCards(list, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align:center; padding:35px 20px; background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
+                        <i class="fa-solid fa-user-slash" style="font-size:2rem; color:var(--text-muted); margin-bottom:10px;"></i>
+                        <p style="color:white; font-weight:700;">${currentLang === 'fr' ? 'Aucun répétiteur ne correspond à ces critères.' : 'No tutors match these criteria.'}</p>
+                        <p style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">${currentLang === 'fr' ? 'Essayez de modifier votre recherche ou sélectionnez "Toutes les matières".' : 'Try broadening your search or select "All subjects".'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(t => {
+                const isCertified = t.status === 'certified';
+                return `
+                    <div class="tutor-card">
+                        <div>
+                            <div class="tutor-top">
+                                <div class="tutor-avatar-wrapper">
+                                    <img src="${t.photoUrl || 'icons/icon-192.png'}" class="tutor-avatar" alt="${t.name}">
+                                    ${isCertified ? `<div class="verified-badge-icon" title="Enseignant Certifié & Vérifié par l'Admin"><i class="fa-solid fa-check"></i></div>` : ''}
+                                </div>
+                                <div class="tutor-info">
+                                    <h3>
+                                        ${t.name}
+                                        ${isCertified ? `<i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.85rem;" title="Vérifié"></i>` : ''}
+                                    </h3>
+                                    <div class="tutor-diploma"><i class="fa-solid fa-graduation-cap"></i> ${t.diplomaTitle}</div>
+                                    <div class="tutor-location"><i class="fa-solid fa-location-dot"></i> ${t.city} • ${t.areas}</div>
+                                    
+                                    ${isCertified ? `
+                                        <div class="verified-status-pill">
+                                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié & Vérifié' : 'Certified & Verified Badge'}
+                                        </div>
+                                    ` : `
+                                        <div class="verified-status-pill unverified-pill">
+                                            <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'En cours de validation' : 'Pending Verification'}
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+
+                            <p class="tutor-bio">« ${t.bio} »</p>
+
+                            <div class="tutor-tags">
+                                ${t.subjects.map(s => `<span class="subject-tag">${s}</span>`).join('')}
+                                ${t.levels.map(l => `<span class="level-tag">${l}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="tutor-footer">
+                            <div class="tutor-rate">
+                                ${t.rate} <span>${currentLang === 'fr' ? '/ heure' : '/ hour'}</span>
+                            </div>
+                            <div class="tutor-actions">
+                                <button class="btn-book-sm" onclick="openBookingModal('${t.id}')">
+                                    <i class="fa-solid fa-calendar-plus"></i> ${currentLang === 'fr' ? 'Réserver' : 'Book Lesson'}
+                                </button>
+                                <a href="https://wa.me/${t.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil de répétiteur certifié sur REPET-PRO et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your certified tutor profile on REPET-PRO and would like to arrange home lessons.`)}" target="_blank" class="btn-wa-sm" title="WhatsApp">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= CERTIFICATION FILE UPLOAD LOGIC =================
+        let uploadedPhotoData = '';
+        let uploadedCniData = '';
+        let uploadedDiplomaData = '';
+
+        function handleFilePreview(event, previewId, labelId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const result = e.target.result;
+                const previewImg = document.getElementById(previewId);
+                const labelText = document.getElementById(labelId);
+
+                if (previewImg) {
+                    previewImg.src = result;
+                    previewImg.style.display = 'block';
+                }
+                if (labelText) {
+                    labelText.innerText = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+                    labelText.style.color = '#6ee7b7';
+                }
+
+                if (previewId === 'previewProfilePhoto') uploadedPhotoData = result;
+                if (previewId === 'previewCniDoc') uploadedCniData = result;
+                if (previewId === 'previewDiplomaDoc') uploadedDiplomaData = result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleCertificationSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('certifFullName').value.trim();
+            const phone = document.getElementById('certifPhone').value.trim();
+            const email = document.getElementById('certifEmail').value.trim();
+            const subjectsStr = document.getElementById('certifSubjects').value.trim();
+            const cityArea = document.getElementById('certifCityArea').value.trim();
+            const rate = document.getElementById('certifRate').value.trim();
+            const diplomaTitle = document.getElementById('certifDiplomaTitle').value.trim();
+            const university = document.getElementById('certifUniversity').value.trim();
+            const bio = document.getElementById('certifBio').value.trim();
+
+            if (!name || !phone || !email || !subjectsStr || !diplomaTitle) {
+                showToast(currentLang === 'fr' ? "Veuillez remplir tous les champs obligatoires." : "Please fill out all required fields.");
+                return;
+            }
+
+            const subjectsList = subjectsStr.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+
+            const newTutor = {
+                id: 'tut-' + Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                diplomaTitle: diplomaTitle + (university ? ' (' + university + ')' : ''),
+                university: university,
+                subjects: subjectsList.length > 0 ? subjectsList : ['Général'],
+                levels: ['Collège', 'Lycée'],
+                city: cityArea.split(/[,(]/)[0].trim() || 'Douala',
+                areas: cityArea,
+                rate: rate,
+                bio: bio,
+                status: 'pending', // Starts in pending review
+                badgeCode: null,
+                photoUrl: uploadedPhotoData || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                cniDocUrl: uploadedCniData || 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                diplomaDocUrl: uploadedDiplomaData || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                rating: 5.0,
+                reviewsCount: 1,
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+
+            TUTORS.unshift(newTutor);
+            currentLoggedInTeacher = newTutor;
+            saveState();
+
+            showToast(currentLang === 'fr' ? "Dossier de certification soumis avec succès ! L'administrateur va l'examiner." : "Certification documents submitted successfully! Admin will review.");
+            
+            document.getElementById('teacherCertifForm').reset();
+            switchTab('teacher');
+        }
+
+        // ================= AUTHENTICATION MODAL (LOGIN & SIGN UP) =================
+        let authMode = 'login';
+
+        function openAuthModal(mode = 'login') {
+            authMode = mode;
+            switchAuthMode(mode);
+            document.getElementById('modalAuth').style.display = 'flex';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('modalAuth').style.display = 'none';
+        }
+
+        function closeAuthModalOnBg(e) {
+            if (e.target.id === 'modalAuth') closeAuthModal();
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const isLogin = mode === 'login';
+
+            document.getElementById('tabAuthLoginBtn').style.background = isLogin ? 'var(--gold-gradient)' : 'none';
+            document.getElementById('tabAuthLoginBtn').style.color = isLogin ? '#071124' : 'var(--text-muted)';
+
+            document.getElementById('tabAuthSignupBtn').style.background = !isLogin ? 'var(--gold-gradient)' : 'none';
+            document.getElementById('tabAuthSignupBtn').style.color = !isLogin ? '#071124' : 'var(--text-muted)';
+
+            document.getElementById('signupNameGroup').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('signupPhoneGroup').style.display = isLogin ? 'none' : 'block';
+
+            document.getElementById('authModalTitle').innerText = isLogin 
+                ? (currentLang === 'fr' ? "Connexion Enseignant (Login)" : "Teacher Sign In (Login)")
+                : (currentLang === 'fr' ? "Créer un Compte Enseignant (Sign Up)" : "Create Teacher Account (Sign Up)");
+
+            document.getElementById('authSubmitBtn').innerHTML = isLogin 
+                ? `<span>${currentLang === 'fr' ? 'Valider & Se Connecter' : 'Sign In Now'}</span>`
+                : `<span>${currentLang === 'fr' ? 'Créer mon Compte' : 'Create My Account'}</span>`;
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
+            const password = document.getElementById('authPasswordInput').value;
+            const name = document.getElementById('authNameInput')?.value.trim();
+            const phone = document.getElementById('authPhoneInput')?.value.trim();
+
+            if (!email || !password) return;
+
+            if (authMode === 'login') {
+                const found = TUTORS.find(t => t.email.toLowerCase() === email);
+                if (found) {
+                    currentLoggedInTeacher = found;
+                    saveState();
+                    closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Bienvenue ${found.name} !` : `Welcome ${found.name}!`);
+                    switchTab('teacher');
+                } else {
+                    // Create quick teacher session if not found
+                    const demoTutor = TUTORS[0];
+                    currentLoggedInTeacher = demoTutor;
+                    saveState();
+                    closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Connexion réussie (${demoTutor.name}) !` : `Signed in as ${demoTutor.name}!`);
+                    switchTab('teacher');
+                }
+            } else {
+                // Sign Up
+                const newTutor = {
+                    id: 'tut-' + Date.now(),
+                    name: name || 'Enseignant',
+                    email: email,
+                    phone: phone || '+237 600 00 00 00',
+                    diplomaTitle: 'Licence Académique',
+                    university: 'Université',
+                    subjects: ['Mathématiques', 'Français'],
+                    levels: ['Collège', 'Lycée'],
+                    city: 'Douala',
+                    areas: 'Akwa, Bonamoussadi',
+                    rate: '3 000 FCFA / h',
+                    bio: 'Nouvel enseignant prêt pour les cours de répétition à domicile.',
+                    status: 'pending',
+                    badgeCode: null,
+                    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                    cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
+                    diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
+                    rating: 5.0,
+                    reviewsCount: 0,
+                    createdAt: new Date().toISOString().split('T')[0]
+                };
+
+                TUTORS.unshift(newTutor);
+                currentLoggedInTeacher = newTutor;
+                saveState();
+                closeAuthModal();
+                showToast(currentLang === 'fr' ? "Compte créé avec succès ! Veuillez déposer vos documents de certification." : "Account created! Please submit your certification documents.");
+                switchTab('certif');
+            }
+        }
+
+        function logoutTeacher() {
+            currentLoggedInTeacher = null;
+            saveState();
+            updateTeacherDashboardUI();
+            showToast(currentLang === 'fr' ? "Vous avez été déconnecté." : "You have been signed out.");
+        }
+
+        function updateTeacherDashboardUI() {
+            const notLoggedBox = document.getElementById('teacherNotLoggedInBox');
+            const loggedInBox = document.getElementById('teacherLoggedInDashboard');
+            const authBtnText = document.getElementById('authHeaderBtnText');
+
+            if (!currentLoggedInTeacher) {
+                if (notLoggedBox) notLoggedBox.style.display = 'block';
+                if (loggedInBox) loggedInBox.style.display = 'none';
+                if (authBtnText) authBtnText.innerText = currentLang === 'fr' ? "Connexion / Inscription" : "Login / Sign Up";
+                return;
+            }
+
+            if (notLoggedBox) notLoggedBox.style.display = 'none';
+            if (loggedInBox) loggedInBox.style.display = 'block';
+            if (authBtnText) authBtnText.innerText = currentLoggedInTeacher.name.split(' ')[0] || "Mon Profil";
+
+            // Populate dashboard
+            document.getElementById('dashTeacherName').innerText = currentLoggedInTeacher.name;
+            document.getElementById('dashTeacherDiploma').innerText = currentLoggedInTeacher.diplomaTitle;
+            document.getElementById('dashTeacherAvatar').src = currentLoggedInTeacher.photoUrl || 'icons/icon-192.png';
+
+            const isCertified = currentLoggedInTeacher.status === 'certified';
+            document.getElementById('dashVerifiedSeal').style.display = isCertified ? 'flex' : 'none';
+            document.getElementById('dashOfficialBadgeBox').style.display = isCertified ? 'block' : 'none';
+            if (isCertified && currentLoggedInTeacher.badgeCode) {
+                document.getElementById('dashBadgeCode').innerText = 'ID: ' + currentLoggedInTeacher.badgeCode;
+            }
+
+            const pillContainer = document.getElementById('dashStatusPillContainer');
+            if (pillContainer) {
+                if (isCertified) {
+                    pillContainer.innerHTML = `
+                        <div class="verified-status-pill">
+                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Enseignant Certifié & Vérifié' : 'Certified & Verified Tutor Badge'}
+                        </div>
+                    `;
+                } else {
+                    pillContainer.innerHTML = `
+                        <div class="verified-status-pill unverified-pill">
+                            <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'En attente de validation par l\'administration' : 'Pending Admin Verification'}
+                        </div>
+                        <button onclick="switchTab('certif')" style="margin-top:6px; background:rgba(245,158,11,0.2); border:1px solid var(--gold); color:var(--gold-light); padding:4px 10px; border-radius:12px; font-size:0.72rem; cursor:pointer;">
+                            <i class="fa-solid fa-upload"></i> ${currentLang === 'fr' ? 'Mettre à jour mes pièces' : 'Update Documents'}
+                        </button>
+                    `;
+                }
+            }
+
+            renderTeacherBookingRequests();
+        }
+
+        function renderTeacherBookingRequests() {
+            const listEl = document.getElementById('teacherRequestsList');
+            const countEl = document.getElementById('bookingRequestsCount');
+            if (!listEl) return;
+
+            const teacherBookings = BOOKINGS.filter(b => b.teacherId === currentLoggedInTeacher?.id);
+            if (countEl) countEl.innerText = teacherBookings.length;
+
+            if (teacherBookings.length === 0) {
+                listEl.innerHTML = `
+                    <p style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:16px;">
+                        ${currentLang === 'fr' ? 'Aucune demande de cours reçue pour le moment. Vos demandes apparaîtront ici dès qu\'un parent vous réservera.' : 'No lesson requests yet. Bookings will appear here when parents request your tutoring.'}
+                    </p>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = teacherBookings.map(b => `
+                <div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--gold); border-radius:8px; padding:12px; margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <strong style="color:white; font-size:0.9rem;">${b.parentName}</strong>
+                        <span style="font-size:0.75rem; color:var(--primary); font-weight:700;"><i class="fa-solid fa-phone"></i> ${b.parentPhone}</span>
+                    </div>
+                    <p style="font-size:0.82rem; color:#cbd5e1;"><strong>Matière :</strong> ${b.subject} • <strong>Classe :</strong> ${b.studentClass}</p>
+                    <p style="font-size:0.78rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> <strong>Adresse :</strong> ${b.address} • <strong>Créneaux :</strong> ${b.prefDays}</p>
+                    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition pour ${b.studentClass} en ${b.subject}.` : `Hello ${b.parentName}, I received your tutoring request for ${b.studentClass} in ${b.subject}.`)}" target="_blank" style="background:#25d366; color:white; padding:5px 12px; border-radius:15px; font-size:0.75rem; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                            <i class="fa-brands fa-whatsapp"></i> Répondre WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= BOOKING MODAL (FOR PARENTS) =================
+        function openBookingModal(teacherId) {
+            const tutor = TUTORS.find(t => t.id === teacherId);
+            if (!tutor) return;
+
+            document.getElementById('bookTargetTeacherId').value = tutor.id;
+            document.getElementById('bookModalTeacherInfo').innerText = currentLang === 'fr' 
+                ? `Enseignant : ${tutor.name} (${tutor.rate})`
+                : `Tutor: ${tutor.name} (${tutor.rate})`;
+
+            document.getElementById('modalBooking').style.display = 'flex';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('modalBooking').style.display = 'none';
+        }
+
+        function closeBookingModalOnBg(e) {
+            if (e.target.id === 'modalBooking') closeBookingModal();
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const teacherId = document.getElementById('bookTargetTeacherId').value;
+            const parentName = document.getElementById('bookParentName').value.trim();
+            const studentClass = document.getElementById('bookStudentClass').value.trim();
+            const subject = document.getElementById('bookSubject').value.trim();
+            const address = document.getElementById('bookAddress').value.trim();
+            const parentPhone = document.getElementById('bookParentPhone').value.trim();
+            const prefDays = document.getElementById('bookPrefDays').value.trim();
+
+            const newBooking = {
+                id: 'book-' + Date.now(),
+                teacherId: teacherId,
+                parentName: parentName,
+                studentClass: studentClass,
+                subject: subject,
+                address: address,
+                parentPhone: parentPhone,
+                prefDays: prefDays,
+                status: 'pending',
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            BOOKINGS.unshift(newBooking);
+            saveState();
+
+            closeBookingModal();
+            showToast(currentLang === 'fr' ? "Demande de cours à domicile transmise avec succès au répétiteur !" : "Home lesson request sent successfully to the tutor!");
+
+            // Open WhatsApp directly if wanted
+            const tutor = TUTORS.find(t => t.id === teacherId);
+            if (tutor && tutor.phone) {
+                const waUrl = `https://wa.me/${tutor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour Prof. ${tutor.name}, je suis ${parentName}. Je viens de faire une demande de cours à domicile pour mon enfant en ${studentClass} (${subject}) à ${address}.` : `Hello ${tutor.name}, I am ${parentName}. I just booked a home lesson for my child in ${studentClass} (${subject}) at ${address}.`)}`;
+                window.open(waUrl, '_blank');
+            }
+        }
+
+        // ================= ADMIN VALIDATION BACKOFFICE =================
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTutorsTableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = TUTORS.map(t => {
+                const isCertified = t.status === 'certified';
+                return `
+                    <tr>
+                        <td>
+                            <div style="position:relative; width:42px; height:42px;">
+                                <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1.5px solid var(--border);" alt="Thumb">
+                                ${isCertified ? `<div style="position:absolute; bottom:-2px; right:-2px; width:16px; height:16px; background:var(--green); border-radius:50%; color:white; font-size:0.55rem; display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-check"></i></div>` : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <strong style="color:white; font-size:0.85rem;">${t.name}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.75rem;">${t.phone}</span>
+                        </td>
+                        <td>
+                            <span style="color:var(--gold-light); font-size:0.8rem; font-weight:700;">${t.diplomaTitle}</span><br>
+                            <span style="color:var(--text-muted); font-size:0.72rem;">${t.university || 'Université'}</span>
+                        </td>
+                        <td>
+                            <button class="btn-view-doc-sm" onclick="inspectTeacherDocs('${t.id}')">
+                                <i class="fa-solid fa-eye"></i> ${currentLang === 'fr' ? 'Voir Pièces' : 'View Docs'}
+                            </button>
+                        </td>
+                        <td>
+                            ${isCertified ? `
+                                <span style="background:rgba(16,185,129,0.2); color:#6ee7b7; padding:3px 8px; border-radius:10px; font-weight:800; font-size:0.72rem;">
+                                    <i class="fa-solid fa-check"></i> Certifié
+                                </span>
+                            ` : `
+                                <span style="background:rgba(245,158,11,0.2); color:#fde047; padding:3px 8px; border-radius:10px; font-weight:800; font-size:0.72rem;">
+                                    <i class="fa-solid fa-hourglass"></i> En attente
+                                </span>
+                            `}
+                        </td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                ${!isCertified ? `
+                                    <button class="btn-validate-sm" onclick="adminApproveTeacher('${t.id}')">
+                                        <i class="fa-solid fa-shield-check"></i> Valider Badge
+                                    </button>
+                                ` : `
+                                    <button class="btn-reject-sm" onclick="adminRevokeTeacher('${t.id}')" title="Suspendre le badge">
+                                        <i class="fa-solid fa-ban"></i> Suspendre
+                                    </button>
+                                `}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function adminApproveTeacher(tutorId) {
+            const tutor = TUTORS.find(t => t.id === tutorId);
+            if (!tutor) return;
+
+            tutor.status = 'certified';
+            tutor.badgeCode = 'CERT-REPET-2026-' + String(Math.floor(Math.random() * 900 + 100));
+
+            if (currentLoggedInTeacher && currentLoggedInTeacher.id === tutor.id) {
+                currentLoggedInTeacher = tutor;
+            }
+
+            saveState();
+            renderAdminTable();
+            renderTutors();
+            updateTeacherDashboardUI();
+
+            showToast(currentLang === 'fr' ? `Badge Certifié accordé avec succès à ${tutor.name} !` : `Certified badge granted to ${tutor.name}!`);
+        }
+
+        function adminRevokeTeacher(tutorId) {
+            const tutor = TUTORS.find(t => t.id === tutorId);
+            if (!tutor) return;
+
+            tutor.status = 'pending';
+            tutor.badgeCode = null;
+
+            if (currentLoggedInTeacher && currentLoggedInTeacher.id === tutor.id) {
+                currentLoggedInTeacher = tutor;
+            }
+
+            saveState();
+            renderAdminTable();
+            renderTutors();
+            updateTeacherDashboardUI();
+
+            showToast(currentLang === 'fr' ? `Badge suspendu pour ${tutor.name}.` : `Badge suspended for ${tutor.name}.`);
+        }
+
+        // ================= ADMIN DOC INSPECTOR MODAL =================
+        function inspectTeacherDocs(tutorId) {
+            const tutor = TUTORS.find(t => t.id === tutorId);
+            if (!tutor) return;
+
+            document.getElementById('inspectTeacherName').innerText = tutor.name + ' • ' + tutor.diplomaTitle;
+            const box = document.getElementById('inspectContentBox');
+
+            box.innerHTML = `
+                <div style="margin-bottom:14px;">
+                    <h4 style="font-size:0.85rem; color:var(--gold-light); margin-bottom:4px;"><i class="fa-solid fa-id-card"></i> Pièce d'Identité (CNI / Récépissé) :</h4>
+                    <img src="${tutor.cniDocUrl || 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80'}" style="width:100%; max-height:180px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="CNI">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <h4 style="font-size:0.85rem; color:var(--green-light); margin-bottom:4px;"><i class="fa-solid fa-graduation-cap"></i> Diplôme Universitaire / Attestation :</h4>
+                    <img src="${tutor.diplomaDocUrl || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'}" style="width:100%; max-height:180px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="Diplôme">
+                </div>
+
+                <div style="background:rgba(0,0,0,0.3); padding:10px; border-radius:8px; font-size:0.8rem; color:#cbd5e1; margin-bottom:14px;">
+                    <p><strong>Matières :</strong> ${tutor.subjects.join(', ')}</p>
+                    <p><strong>Tarif :</strong> ${tutor.rate} • <strong>Zone :</strong> ${tutor.areas}</p>
+                    <p><strong>Bio :</strong> « ${tutor.bio} »</p>
+                </div>
+
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-primary" style="flex:1; justify-content:center; padding:10px;" onclick="adminApproveTeacher('${tutor.id}'); closeDocInspector();">
+                        <i class="fa-solid fa-shield-check"></i> Valider & Délivrer le Badge
+                    </button>
+                    <button class="btn-secondary" style="flex:1; justify-content:center; padding:10px;" onclick="closeDocInspector()">
+                        Fermer
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modalDocInspector').style.display = 'flex';
+        }
+
+        function closeDocInspector() {
+            document.getElementById('modalDocInspector').style.display = 'none';
+        }
+
+        function closeDocInspectorOnBg(e) {
+            if (e.target.id === 'modalDocInspector') closeDocInspector();
+        }
+
+        function renderTutors() {
+            applyFilters();
+        }
+
+        // ================= INITIALIZE =================
+        setLanguage(currentLang);
+        renderTutors();
+        renderAdminTable();
+        updateTeacherDashboardUI();
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW reg error', err));
+        }
+    </script>
+</body>
+</html>
