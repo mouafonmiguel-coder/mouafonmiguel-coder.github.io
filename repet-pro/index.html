@@ -889,7 +889,7 @@
             <nav class="nav-links-desktop">
                 <span class="desktop-link active" id="desk-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Accueil</span></span>
                 <span class="desktop-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Répétiteurs</span></span>
-                <span class="desktop-link" id="desk-certif" onclick="switchTab('certif')"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
+                <span class="desktop-link" id="desk-certif" onclick="handleDepositPiecesClick()"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
                 <span class="desktop-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_teacher">Compte / Login</span></span>
             </nav>
         </div>
@@ -979,7 +979,7 @@
                             Inscrivez-vous sur R.A.D, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
                         </p>
                         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-                            <button class="btn-search-match" onclick="switchTab('certif')">
+                            <button class="btn-search-match" onclick="handleDepositPiecesClick()">
                                 <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_certif_now">Déposer mes Pièces</span>
                             </button>
                             <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.12); border:1px solid var(--border-light); color:white; padding:8px 16px; border-radius:30px; font-size:0.8rem; font-weight:800; cursor:pointer;">
@@ -1088,7 +1088,27 @@
 
     <!-- TAB 3: DÉPÔT DE CERTIFICATION (SANS LE CHAMP PRÉSENTATION & AVEC BOUTON RESPONSIVE) -->
     <main id="tab-certif" class="tab-view app-container">
-        <div style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:22px; margin-bottom:20px;">
+        <!-- LOCKED STATE IF NOT LOGGED IN -->
+        <div id="certifLockedState" style="display:none; background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:32px 20px; text-align:center; max-width:540px; margin:24px auto;">
+            <div style="width:64px; height:64px; border-radius:50%; background:rgba(245, 158, 11, 0.15); border:2px solid var(--gold); color:var(--gold-light); font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto;">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 style="font-size:1.25rem; color:white; font-weight:900; margin-bottom:6px;" data-i18n="certif_locked_title">🔒 Connexion Requise pour Déposer vos Pièces</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted); max-width:440px; margin:0 auto 18px auto;" data-i18n="certif_locked_desc">
+                Pour garantir l'authenticité des dossiers et la sécurité des élèves, vous devez vous connecter ou créer votre compte Enseignant avant de déposer vos pièces officielles.
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn-submit-certif" style="max-width:200px; padding:12px 18px;" onclick="pendingRedirectTab='certif'; openAuthModal('login');">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="tab_login">Se Connecter (Login)</span>
+                </button>
+                <button onclick="pendingRedirectTab='certif'; openAuthModal('signup');" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:12px 18px; border-radius:var(--radius-md); font-weight:800; font-size:0.82rem; cursor:pointer;">
+                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte (Sign Up)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- UNLOCKED FORM STATE (AUTHENTICATED) -->
+        <div id="certifUnlockedState" style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:22px; margin-bottom:20px;">
             <div style="text-align:center; margin-bottom:18px;">
                 <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto;">
                     <i class="fa-solid fa-award"></i>
@@ -1202,6 +1222,13 @@
 
             <form id="directAuthForm" onsubmit="handleDirectAuthSubmit(event)">
                 <div id="directSignupFields" style="display:none;">
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_role">Type de Compte *</label>
+                        <select id="directRoleSelect" class="form-control-custom">
+                            <option value="teacher">👨‍🏫 Enseignant / Répétiteur</option>
+                            <option value="parent">👨‍👩‍👧 Parent / Élève</option>
+                        </select>
+                    </div>
                     <div style="margin-bottom:10px;">
                         <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
                         <input type="text" id="directNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
@@ -1330,6 +1357,13 @@
 
             <form id="authForm" onsubmit="submitAuthForm(event)">
                 <div id="signupGroupFields" style="display:none;">
+                    <div style="margin-bottom:8px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_role">Type de Compte *</label>
+                        <select id="authRoleSelect" class="form-control-custom">
+                            <option value="teacher">👨‍🏫 Enseignant / Répétiteur</option>
+                            <option value="parent">👨‍👩‍👧 Parent / Élève</option>
+                        </select>
+                    </div>
                     <div style="margin-bottom:8px;">
                         <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
                         <input type="text" id="authNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
@@ -1525,7 +1559,7 @@
             <i class="fa-solid fa-chalkboard-user"></i>
             <span data-i18n="nav_tutors">Répétiteurs</span>
         </div>
-        <div class="nav-item" id="nav-certif" onclick="switchTab('certif')">
+        <div class="nav-item" id="nav-certif" onclick="handleDepositPiecesClick()">
             <i class="fa-solid fa-id-card-clip"></i>
             <span data-i18n="nav_certif">Certification</span>
         </div>
@@ -1576,6 +1610,11 @@
                 dir_h2: "Annuaire des Répétiteurs Certifiés (R.A.D)",
                 opt_all_tutors: "Tous les Enseignants",
                 opt_certified_only: "Badge Certifié Uniquement",
+                certif_locked_title: "🔒 Connexion Requise pour Déposer vos Pièces",
+                certif_locked_desc: "Pour garantir l'authenticité des dossiers et la sécurité des élèves, vous devez vous connecter ou créer votre compte Enseignant avant de déposer vos pièces officielles.",
+                lbl_role: "Type de Compte *",
+                opt_role_teacher: "👨‍🏫 Enseignant / Répétiteur",
+                opt_role_parent: "👨‍👩‍👧 Parent / Élève",
                 certif_title: "Dépôt des Pièces de Certification R.A.D",
                 certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.",
                 lbl_name: "Nom complet *",
@@ -1774,15 +1813,42 @@
             }
         }
 
+        let pendingRedirectTab = null;
+
         function isUserAuthenticated() {
             return (currentUser !== null || currentTutor !== null);
         }
 
-        // ================= NAVIGATION (LOCKED TUTORS DIRECTORY UNLESS LOGGED IN) =================
+        function handleDepositPiecesClick() {
+            if (!isUserAuthenticated()) {
+                pendingRedirectTab = 'certif';
+                showToast(currentLang === 'fr' 
+                    ? "🔒 Veuillez vous connecter ou créer un compte Enseignant pour déposer vos pièces." 
+                    : "🔒 Please sign in or register to submit your certification documents.");
+                openAuthModal('login');
+            } else {
+                switchTab('certif');
+            }
+        }
+
+        // ================= NAVIGATION (LOCKED ACCESS UNLESS LOGGED IN) =================
         function switchTab(tabId) {
             // Require login for tutors directory
             if (tabId === 'tutors' && !isUserAuthenticated()) {
-                showToast(currentLang === 'fr' ? "🔒 Veuillez vous connecter pour accéder aux répétiteurs." : "🔒 Please sign in to access tutors directory.");
+                pendingRedirectTab = 'tutors';
+                showToast(currentLang === 'fr' 
+                    ? "🔒 Veuillez vous connecter pour accéder aux répétiteurs." 
+                    : "🔒 Please sign in to access tutors directory.");
+                openAuthModal('login');
+                return;
+            }
+
+            // Require login for certification documents deposit
+            if (tabId === 'certif' && !isUserAuthenticated()) {
+                pendingRedirectTab = 'certif';
+                showToast(currentLang === 'fr' 
+                    ? "🔒 Veuillez vous connecter ou créer un compte pour déposer vos pièces." 
+                    : "🔒 Please sign in or register to submit your certification documents.");
                 openAuthModal('login');
                 return;
             }
@@ -1807,8 +1873,32 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (tabId === 'tutors') renderTutorsDirectory();
+            if (tabId === 'certif') updateCertifView();
             if (tabId === 'admin') renderAdminTable();
             if (tabId === 'teacher') updateTeacherDashboard();
+        }
+
+        function updateCertifView() {
+            const locked = document.getElementById('certifLockedState');
+            const unlocked = document.getElementById('certifUnlockedState');
+            if (!isUserAuthenticated()) {
+                if (locked) locked.style.display = 'block';
+                if (unlocked) unlocked.style.display = 'none';
+                return;
+            }
+
+            if (locked) locked.style.display = 'none';
+            if (unlocked) unlocked.style.display = 'block';
+
+            const user = currentUser || currentTutor;
+            if (user) {
+                const nameInp = document.getElementById('cName');
+                const phoneInp = document.getElementById('cPhone');
+                const emailInp = document.getElementById('cEmail');
+                if (nameInp && !nameInp.value) nameInp.value = user.name || '';
+                if (phoneInp && !phoneInp.value) phoneInp.value = user.phone || '';
+                if (emailInp && !emailInp.value) emailInp.value = user.email || '';
+            }
         }
 
         function showToast(msg) {
@@ -1898,7 +1988,7 @@
                         <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
                         <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
                         <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Déposez vos pièces justificatives pour obtenir votre Badge Officiel !' : 'Are you a home tutor? Submit your credentials to get your official certified badge!'}</p>
-                        <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="switchTab('certif')">
+                        <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="handleDepositPiecesClick()">
                             <i class="fa-solid fa-id-card-clip"></i> <span>${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}</span>
                         </button>
                     </div>
@@ -2092,8 +2182,9 @@
             const password = document.getElementById('authPasswordInput').value;
             const name = document.getElementById('authNameInput')?.value.trim();
             const phone = document.getElementById('authPhoneInput')?.value.trim();
+            const role = document.getElementById('authRoleSelect')?.value || 'teacher';
 
-            processAuthUser(activeAuthTab, email, password, name, phone, true);
+            processAuthUser(activeAuthTab, email, password, name, phone, role, true);
         }
 
         function handleDirectAuthSubmit(e) {
@@ -2103,11 +2194,12 @@
             const password = document.getElementById('directPasswordInput').value;
             const name = document.getElementById('directNameInput')?.value.trim();
             const phone = document.getElementById('directPhoneInput')?.value.trim();
+            const role = document.getElementById('directRoleSelect')?.value || 'teacher';
 
-            processAuthUser(directAuthTab, email, password, name, phone, false);
+            processAuthUser(directAuthTab, email, password, name, phone, role, false);
         }
 
-        function processAuthUser(mode, email, password, name, phone, fromModal) {
+        function processAuthUser(mode, email, password, name, phone, role, fromModal) {
             if (mode === 'login') {
                 const foundTutor = TUTORS.find(t => t.email && t.email.toLowerCase() === email);
                 const foundUser = USERS.find(u => u.email && u.email.toLowerCase() === email);
@@ -2119,10 +2211,18 @@
                     if (fromModal) closeAuthModal();
                     showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
                     
-                    if (pendingSearch) {
+                    if (pendingRedirectTab === 'certif') {
+                        const target = pendingRedirectTab;
+                        pendingRedirectTab = null;
+                        switchTab(target);
+                    } else if (pendingRedirectTab === 'tutors') {
+                        const target = pendingRedirectTab;
+                        pendingRedirectTab = null;
+                        switchTab(target);
+                    } else if (pendingSearch) {
                         executePendingSearch();
                     } else {
-                        switchTab('tutors');
+                        switchTab('teacher');
                     }
                 } else if (foundUser) {
                     currentUser = foundUser;
@@ -2131,34 +2231,73 @@
                     if (fromModal) closeAuthModal();
                     showToast(currentLang === 'fr' ? `Bienvenue ${currentUser.name} !` : `Welcome ${currentUser.name}!`);
                     
-                    if (pendingSearch) {
+                    if (pendingRedirectTab === 'certif') {
+                        const target = pendingRedirectTab;
+                        pendingRedirectTab = null;
+                        switchTab(target);
+                    } else if (pendingRedirectTab === 'tutors') {
+                        const target = pendingRedirectTab;
+                        pendingRedirectTab = null;
+                        switchTab(target);
+                    } else if (pendingSearch) {
                         executePendingSearch();
                     } else {
                         switchTab('tutors');
                     }
                 } else {
-                    // Create account on the fly or prompt sign up
-                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez créer un compte (Sign Up)." : "Account not found. Please register first.");
+                    // Prompt sign up
+                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez créer votre compte (Sign Up)." : "Account not found. Please register first.");
                     if (fromModal) switchAuthTab('signup');
                     else switchDirectAuthTab('signup');
                 }
             } else {
-                // Sign Up (Parent or User)
+                // Sign Up
+                const userRole = role || 'teacher';
                 const newUser = {
                     id: 'usr-' + Date.now(),
-                    name: name || 'Utilisateur',
+                    name: name || (userRole === 'teacher' ? 'Enseignant' : 'Utilisateur'),
                     email: email,
                     phone: phone || '+237 600 00 00 00',
-                    role: 'parent'
+                    role: userRole
                 };
                 USERS.unshift(newUser);
                 currentUser = newUser;
-                currentTutor = null;
+                
+                if (userRole === 'teacher') {
+                    currentTutor = {
+                        id: newUser.id,
+                        name: newUser.name,
+                        email: newUser.email,
+                        phone: newUser.phone,
+                        diplomaTitle: 'En attente de justificatifs',
+                        university: '',
+                        subjects: ['Général'],
+                        levels: ['Collège', 'Lycée'],
+                        city: 'Douala',
+                        areas: 'Douala',
+                        rate: '3 500 FCFA / h',
+                        status: 'pending',
+                        badgeCode: null,
+                        photoUrl: 'icons/icon-192.png',
+                        cniDocUrl: '',
+                        diplomaDocUrl: ''
+                    };
+                    TUTORS.unshift(currentTutor);
+                } else {
+                    currentTutor = null;
+                }
+
                 saveState();
                 if (fromModal) closeAuthModal();
-                showToast(currentLang === 'fr' ? "Compte créé avec succès ! Bienvenue sur R.A.D." : "Account created! Welcome to R.A.D.");
+                showToast(currentLang === 'fr' ? "Compte créé avec succès ! Bienvenue sur R.A.D." : "Account created successfully! Welcome to R.A.D.");
                 
-                if (pendingSearch) {
+                if (pendingRedirectTab === 'certif' || userRole === 'teacher') {
+                    pendingRedirectTab = null;
+                    switchTab('certif');
+                } else if (pendingRedirectTab === 'tutors') {
+                    pendingRedirectTab = null;
+                    switchTab('tutors');
+                } else if (pendingSearch) {
                     executePendingSearch();
                 } else {
                     switchTab('tutors');
