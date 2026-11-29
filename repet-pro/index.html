@@ -36,7 +36,7 @@
             --border-light: rgba(255, 255, 255, 0.08);
             --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
             --shadow-glow: 0 0 25px rgba(0, 210, 255, 0.25);
-            --radius-xl: 22px;
+            --radius-xl: 20px;
             --radius-lg: 16px;
             --radius-md: 12px;
             --radius-sm: 8px;
@@ -59,15 +59,15 @@
             min-height: 100vh;
         }
 
-        /* ================= TOP NAVBAR (BUILT-IN STYLE) ================= */
+        /* ================= TOP NAVBAR ================= */
         .site-header {
-            background: rgba(6, 18, 44, 0.94);
+            background: rgba(6, 18, 44, 0.96);
             backdrop-filter: blur(18px);
             position: sticky;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid rgba(0, 210, 255, 0.18);
-            padding: 12px 24px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -77,61 +77,65 @@
         .header-left {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 18px;
+            min-width: 0;
         }
 
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
             text-decoration: none;
+            min-width: 0;
         }
 
         .logo-emblem {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #06122c;
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             font-weight: 900;
-            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+            box-shadow: 0 3px 12px rgba(0, 210, 255, 0.4);
             flex-shrink: 0;
         }
 
         .logo-title h1 {
-            font-size: 1.2rem;
+            font-size: 1.05rem;
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             line-height: 1.1;
+            white-space: nowrap;
         }
 
         .logo-title p {
-            font-size: 0.62rem;
+            font-size: 0.58rem;
             color: var(--gold-light);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             font-weight: 800;
+            white-space: nowrap;
         }
 
         .nav-links-desktop {
             display: none;
             align-items: center;
-            gap: 22px;
+            gap: 18px;
         }
 
         .desktop-link {
             color: #cbd5e1;
             text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.84rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
@@ -146,27 +150,28 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
-        /* Language Switcher */
+        /* Language Toggle */
         .lang-toggle-box {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border-light);
             border-radius: 20px;
-            padding: 3px 5px;
+            padding: 2px 4px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
         }
 
         .lang-btn {
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.72rem;
+            font-size: 0.70rem;
             font-weight: 800;
-            padding: 3px 8px;
+            padding: 3px 6px;
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.2s;
@@ -177,43 +182,20 @@
             color: #06122c;
         }
 
-        .btn-header-teacher {
-            background: rgba(0, 210, 255, 0.12);
-            color: var(--primary);
-            border: 1.5px solid var(--primary);
-            padding: 7px 16px;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        .btn-header-teacher:hover {
-            background: var(--primary-gradient);
-            color: #06122c;
-            border-color: transparent;
-        }
-
         .btn-header-auth {
             background: var(--gold-gradient);
             color: #06122c;
             border: none;
-            padding: 7px 16px;
-            border-radius: 25px;
-            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+            gap: 5px;
             white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         /* ================= BUILT-IN HERO SECTION ================= */
@@ -222,17 +204,17 @@
                         radial-gradient(circle at 10% 80%, rgba(0, 132, 255, 0.12) 0%, transparent 40%),
                         linear-gradient(135deg, #071738 0%, #030b1c 100%);
             border-bottom: 1px solid rgba(0, 210, 255, 0.2);
-            padding: 48px 24px 40px 24px;
+            padding: 36px 18px 30px 18px;
             position: relative;
             overflow: hidden;
         }
 
         .hero-container {
-            max-width: 1200px;
+            max-width: 1150px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 36px;
+            gap: 28px;
             align-items: center;
         }
 
@@ -243,32 +225,35 @@
             .nav-links-desktop {
                 display: flex;
             }
+            .site-header {
+                padding: 12px 24px;
+            }
         }
 
         .hero-kicker {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             color: var(--primary);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
         }
 
         .hero-main-title {
-            font-size: 2.2rem;
+            font-size: 1.95rem;
             font-weight: 900;
             color: #ffffff;
-            line-height: 1.15;
+            line-height: 1.2;
             letter-spacing: -0.5px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         @media (min-width: 768px) {
             .hero-main-title {
-                font-size: 3.1rem;
+                font-size: 2.8rem;
             }
         }
 
@@ -278,44 +263,38 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-main-title span.highlight-gold {
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
         .hero-stats-line {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #94a3b8;
             font-weight: 700;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
 
         .hero-stats-line span {
             color: var(--primary);
         }
 
-        /* BUILT-IN STYLE SEARCH MATCH BOX */
+        /* BUILT IN SEARCH MATCH BOX */
         .builtin-search-box {
             background: #ffffff;
             border-radius: var(--radius-lg);
-            padding: 8px 10px 8px 18px;
+            padding: 8px 10px 8px 16px;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2);
-            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin-bottom: 18px;
         }
 
         @media (min-width: 768px) {
             .builtin-search-box {
-                grid-template-columns: 1.4fr 1.1fr 1fr auto;
+                grid-template-columns: 1.3fr 1.1fr 1fr auto;
                 border-radius: 50px;
             }
         }
@@ -324,22 +303,17 @@
             border: none;
             outline: none;
             background: transparent;
-            font-size: 0.92rem;
+            font-size: 0.90rem;
             color: #0f172a;
             font-weight: 600;
-            padding: 8px 6px;
+            padding: 8px 4px;
             width: 100%;
-        }
-
-        .search-input-field::placeholder {
-            color: #64748b;
-            font-weight: 500;
         }
 
         .search-divider {
             display: none;
             width: 1px;
-            height: 28px;
+            height: 26px;
             background: #e2e8f0;
         }
 
@@ -350,19 +324,18 @@
         }
 
         .btn-search-match {
-            background: #00d2ff;
-            background: linear-gradient(135deg, #00d2ff 0%, #0084ff 100%);
+            background: var(--primary-gradient);
             color: #06122c;
             border: none;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 40px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             transition: all 0.2s;
             box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
             white-space: nowrap;
@@ -370,14 +343,13 @@
 
         .btn-search-match:hover {
             transform: scale(1.02);
-            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.6);
         }
 
         /* Hero Quick Trust Pills */
         .hero-trust-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .trust-pill-item {
@@ -387,9 +359,9 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #cbd5e1;
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 600;
         }
 
@@ -397,195 +369,38 @@
             color: var(--primary);
         }
 
-        /* ================= REALISTIC SLIDER / CAROUSEL ================= */
-        .slider-wrapper-card {
-            background: rgba(10, 27, 61, 0.75);
+        /* Hero Right Box Presentation */
+        .hero-presentation-card {
+            background: rgba(10, 27, 61, 0.85);
             border: 1.5px solid rgba(0, 210, 255, 0.35);
             border-radius: var(--radius-xl);
-            padding: 18px;
+            padding: 22px;
             backdrop-filter: blur(12px);
             box-shadow: var(--shadow-lg), var(--shadow-glow);
-            position: relative;
+            text-align: center;
         }
 
-        .slider-header-badge {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .slider-live-tag {
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid var(--green);
-            color: var(--green-light);
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .slider-live-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--green);
+        .hero-presentation-badge {
+            width: 65px;
+            height: 65px;
             border-radius: 50%;
-            animation: pulse-green 1.5s infinite;
-        }
-
-        @keyframes pulse-green {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.3); }
-        }
-
-        /* Slides viewport */
-        .carousel-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: var(--radius-lg);
-            min-height: 310px;
-        }
-
-        .slide-item {
-            display: none;
-            animation: slideIn 0.4s ease-in-out;
-        }
-
-        .slide-item.active {
-            display: block;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .slide-hero-image-box {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        .slide-hero-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .slide-certified-floating-tag {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(6, 18, 44, 0.9);
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .slide-rate-tag {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
             background: var(--gold-gradient);
             color: #06122c;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 900;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-        }
-
-        .slide-info-row h3 {
-            font-size: 1.05rem;
-            color: #ffffff;
-            font-weight: 800;
-            margin-bottom: 2px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .slide-info-row p {
-            font-size: 0.78rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .slide-quote {
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            font-style: italic;
-            margin-bottom: 12px;
-        }
-
-        .slider-controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            border-top: 1px solid var(--border-light);
-            padding-top: 10px;
-        }
-
-        .slider-arrow-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--border-light);
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
+            font-size: 1.8rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .slider-arrow-btn:hover {
-            background: var(--primary);
-            color: #06122c;
-        }
-
-        .slider-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .slider-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.25);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .slider-dot.active {
-            width: 22px;
-            border-radius: 10px;
-            background: var(--primary);
+            margin: 0 auto 12px auto;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
         }
 
         /* ================= TABS CONTAINER ================= */
         .tab-view {
             display: none;
             animation: fadeIn 0.3s ease;
-            max-width: 1200px;
+            max-width: 1150px;
             margin: 0 auto;
-            padding: 24px 18px;
+            padding: 20px 16px;
         }
 
         .tab-view.active {
@@ -597,70 +412,50 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ================= HOW IT WORKS (3 COLUMNS) ================= */
-        .section-title-wrap {
-            text-align: center;
-            margin: 32px 0 24px 0;
-        }
-
-        .section-title-wrap h2 {
-            font-size: 1.6rem;
-            color: #ffffff;
-            font-weight: 900;
-            margin-bottom: 6px;
-        }
-
-        .section-title-wrap p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            max-width: 580px;
-            margin: 0 auto;
-        }
-
+        /* ================= FEATURE CARDS ================= */
         .feature-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px;
-            margin-bottom: 36px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 24px 0 32px 0;
         }
 
         .feature-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 22px;
-            position: relative;
+            padding: 20px;
             transition: all 0.3s;
         }
 
         .feature-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             border-color: var(--primary);
             box-shadow: var(--shadow-glow);
         }
 
         .feature-icon-box {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             background: rgba(0, 210, 255, 0.12);
             color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 14px;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
         }
 
         .feature-card h3 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: white;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .feature-card p {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: #cbd5e1;
             line-height: 1.5;
         }
@@ -669,7 +464,7 @@
         .tutors-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 18px;
+            gap: 16px;
         }
 
         @media (min-width: 768px) {
@@ -688,7 +483,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 18px;
+            padding: 16px;
             position: relative;
             transition: all 0.3s ease;
             box-shadow: var(--shadow-lg);
@@ -705,24 +500,24 @@
 
         .tutor-top-row {
             display: flex;
-            gap: 14px;
+            gap: 12px;
             align-items: flex-start;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .tutor-avatar-wrap {
             position: relative;
-            width: 72px;
-            height: 72px;
+            width: 68px;
+            height: 68px;
             flex-shrink: 0;
         }
 
         .tutor-avatar-img {
-            width: 72px;
-            height: 72px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2.5px solid var(--primary);
+            border: 2px solid var(--primary);
             background: #1e293b;
         }
 
@@ -730,8 +525,8 @@
             position: absolute;
             bottom: -2px;
             right: -2px;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             background: var(--green-gradient);
             border: 2px solid #06122c;
             border-radius: 50%;
@@ -739,38 +534,32 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.6);
-            animation: pulse-badge 2s infinite ease-in-out;
-        }
-
-        @keyframes pulse-badge {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+            font-size: 0.68rem;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.6);
         }
 
         .tutor-info h3 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 800;
             color: #ffffff;
             margin-bottom: 2px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .tutor-degree-label {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--gold-light);
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
         .tutor-zone-label {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             display: flex;
             align-items: center;
@@ -780,21 +569,21 @@
         .verified-pill-label {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(16, 185, 129, 0.4);
             color: var(--green-light);
-            padding: 3px 9px;
-            border-radius: 20px;
-            font-size: 0.70rem;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 0.68rem;
             font-weight: 800;
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
         .tutor-quote-bio {
-            font-size: 0.82rem;
+            font-size: 0.80rem;
             color: #cbd5e1;
-            margin: 8px 0 12px 0;
+            margin: 6px 0 10px 0;
             line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -805,27 +594,18 @@
         .tutor-tags-box {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
-            margin-bottom: 12px;
+            gap: 4px;
+            margin-bottom: 10px;
         }
 
         .tag-subject {
             background: rgba(0, 210, 255, 0.1);
             border: 1px solid rgba(0, 210, 255, 0.25);
             color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 0.70rem;
             font-weight: 700;
-        }
-
-        .tag-level {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-light);
-            color: var(--text-muted);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.72rem;
         }
 
         .tutor-card-foot {
@@ -833,100 +613,54 @@
             justify-content: space-between;
             align-items: center;
             border-top: 1px solid var(--border-light);
-            padding-top: 12px;
+            padding-top: 10px;
             margin-top: auto;
         }
 
         .tutor-hourly-rate {
-            font-size: 0.95rem;
+            font-size: 0.90rem;
             font-weight: 900;
             color: var(--gold-light);
-        }
-
-        .tutor-hourly-rate span {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: normal;
         }
 
         .btn-book-action {
             background: var(--primary-gradient);
             color: #06122c;
             border: none;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 4px;
-            transition: all 0.2s;
-        }
-
-        .btn-book-action:hover {
-            transform: scale(0.98);
         }
 
         .btn-whatsapp-round {
             background: #25d366;
             color: white;
             border: none;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.90rem;
         }
 
-        /* ================= CERTIFICATION UPLOAD FORM ================= */
-        .certif-form-wrap {
-            background: var(--bg-card);
-            border: 1.5px solid var(--gold);
-            border-radius: var(--radius-xl);
-            padding: 28px;
-            box-shadow: var(--shadow-lg);
-            margin-bottom: 24px;
-        }
-
-        .upload-dropzone {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1.5px dashed var(--border);
-            border-radius: var(--radius-md);
-            padding: 18px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-bottom: 14px;
-        }
-
-        .upload-dropzone:hover {
-            border-color: var(--primary);
-            background: rgba(0, 210, 255, 0.05);
-        }
-
-        .upload-preview-img {
-            max-height: 140px;
-            max-width: 100%;
-            border-radius: 8px;
-            margin-top: 10px;
-            border: 1px solid var(--border);
-            display: none;
-        }
-
-        /* Form Inputs */
+        /* ================= FORM STYLES ================= */
         .form-control-custom {
             width: 100%;
             background: rgba(6, 18, 44, 0.7);
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            padding: 10px 14px;
+            padding: 9px 12px;
             color: #ffffff;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             outline: none;
             transition: all 0.2s;
         }
@@ -936,7 +670,31 @@
             box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.2);
         }
 
-        /* ================= MODALS & POPUPS ================= */
+        .upload-dropzone {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-dropzone:hover {
+            border-color: var(--primary);
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .upload-preview-img {
+            max-height: 120px;
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        /* ================= MODALS ================= */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -958,7 +716,7 @@
             border-radius: var(--radius-xl);
             width: 100%;
             max-width: 520px;
-            padding: 24px;
+            padding: 22px;
             max-height: 90vh;
             overflow-y: auto;
             position: relative;
@@ -967,24 +725,18 @@
 
         .modal-close-btn {
             position: absolute;
-            top: 14px;
-            right: 14px;
+            top: 12px;
+            right: 12px;
             background: rgba(255, 255, 255, 0.08);
             border: none;
             color: var(--text-muted);
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .modal-close-btn:hover {
-            color: white;
-            background: rgba(239, 68, 68, 0.3);
         }
 
         /* ================= TOAST NOTIFICATION ================= */
@@ -995,9 +747,9 @@
             transform: translateX(-50%);
             background: var(--primary-gradient);
             color: #06122c;
-            padding: 10px 24px;
+            padding: 9px 20px;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 800;
             display: none;
             z-index: 6000;
@@ -1006,7 +758,7 @@
             white-space: nowrap;
         }
 
-        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE) ================= */
+        /* ================= BOTTOM NAVIGATION (MOBILE) ================= */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -1065,7 +817,6 @@
                 <span class="desktop-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Trouver un Prof</span></span>
                 <span class="desktop-link" id="desk-certif" onclick="switchTab('certif')"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
                 <span class="desktop-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-user-tie"></i> <span data-i18n="nav_teacher">Espace Prof</span></span>
-                <span class="desktop-link" id="desk-admin" onclick="switchTab('admin')"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_admin">Admin</span></span>
             </nav>
         </div>
 
@@ -1076,23 +827,16 @@
                 <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
             </div>
 
-            <button class="btn-header-teacher" onclick="switchTab('certif')">
-                <i class="fa-solid fa-award"></i> <span data-i18n="btn_be_tutor">Devenir Enseignant</span>
-            </button>
-
             <button class="btn-header-auth" id="authBtnHeader" onclick="openAuthModal()">
                 <i class="fa-solid fa-circle-user"></i> <span id="authBtnHeaderText" data-i18n="btn_login_signup">Connexion</span>
             </button>
         </div>
     </header>
 
-    <!-- ================= VIEW 1: BUILT-IN STYLE HERO & LANDING ================= -->
+    <!-- ================= VIEW 1: BUILT-IN HERO & PRESENTATION ================= -->
     <main id="tab-home" class="tab-view active" style="max-width:100%; padding:0;">
-        
-        <!-- HERO SECTION (BUILT IN DESIGN) -->
         <section class="builtin-hero">
             <div class="hero-container">
-                <!-- Left: Headline & Match Bar -->
                 <div>
                     <div class="hero-kicker">
                         <i class="fa-solid fa-circle-check"></i> <span data-i18n="hero_kicker">Plateforme N°1 de Répétition à Domicile</span>
@@ -1103,16 +847,16 @@
                     </h1>
 
                     <div class="hero-stats-line">
-                        <div><span>1.2K+</span> <span data-i18n="stat_line_1">Enseignants Audités</span></div>
+                        <div><span id="heroStatCertifiedCount">0</span> <span data-i18n="stat_line_1">Enseignants Certifiés</span></div>
                         <div>•</div>
-                        <div><span>100%</span> <span data-i18n="stat_line_2">CNI & Diplômes Vérifiés</span></div>
+                        <div><span>100%</span> <span data-i18n="stat_line_2">CNI & Diplômes Audités</span></div>
                         <div>•</div>
-                        <div><span>18K+</span> <span data-i18n="stat_line_3">Heures de Cours</span></div>
+                        <div><span>100%</span> <span data-i18n="stat_line_3">À Domicile</span></div>
                     </div>
 
-                    <!-- BUILT IN STYLE SEARCH BAR -->
+                    <!-- SEARCH BAR -->
                     <div class="builtin-search-box">
-                        <input type="text" id="heroSubjectInput" class="search-input-field" placeholder="Matière (ex: Mathématiques, Physique, Français)...">
+                        <input type="text" id="heroSubjectInput" class="search-input-field" placeholder="Matière (Mathématiques, Français, Physique)...">
                         <div class="search-divider"></div>
                         <select id="heroLevelSelect" class="search-input-field">
                             <option value="" data-i18n="opt_all_levels">Tous Niveaux (Primaire, Collège, Lycée)</option>
@@ -1124,8 +868,8 @@
                         <div class="search-divider"></div>
                         <select id="heroCitySelect" class="search-input-field">
                             <option value="" data-i18n="opt_all_cities">Toutes les Villes</option>
-                            <option value="Douala">Douala (Akwa, Bonapriso, Bonamoussadi)</option>
-                            <option value="Yaoundé">Yaoundé (Bastos, Biyem-Assi, Melen)</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Yaoundé">Yaoundé</option>
                             <option value="Bafoussam">Bafoussam</option>
                             <option value="Abidjan">Abidjan</option>
                             <option value="Dakar">Dakar</option>
@@ -1136,7 +880,6 @@
                         </button>
                     </div>
 
-                    <!-- Trust Pills -->
                     <div class="hero-trust-pills">
                         <div class="trust-pill-item"><i class="fa-solid fa-id-card"></i> <span data-i18n="pill_cni">CNI & Récépissé Audités</span></div>
                         <div class="trust-pill-item"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="pill_diploma">Diplômes d'État Vérifiés</span></div>
@@ -1145,142 +888,77 @@
                     </div>
                 </div>
 
-                <!-- Right: Realistic Carousel / Slider of African Certified Teachers -->
+                <!-- Right Presentation Card -->
                 <div>
-                    <div class="slider-wrapper-card">
-                        <div class="slider-header-badge">
-                            <span style="font-size:0.8rem; font-weight:800; color:white;"><i class="fa-solid fa-star" style="color:var(--gold);"></i> <span data-i18n="slider_heading">Répétiteurs Certifiés en Action</span></span>
-                            <div class="slider-live-tag">
-                                <div class="slider-live-dot"></div> <span data-i18n="tag_active_now">Enseignant Actif</span>
-                            </div>
+                    <div class="hero-presentation-card">
+                        <div class="hero-presentation-badge">
+                            <i class="fa-solid fa-award"></i>
                         </div>
-
-                        <!-- SLIDES -->
-                        <div class="carousel-container" id="heroCarousel">
-                            <!-- Slide 1: African Male Math Teacher -->
-                            <div class="slide-item active">
-                                <div class="slide-hero-image-box">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" alt="Professeur de Mathématiques">
-                                    <div class="slide-certified-floating-tag">
-                                        <i class="fa-solid fa-shield-check" style="color:var(--green);"></i> Badge Certifié & Vérifié
-                                    </div>
-                                    <div class="slide-rate-tag">3 500 FCFA / h</div>
-                                </div>
-                                <div class="slide-info-row">
-                                    <h3>Prof. Michel Tchuente <i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.9rem;"></i></h3>
-                                    <p><i class="fa-solid fa-graduation-cap"></i> Master 2 Mathématiques • Yaoundé I & ENS</p>
-                                    <p class="slide-quote">« 8 ans d'encadrement intensif en Mathématiques & Physique pour les classes de 3ème, 1ère et Tle C/D. »</p>
-                                    <button class="btn-search-match" style="width:100%;" onclick="openBookingModal('tut-1')">
-                                        <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btn_book_home">Réserver ce Professeur à Domicile</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Slide 2: African Female Literature/French Teacher -->
-                            <div class="slide-item">
-                                <div class="slide-hero-image-box">
-                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Professeur de Français">
-                                    <div class="slide-certified-floating-tag">
-                                        <i class="fa-solid fa-shield-check" style="color:var(--green);"></i> Badge Certifié & Vérifié
-                                    </div>
-                                    <div class="slide-rate-tag">4 000 FCFA / h</div>
-                                </div>
-                                <div class="slide-info-row">
-                                    <h3>Dr. Jeanne Ngono <i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.9rem;"></i></h3>
-                                    <p><i class="fa-solid fa-graduation-cap"></i> Doctorat Littérature • Université de Douala</p>
-                                    <p class="slide-quote">« Préparation au Probatoire & Baccalauréat en Français et Philosophie. Méthodologie d'excellence. »</p>
-                                    <button class="btn-search-match" style="width:100%;" onclick="openBookingModal('tut-2')">
-                                        <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btn_book_home">Réserver ce Professeur à Domicile</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Slide 3: African Male Computer Science / Tech Tutor -->
-                            <div class="slide-item">
-                                <div class="slide-hero-image-box">
-                                    <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=700&q=80" alt="Ingénieur Répétiteur">
-                                    <div class="slide-certified-floating-tag">
-                                        <i class="fa-solid fa-shield-check" style="color:var(--green);"></i> Badge Certifié & Vérifié
-                                    </div>
-                                    <div class="slide-rate-tag">4 500 FCFA / h</div>
-                                </div>
-                                <div class="slide-info-row">
-                                    <h3>Ing. David Kamdem <i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.9rem;"></i></h3>
-                                    <p><i class="fa-solid fa-graduation-cap"></i> Ingénieur Polytechnique • Informatique & Maths</p>
-                                    <p class="slide-quote">« Cours de sciences exactes, algorithmique et programmation Python à domicile. »</p>
-                                    <button class="btn-search-match" style="width:100%;" onclick="openBookingModal('tut-3')">
-                                        <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btn_book_home">Réserver ce Professeur à Domicile</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SLIDER CONTROLS -->
-                        <div class="slider-controls-bar">
-                            <button class="slider-arrow-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <div class="slider-dots">
-                                <div class="slider-dot active" onclick="goToSlide(0)"></div>
-                                <div class="slider-dot" onclick="goToSlide(1)"></div>
-                                <div class="slider-dot" onclick="goToSlide(2)"></div>
-                            </div>
-                            <button class="slider-arrow-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+                        <h3 style="font-size:1.15rem; color:white; font-weight:800; margin-bottom:8px;" data-i18n="hero_card_title">Vous êtes Enseignant Répétiteur ?</h3>
+                        <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:16px;" data-i18n="hero_card_desc">
+                            Inscrivez-vous, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
+                        </p>
+                        <div style="display:flex; justify-content:center; gap:8px;">
+                            <button class="btn-search-match" onclick="switchTab('certif')">
+                                <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_certif_now">Déposer mes Pièces</span>
+                            </button>
+                            <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:8px 14px; border-radius:30px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+                                <span data-i18n="tab_signup">S'inscrire</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- MAIN CONTENT CONTAINER -->
-        <div style="max-width:1200px; margin:0 auto; padding:24px 18px;">
-            
-            <!-- SECTION: HOW IT WORKS (3 CARDS) -->
-            <div class="section-title-wrap">
-                <h2 data-i18n="how_works_h2">Pourquoi choisir REPET-PRO pour vos répétitions ?</h2>
-                <p data-i18n="how_works_p">La première plateforme qui audite minutieusement chaque enseignant avant de l'envoyer dans les familles.</p>
+        <!-- HOW IT WORKS SECTION -->
+        <div style="max-width:1150px; margin:0 auto; padding:24px 16px;">
+            <div style="text-align:center; margin-bottom:20px;">
+                <h2 style="font-size:1.45rem; color:white; font-weight:900;" data-i18n="how_works_h2">Comment fonctionne REPET-PRO ?</h2>
+                <p style="font-size:0.82rem; color:var(--text-muted); max-width:540px; margin:4px auto 0 auto;" data-i18n="how_works_p">
+                    Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.
+                </p>
             </div>
 
             <div class="feature-cards-grid">
                 <div class="feature-card">
-                    <div class="feature-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-icon-box"><i class="fa-solid fa-id-card"></i></div>
                     <h3 data-i18n="f1_title">1. Audit CNI & Diplômes</h3>
                     <p data-i18n="f1_desc">Chaque enseignant télécharge obligatoirement sa CNI / Récépissé et ses diplômes universitaires certifiés.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-box" style="background:rgba(245, 158, 11, 0.15); color:var(--gold);"><i class="fa-solid fa-award"></i></div>
                     <h3 data-i18n="f2_title">2. Badge Officiel de Certification</h3>
-                    <p data-i18n="f2_desc">Après vérification manuelle par l'administrateur, le tuteur reçoit son badge officiel avec identifiant unique.</p>
+                    <p data-i18n="f2_desc">Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-box" style="background:rgba(16, 185, 129, 0.15); color:var(--green);"><i class="fa-solid fa-house-chimney-user"></i></div>
                     <h3 data-i18n="f3_title">3. Cours à Domicile & Suivi</h3>
-                    <p data-i18n="f3_desc">Les parents réservent directement l'enseignant idéal dans leur quartier avec contact WhatsApp immédiat.</p>
+                    <p data-i18n="f3_desc">Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.</p>
                 </div>
             </div>
 
-            <!-- FEATURED CERTIFIED TUTORS -->
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-                <h2 style="font-size:1.35rem; color:white; font-weight:800; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-star" style="color:var(--gold);"></i> <span data-i18n="featured_tutors_h2">Répétiteurs Certifiés Disponibles</span>
-                </h2>
-                <span style="color:var(--primary); font-size:0.85rem; font-weight:700; cursor:pointer;" onclick="switchTab('tutors')"><span data-i18n="view_all">Voir tout l'annuaire</span> &rarr;</span>
+            <!-- Footer Secure Admin Link -->
+            <div style="text-align:center; padding:18px 0; border-top:1px solid var(--border-light); font-size:0.75rem; color:var(--text-muted);">
+                <span>&copy; 2026 REPET-PRO. Tous droits réservés.</span> • 
+                <span onclick="promptAdminLogin()" style="cursor:pointer; color:#fca5a5; text-decoration:underline;">
+                    <i class="fa-solid fa-lock"></i> Accès Dashboard Administrateur
+                </span>
             </div>
-
-            <div class="tutors-grid" id="homeTutorsList"></div>
         </div>
     </main>
 
     <!-- ================= VIEW 2: TUTORS DIRECTORY ================= -->
     <main id="tab-tutors" class="tab-view">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <h2 style="font-size:1.35rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire Complet des Répétiteurs Certifiés</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés</span>
             </h2>
-            <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:3px 12px; border-radius:15px; font-weight:800; font-size:0.78rem;">0</span>
+            <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
         </div>
 
-        <!-- SEARCH BAR -->
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; margin-bottom:20px;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px; margin-bottom:18px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
                 <input type="text" id="dirKeywordInput" class="form-control-custom" placeholder="Nom, Matière ou Quartier..." oninput="applyDirectoryFilters()">
                 <select id="dirLevelSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
                     <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
@@ -1296,101 +974,98 @@
             </div>
         </div>
 
-        <!-- TUTORS GRID -->
+        <!-- LISTING GRID -->
         <div class="tutors-grid" id="directoryTutorsGrid"></div>
     </main>
 
     <!-- ================= VIEW 3: TEACHER CERTIFICATION PORTAL ================= -->
     <main id="tab-certif" class="tab-view">
-        <div class="certif-form-wrap">
-            <div style="text-align:center; margin-bottom:22px;">
-                <div style="width:70px; height:70px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; box-shadow:0 0 25px rgba(245,158,11,0.4);">
+        <div style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:22px; margin-bottom:20px;">
+            <div style="text-align:center; margin-bottom:18px;">
+                <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto;">
                     <i class="fa-solid fa-award"></i>
                 </div>
-                <h2 style="font-size:1.5rem; color:white; font-weight:900;" data-i18n="certif_title">Espace Certification & Dépôt des Pièces</h2>
-                <p style="font-size:0.85rem; color:var(--text-muted); max-width:620px; margin:6px auto 0 auto;" data-i18n="certif_subtitle">
-                    Déposez vos justificatifs authentiques (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé sur votre profil.
+                <h2 style="font-size:1.35rem; color:white; font-weight:900;" data-i18n="certif_title">Dépôt des Pièces de Certification</h2>
+                <p style="font-size:0.8rem; color:var(--text-muted); max-width:580px; margin:4px auto 0 auto;" data-i18n="certif_subtitle">
+                    Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé.
                 </p>
             </div>
 
             <form id="certifForm" onsubmit="handleCertifFormSubmit(event)">
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_name">Nom complet de l'Enseignant *</label>
-                        <input type="text" id="cName" class="form-control-custom" required placeholder="Ex: Prof. Michel Tchuente">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet de l'Enseignant *</label>
+                        <input type="text" id="cName" class="form-control-custom" required placeholder="Ex: Jean Paul Ndongo">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_phone">Numéro Téléphone / WhatsApp *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Numéro Téléphone / WhatsApp *</label>
                         <input type="tel" id="cPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
                         <input type="email" id="cEmail" class="form-control-custom" required placeholder="enseignant@gmail.com">
                     </div>
                 </div>
 
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_subjects">Matières enseignées *</label>
-                        <input type="text" id="cSubjects" class="form-control-custom" required placeholder="Ex: Mathématiques, Physique-Chimie">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_subjects">Matières enseignées *</label>
+                        <input type="text" id="cSubjects" class="form-control-custom" required placeholder="Ex: Mathématiques, Physique">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_areas">Ville & Quartiers desservis *</label>
-                        <input type="text" id="cAreas" class="form-control-custom" required placeholder="Ex: Douala (Akwa, Bonapriso, Bonamoussadi)">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_areas">Ville & Quartiers desservis *</label>
+                        <input type="text" id="cAreas" class="form-control-custom" required placeholder="Ex: Douala (Akwa, Bonapriso)">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_rate">Tarif Horaire souhaité *</label>
-                        <input type="text" id="cRate" class="form-control-custom" required placeholder="Ex: 3 500 FCFA / h ou 20 € / h">
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px;">
-                    <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_diploma">Diplôme le plus élevé *</label>
-                        <input type="text" id="cDiploma" class="form-control-custom" required placeholder="Ex: Master 2 en Mathématiques / DIPES II">
-                    </div>
-                    <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_university">Université / École d'obtention *</label>
-                        <input type="text" id="cUniversity" class="form-control-custom" required placeholder="Ex: Université de Yaoundé I / ENS">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_rate">Tarif Horaire souhaité *</label>
+                        <input type="text" id="cRate" class="form-control-custom" required placeholder="Ex: 3 500 FCFA / h">
                     </div>
                 </div>
 
-                <!-- 3 DOCUMENT UPLOAD DROPZONES -->
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:18px;">
-                    <!-- 1. Photo de Profil -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_diploma">Diplôme le plus élevé *</label>
+                        <input type="text" id="cDiploma" class="form-control-custom" required placeholder="Ex: Master 2 / Licence / DIPES">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_university">Université / École d'obtention *</label>
+                        <input type="text" id="cUniversity" class="form-control-custom" required placeholder="Ex: Université de Yaoundé I">
+                    </div>
+                </div>
+
+                <!-- 3 UPLOADS -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
                     <div class="upload-dropzone" onclick="document.getElementById('inputPhotoFile').click()">
                         <input type="file" id="inputPhotoFile" accept="image/*" style="display:none;" onchange="handleDocUpload(event, 'previewPhoto', 'lblPhoto')">
-                        <i class="fa-solid fa-camera" style="font-size:1.8rem; color:var(--primary); margin-bottom:6px;"></i>
-                        <h4 style="font-size:0.85rem; color:white;" data-i18n="up_photo">1. Photo de Profil Professionnelle</h4>
-                        <p style="font-size:0.72rem; color:var(--text-muted);" id="lblPhoto">Touchez pour sélectionner votre photo</p>
+                        <i class="fa-solid fa-camera" style="font-size:1.5rem; color:var(--primary); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_photo">1. Photo de Profil</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblPhoto">Touchez pour sélectionner</p>
                         <img id="previewPhoto" class="upload-preview-img" alt="Photo">
                     </div>
 
-                    <!-- 2. CNI ou Récépissé -->
                     <div class="upload-dropzone" onclick="document.getElementById('inputCniFile').click()">
                         <input type="file" id="inputCniFile" accept="image/*,application/pdf" style="display:none;" onchange="handleDocUpload(event, 'previewCni', 'lblCni')">
-                        <i class="fa-solid fa-id-card" style="font-size:1.8rem; color:var(--gold); margin-bottom:6px;"></i>
-                        <h4 style="font-size:0.85rem; color:white;" data-i18n="up_cni">2. CNI ou Récépissé d'Identité</h4>
-                        <p style="font-size:0.72rem; color:var(--text-muted);" id="lblCni">Photo ou scan de la pièce d'identité</p>
+                        <i class="fa-solid fa-id-card" style="font-size:1.5rem; color:var(--gold); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_cni">2. CNI ou Récépissé</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblCni">Photo de la pièce</p>
                         <img id="previewCni" class="upload-preview-img" alt="CNI">
                     </div>
 
-                    <!-- 3. Diplôme Universitaire -->
                     <div class="upload-dropzone" onclick="document.getElementById('inputDiplomaFile').click()">
                         <input type="file" id="inputDiplomaFile" accept="image/*,application/pdf" style="display:none;" onchange="handleDocUpload(event, 'previewDiploma', 'lblDiploma')">
-                        <i class="fa-solid fa-graduation-cap" style="font-size:1.8rem; color:var(--green); margin-bottom:6px;"></i>
-                        <h4 style="font-size:0.85rem; color:white;" data-i18n="up_diploma">3. Diplôme Académique</h4>
-                        <p style="font-size:0.72rem; color:var(--text-muted);" id="lblDiploma">Scan ou photo de votre diplôme</p>
+                        <i class="fa-solid fa-graduation-cap" style="font-size:1.5rem; color:var(--green); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_diploma">3. Diplôme Académique</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblDiploma">Scan du diplôme</p>
                         <img id="previewDiploma" class="upload-preview-img" alt="Diplôme">
                     </div>
                 </div>
 
-                <div style="margin-bottom:18px;">
-                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_bio">Présentation & Expérience pédagogique (Bio) *</label>
-                    <textarea id="cBio" class="form-control-custom" style="height:80px;" required placeholder="Expliquez votre méthodologie de travail, vos années d'expérience et vos résultats aux examens..."></textarea>
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_bio">Présentation & Expérience (Bio) *</label>
+                    <textarea id="cBio" class="form-control-custom" style="height:70px;" required placeholder="Expliquez votre méthodologie de répétition à domicile et vos réussites..."></textarea>
                 </div>
 
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:14px; font-size:0.95rem;">
+                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:12px; font-size:0.90rem;">
                     <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_submit_certif">Soumettre mon Dossier pour Certification</span>
                 </button>
             </form>
@@ -1399,77 +1074,78 @@
 
     <!-- ================= VIEW 4: TEACHER DASHBOARD ================= -->
     <main id="tab-teacher" class="tab-view">
-        <div id="teacherLoggedOutState" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:28px; text-align:center; margin-bottom:20px;">
-            <div style="font-size:2.8rem; color:var(--gold); margin-bottom:12px;"><i class="fa-solid fa-lock"></i></div>
-            <h2 style="font-size:1.35rem; color:white; font-weight:800;" data-i18n="t_portal_title">Espace Réservé aux Enseignants</h2>
-            <p style="font-size:0.85rem; color:var(--text-muted); max-width:500px; margin:6px auto 18px auto;" data-i18n="t_portal_desc">
+        <div id="teacherLoggedOutState" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:24px; text-align:center;">
+            <div style="font-size:2.5rem; color:var(--gold); margin-bottom:10px;"><i class="fa-solid fa-lock"></i></div>
+            <h2 style="font-size:1.25rem; color:white; font-weight:800;" data-i18n="t_portal_title">Espace Réservé aux Enseignants</h2>
+            <p style="font-size:0.80rem; color:var(--text-muted); max-width:480px; margin:4px auto 16px auto;" data-i18n="t_portal_desc">
                 Connectez-vous pour suivre l'état de votre badge de certification et consulter les demandes de répétition reçues des parents.
             </p>
-            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
                 <button class="btn-header-auth" onclick="openAuthModal('login')">
                     <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="tab_login">Se Connecter (Login)</span>
                 </button>
-                <button class="btn-header-teacher" onclick="openAuthModal('signup')">
+                <button onclick="openAuthModal('signup')" style="background:rgba(0,210,255,0.12); color:var(--primary); border:1.5px solid var(--primary); padding:7px 16px; border-radius:20px; font-weight:800; font-size:0.78rem; cursor:pointer;">
                     <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte (Sign Up)</span>
                 </button>
             </div>
         </div>
 
         <div id="teacherLoggedInState" style="display:none;">
-            <!-- Profile Card -->
-            <div style="background:linear-gradient(135deg, #0e224d 0%, #06122c 100%); border:1.5px solid var(--primary); border-radius:var(--radius-xl); padding:22px; margin-bottom:18px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-                    <div style="display:flex; gap:14px; align-items:center;">
-                        <div style="position:relative; width:75px; height:75px;">
-                            <img id="dashAvatarImg" src="icons/icon-192.png" style="width:75px; height:75px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
+            <div style="background:linear-gradient(135deg, #0e224d 0%, #06122c 100%); border:1.5px solid var(--primary); border-radius:var(--radius-xl); padding:18px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <div style="position:relative; width:68px; height:68px;">
+                            <img id="dashAvatarImg" src="icons/icon-192.png" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
                             <div id="dashVerifiedIcon" class="verified-badge-floating" style="display:none;"><i class="fa-solid fa-check"></i></div>
                         </div>
                         <div>
-                            <h2 style="font-size:1.2rem; color:white; font-weight:800;" id="dashTutorName">Professeur</h2>
-                            <p style="font-size:0.82rem; color:var(--gold-light); font-weight:700;" id="dashTutorDiploma">Diplôme</p>
+                            <h2 style="font-size:1.1rem; color:white; font-weight:800;" id="dashTutorName">Professeur</h2>
+                            <p style="font-size:0.78rem; color:var(--gold-light); font-weight:700;" id="dashTutorDiploma">Diplôme</p>
                             <div id="dashBadgeStatusBox"></div>
                         </div>
                     </div>
-                    <button onclick="logoutTutor()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:700; cursor:pointer;">
+                    <button onclick="logoutTutor()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:20px; font-size:0.72rem; font-weight:700; cursor:pointer;">
                         <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">Déconnexion</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Booking Requests from Parents -->
-            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:20px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                    <h3 style="font-size:1.1rem; color:white; font-weight:800;"><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="req_h3">Demandes de Cours Reçues</span></h3>
-                    <span id="dashRequestsBadgeCount" style="background:var(--gold); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
+            <!-- Booking Requests Received -->
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="font-size:1rem; color:white; font-weight:800;"><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="req_h3">Demandes de Cours Reçues</span></h3>
+                    <span id="dashRequestsBadgeCount" style="background:var(--gold); color:#06122c; padding:2px 8px; border-radius:12px; font-weight:800; font-size:0.72rem;">0</span>
                 </div>
                 <div id="dashBookingsContainer"></div>
             </div>
         </div>
     </main>
 
-    <!-- ================= VIEW 5: ADMIN VALIDATION BACKOFFICE ================= -->
+    <!-- ================= VIEW 5: ADMIN DASHBOARD (CORBEILLE + ÉDITION + VALIDATION) ================= -->
     <main id="tab-admin" class="tab-view">
-        <div style="background:linear-gradient(135deg, #101f44 0%, #061026 100%); border:2px solid var(--red); border-radius:var(--radius-xl); padding:22px; margin-bottom:24px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_h2">Administration — Contrôle CNI & Diplômes</span>
+        <div style="background:linear-gradient(135deg, #101f44 0%, #061026 100%); border:2px solid var(--red); border-radius:var(--radius-xl); padding:20px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="font-size:1.2rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span>Dashboard Administrateur — Contrôle & Gestion</span>
                 </h2>
-                <span style="font-size:0.72rem; background:rgba(239,68,68,0.2); color:#fca5a5; padding:3px 10px; border-radius:12px; font-weight:800;">Validation Officielle</span>
+                <button onclick="logoutAdmin()" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:4px 10px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
+                    Quitter Admin
+                </button>
             </div>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;" data-i18n="admin_desc">
-                Examinez les pièces d'identité et diplômes déposés par les enseignants pour activer ou révoquer leur Badge Certifié.
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
+                Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.
             </p>
 
             <div style="overflow-x:auto;">
-                <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+                <table style="width:100%; border-collapse:collapse; font-size:0.80rem;">
                     <thead>
                         <tr style="border-bottom:1px solid var(--border-light); color:var(--primary);">
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_photo">Photo</th>
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_name">Enseignant</th>
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_degree">Diplôme</th>
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_docs">Pièces Justificatives</th>
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_status">Statut</th>
-                            <th style="padding:10px 8px; text-align:left;" data-i18n="th_action">Action Admin</th>
+                            <th style="padding:8px 6px; text-align:left;">Photo</th>
+                            <th style="padding:8px 6px; text-align:left;">Enseignant & Contact</th>
+                            <th style="padding:8px 6px; text-align:left;">Diplôme</th>
+                            <th style="padding:8px 6px; text-align:left;">Pièces</th>
+                            <th style="padding:8px 6px; text-align:left;">Statut Badge</th>
+                            <th style="padding:8px 6px; text-align:left;">Gestion & Corbeille</th>
                         </tr>
                     </thead>
                     <tbody id="adminTableBody"></tbody>
@@ -1483,45 +1159,44 @@
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:16px;">
-                <div class="logo-emblem" style="margin:0 auto 8px auto;"><i class="fa-solid fa-user-graduate"></i></div>
-                <h3 style="font-size:1.15rem; color:white; font-weight:900;" id="authModalTitle">Connexion Enseignant</h3>
-                <p style="font-size:0.78rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à votre espace répétiteur</p>
+            <div style="text-align:center; margin-bottom:14px;">
+                <div class="logo-emblem" style="margin:0 auto 6px auto;"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;" id="authModalTitle">Connexion Enseignant</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à votre espace répétiteur</p>
             </div>
 
-            <!-- Mode Tabs -->
-            <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:16px;">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" style="flex:1; background:var(--primary-gradient); color:#06122c; border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_login">
+            <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:14px;">
+                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" style="flex:1; background:var(--primary-gradient); color:#06122c; border:none; padding:7px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;" data-i18n="tab_login">
                     Se Connecter (Login)
                 </button>
-                <button type="button" id="tabSignupBtn" onclick="switchAuthTab('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_signup">
+                <button type="button" id="tabSignupBtn" onclick="switchAuthTab('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:7px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;" data-i18n="tab_signup">
                     Créer un Compte (Sign Up)
                 </button>
             </div>
 
             <form id="authForm" onsubmit="submitAuthForm(event)">
                 <div id="signupGroupFields" style="display:none;">
-                    <div style="margin-bottom:10px;">
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_name">Nom complet *</label>
+                    <div style="margin-bottom:8px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
                         <input type="text" id="authNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
                     </div>
-                    <div style="margin-bottom:10px;">
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                    <div style="margin-bottom:8px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
                         <input type="tel" id="authPhoneInput" class="form-control-custom" placeholder="+237 6XX XX XX XX">
                     </div>
                 </div>
 
-                <div style="margin-bottom:10px;">
-                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
                     <input type="email" id="authEmailInput" class="form-control-custom" required placeholder="nom@gmail.com">
                 </div>
 
-                <div style="margin-bottom:16px;">
-                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_password">Mot de passe *</label>
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_password">Mot de passe *</label>
                     <input type="password" id="authPasswordInput" class="form-control-custom" required placeholder="••••••••">
                 </div>
 
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:12px;" id="authSubmitBtn">
+                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;" id="authSubmitBtn">
                     <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
                 </button>
             </form>
@@ -1533,48 +1208,104 @@
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:14px;">
-                <h3 style="font-size:1.15rem; color:var(--gold-light); font-weight:900;" data-i18n="book_modal_h3">Réserver un Cours à Domicile</h3>
-                <p style="font-size:0.78rem; color:var(--text-muted);" id="bookTutorTargetInfo">Enseignant sélectionné</p>
+            <div style="text-align:center; margin-bottom:12px;">
+                <h3 style="font-size:1.1rem; color:var(--gold-light); font-weight:900;" data-i18n="book_modal_h3">Réserver un Cours à Domicile</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);" id="bookTutorTargetInfo">Enseignant</p>
             </div>
 
             <form id="bookForm" onsubmit="submitBookingForm(event)">
                 <input type="hidden" id="bookTutorId">
 
-                <div style="margin-bottom:10px;">
-                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
                     <input type="text" id="bParentName" class="form-control-custom" required placeholder="Ex: M. / Mme Kamga">
                 </div>
 
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_class">Classe de l'élève *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_class">Classe de l'élève *</label>
                         <input type="text" id="bClass" class="form-control-custom" required placeholder="Ex: Tle C / 3ème">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_subject">Matière demandée *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_subject">Matière demandée *</label>
                         <input type="text" id="bSubject" class="form-control-custom" required placeholder="Ex: Mathématiques">
                     </div>
                 </div>
 
-                <div style="margin-bottom:10px;">
-                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_address">Quartier & Adresse du domicile *</label>
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_address">Quartier & Adresse du domicile *</label>
                     <input type="text" id="bAddress" class="form-control-custom" required placeholder="Ex: Douala, Bonapriso">
                 </div>
 
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
                         <input type="tel" id="bPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_days">Jours & Heures souhaités *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_days">Jours & Heures souhaités *</label>
                         <input type="text" id="bDays" class="form-control-custom" required placeholder="Ex: Mercredi & Samedi 16h">
                     </div>
                 </div>
 
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:12px;">
+                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;">
                     <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_confirm_book">Confirmer & Envoyer au Répétiteur</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN EDIT TUTOR MODAL ================= -->
+    <div id="modalAdminEdit" class="modal-overlay" onclick="closeAdminEditOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeAdminEdit()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:12px;">
+                <h3 style="font-size:1.1rem; color:var(--primary); font-weight:900;">Modifier / Corriger le Profil Enseignant</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);">Corrigez les erreurs saisies par l'enseignant</p>
+            </div>
+
+            <form id="adminEditForm" onsubmit="saveAdminEditTutor(event)">
+                <input type="hidden" id="editTutorId">
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Nom complet *</label>
+                    <input type="text" id="editName" class="form-control-custom" required>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Téléphone *</label>
+                        <input type="text" id="editPhone" class="form-control-custom" required>
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Tarif horaire *</label>
+                        <input type="text" id="editRate" class="form-control-custom" required>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Diplôme le plus élevé *</label>
+                    <input type="text" id="editDiploma" class="form-control-custom" required>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Matières enseignées *</label>
+                    <input type="text" id="editSubjects" class="form-control-custom" required>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Quartiers & Ville desservis *</label>
+                    <input type="text" id="editAreas" class="form-control-custom" required>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Bio & Expérience *</label>
+                    <textarea id="editBio" class="form-control-custom" style="height:60px;" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Enregistrer les Corrections
                 </button>
             </form>
         </div>
@@ -1585,9 +1316,9 @@
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeInspector()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:14px;">
-                <h3 style="font-size:1.15rem; color:var(--primary); font-weight:900;" data-i18n="inspect_h3">Inspection des Pièces Justificatives</h3>
-                <p style="font-size:0.78rem; color:var(--text-muted);" id="inspectTutorHeader">Nom</p>
+            <div style="text-align:center; margin-bottom:12px;">
+                <h3 style="font-size:1.1rem; color:var(--primary); font-weight:900;" data-i18n="inspect_h3">Inspection des Pièces Justificatives</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);" id="inspectTutorHeader">Nom</p>
             </div>
 
             <div id="inspectContentBox"></div>
@@ -1612,10 +1343,6 @@
             <i class="fa-solid fa-user-tie"></i>
             <span data-i18n="nav_teacher">Espace Prof</span>
         </div>
-        <div class="nav-item" id="nav-admin" onclick="switchTab('admin')">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span data-i18n="nav_admin">Admin</span>
-        </div>
     </nav>
 
     <!-- ================= CORE JAVASCRIPT ================= -->
@@ -1629,15 +1356,13 @@
                 nav_tutors: "Trouver un Prof",
                 nav_certif: "Certification",
                 nav_teacher: "Espace Prof",
-                nav_admin: "Admin",
-                btn_be_tutor: "Devenir Enseignant",
                 btn_login_signup: "Connexion",
                 hero_kicker: "Plateforme N°1 de Répétition à Domicile",
                 hero_title_p1: "Apprendre. Évoluer.",
                 hero_title_p2: "Réussir son Année Scolaire.",
-                stat_line_1: "Enseignants Audités",
-                stat_line_2: "CNI & Diplômes Vérifiés",
-                stat_line_3: "Heures de Cours",
+                stat_line_1: "Enseignants Certifiés",
+                stat_line_2: "CNI & Diplômes Audités",
+                stat_line_3: "À Domicile",
                 opt_all_levels: "Tous Niveaux (Primaire, Collège, Lycée)",
                 opt_all_cities: "Toutes les Villes",
                 btn_search_tutors: "Trouver mon Répétiteur",
@@ -1645,24 +1370,22 @@
                 pill_diploma: "Diplômes d'État Vérifiés",
                 pill_home: "À Domicile dans votre Quartier",
                 pill_wa: "Contact Direct WhatsApp",
-                slider_heading: "Répétiteurs Certifiés en Action",
-                tag_active_now: "Enseignant Actif",
-                btn_book_home: "Réserver ce Professeur à Domicile",
-                how_works_h2: "Pourquoi choisir REPET-PRO pour vos répétitions ?",
-                how_works_p: "La première plateforme qui audite minutieusement chaque enseignant avant de l'envoyer dans les familles.",
+                hero_card_title: "Vous êtes Enseignant Répétiteur ?",
+                hero_card_desc: "Inscrivez-vous, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.",
+                btn_certif_now: "Déposer mes Pièces",
+                how_works_h2: "Comment fonctionne REPET-PRO ?",
+                how_works_p: "Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.",
                 f1_title: "1. Audit CNI & Diplômes",
                 f1_desc: "Chaque enseignant télécharge obligatoirement sa CNI / Récépissé et ses diplômes universitaires certifiés.",
                 f2_title: "2. Badge Officiel de Certification",
-                f2_desc: "Après vérification manuelle par l'administrateur, le tuteur reçoit son badge officiel avec identifiant unique.",
+                f2_desc: "Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.",
                 f3_title: "3. Cours à Domicile & Suivi",
-                f3_desc: "Les parents réservent directement l'enseignant idéal dans leur quartier avec contact WhatsApp immédiat.",
-                featured_tutors_h2: "Répétiteurs Certifiés Disponibles",
-                view_all: "Voir tout l'annuaire",
-                dir_h2: "Annuaire Complet des Répétiteurs Certifiés",
+                f3_desc: "Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.",
+                dir_h2: "Annuaire des Répétiteurs Certifiés",
                 opt_all_tutors: "Tous les Enseignants",
                 opt_certified_only: "Badge Certifié Uniquement",
-                certif_title: "Espace Certification & Dépôt des Pièces",
-                certif_subtitle: "Déposez vos justificatifs authentiques (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé sur votre profil.",
+                certif_title: "Dépôt des Pièces de Certification",
+                certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé.",
                 lbl_name: "Nom complet de l'Enseignant *",
                 lbl_phone: "Numéro Téléphone / WhatsApp *",
                 lbl_email: "Adresse E-mail *",
@@ -1671,10 +1394,10 @@
                 lbl_rate: "Tarif Horaire souhaité *",
                 lbl_diploma: "Diplôme le plus élevé *",
                 lbl_university: "Université / École d'obtention *",
-                up_photo: "1. Photo de Profil Professionnelle",
-                up_cni: "2. CNI ou Récépissé d'Identité",
+                up_photo: "1. Photo de Profil",
+                up_cni: "2. CNI ou Récépissé",
                 up_diploma: "3. Diplôme Académique",
-                lbl_bio: "Présentation & Expérience pédagogique (Bio) *",
+                lbl_bio: "Présentation & Expérience (Bio) *",
                 btn_submit_certif: "Soumettre mon Dossier pour Certification",
                 t_portal_title: "Espace Réservé aux Enseignants",
                 t_portal_desc: "Connectez-vous pour suivre l'état de votre badge de certification et consulter les demandes de répétition reçues des parents.",
@@ -1682,14 +1405,6 @@
                 tab_signup: "Créer un Compte (Sign Up)",
                 btn_logout: "Déconnexion",
                 req_h3: "Demandes de Cours Reçues",
-                admin_h2: "Administration — Contrôle CNI & Diplômes",
-                admin_desc: "Examinez les pièces d'identité et diplômes déposés par les enseignants pour activer ou révoquer leur Badge Certifié.",
-                th_photo: "Photo",
-                th_name: "Enseignant",
-                th_degree: "Diplôme",
-                th_docs: "Pièces Justificatives",
-                th_status: "Statut",
-                th_action: "Action Admin",
                 lbl_password: "Mot de passe *",
                 btn_login_submit: "Valider & Se Connecter",
                 book_modal_h3: "Réserver un Cours à Domicile",
@@ -1706,15 +1421,13 @@
                 nav_tutors: "Find a Tutor",
                 nav_certif: "Certification",
                 nav_teacher: "Tutor Portal",
-                nav_admin: "Admin",
-                btn_be_tutor: "Become a Tutor",
                 btn_login_signup: "Sign In",
-                hero_kicker: "Leading Home Tutoring Platform in Africa",
+                hero_kicker: "Leading Home Tutoring Platform",
                 hero_title_p1: "Learn. Grow.",
                 hero_title_p2: "Master Every School Subject.",
-                stat_line_1: "Audited Tutors",
-                stat_line_2: "National ID & Degrees Verified",
-                stat_line_3: "Home Lesson Hours",
+                stat_line_1: "Certified Tutors",
+                stat_line_2: "National ID & Degrees Audited",
+                stat_line_3: "At Home",
                 opt_all_levels: "All Levels (Primary, Middle, High School)",
                 opt_all_cities: "All Cities",
                 btn_search_tutors: "Find My Home Tutor",
@@ -1722,20 +1435,18 @@
                 pill_diploma: "State Degrees Verified",
                 pill_home: "At Home in Your Neighborhood",
                 pill_wa: "Direct WhatsApp Contact",
-                slider_heading: "Certified Tutors in Action",
-                tag_active_now: "Active Tutor",
-                btn_book_home: "Book This Tutor for Home Lessons",
-                how_works_h2: "Why choose REPET-PRO for home tutoring?",
-                how_works_p: "The first platform that strictly audits every teacher's credentials before introducing them to families.",
+                hero_card_title: "Are You a Home Tutor?",
+                hero_card_desc: "Register, upload your academic credentials, and get your Official Verified Badge to receive regular home lesson bookings.",
+                btn_certif_now: "Upload Credentials",
+                how_works_h2: "How does REPET-PRO work?",
+                how_works_p: "A secure platform ensuring academic excellence and peace of mind for parents.",
                 f1_title: "1. National ID & Degree Audit",
                 f1_desc: "Every tutor must upload their genuine National ID card and certified university degrees.",
                 f2_title: "2. Official Verified Badge",
-                f2_desc: "Upon thorough admin inspection, approved teachers receive an official badge with a unique verification ID.",
+                f2_desc: "Upon admin inspection, approved teachers receive an official badge with a unique verification ID.",
                 f3_title: "3. Home Lessons & WhatsApp",
                 f3_desc: "Parents match with certified teachers in their neighborhood with instant WhatsApp booking.",
-                featured_tutors_h2: "Available Certified Tutors",
-                view_all: "View all directory",
-                dir_h2: "Certified Tutors Directory",
+                dir_h2: "Directory of Certified Tutors",
                 opt_all_tutors: "All Tutors",
                 opt_certified_only: "Certified Badge Only",
                 certif_title: "Tutor Certification Portal",
@@ -1748,7 +1459,7 @@
                 lbl_rate: "Hourly Rate *",
                 lbl_diploma: "Highest Academic Degree *",
                 lbl_university: "University / Institution *",
-                up_photo: "1. Professional Profile Picture",
+                up_photo: "1. Profile Picture",
                 up_cni: "2. National ID Card / Receipt",
                 up_diploma: "3. Academic Diploma",
                 lbl_bio: "Teaching Experience & Bio *",
@@ -1759,14 +1470,6 @@
                 tab_signup: "Register (Sign Up)",
                 btn_logout: "Sign Out",
                 req_h3: "Lesson Requests Received",
-                admin_h2: "Admin Hub — ID & Degree Inspection",
-                admin_desc: "Inspect teachers' National ID cards and academic diplomas to grant or suspend Certified Badges.",
-                th_photo: "Photo",
-                th_name: "Teacher",
-                th_degree: "Degree",
-                th_docs: "Submitted Docs",
-                th_status: "Status",
-                th_action: "Admin Decision",
                 lbl_password: "Password *",
                 btn_login_submit: "Sign In Now",
                 book_modal_h3: "Book Home Tutoring Lessons",
@@ -1797,100 +1500,14 @@
             if (topBadge) topBadge.innerText = lang === 'fr' ? "Répétiteurs Certifiés" : "Certified Home Tutors";
 
             renderTutorsDirectory();
-            renderAdminTable();
+            if (isAdminLoggedIn) renderAdminTable();
         }
 
-        // ================= DATABASE OF AFRICAN CERTIFIED TUTORS =================
-        const DEFAULT_AFRICAN_TUTORS = [
-            {
-                id: 'tut-1',
-                name: 'Prof. Michel Tchuente',
-                email: 'michel.tchuente@repetpro.cm',
-                phone: '+237 699 45 82 10',
-                diplomaTitle: 'Master 2 en Mathématiques & DIPES II',
-                university: 'Université de Yaoundé I & ENS',
-                subjects: ['Mathématiques', 'Physique-Chimie'],
-                levels: ['Collège', 'Lycée', 'Supérieur'],
-                city: 'Douala',
-                areas: 'Akwa, Bonapriso, Bonamoussadi, Bali',
-                rate: '3 500 FCFA / h',
-                bio: 'Enseignant chevronné avec 8 ans d\'expérience dans l\'encadrement intensif des classes d\'examen (3ème, Première, Terminale C & D). Nombreux admis avec mention.',
-                status: 'certified',
-                badgeCode: 'CERT-REPET-2026-001',
-                photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                rating: 4.9,
-                reviewsCount: 38
-            },
-            {
-                id: 'tut-2',
-                name: 'Dr. Jeanne Ngono',
-                email: 'jeanne.ngono@repetpro.cm',
-                phone: '+237 677 34 19 88',
-                diplomaTitle: 'Doctorat en Littérature & Agrégation',
-                university: 'Université de Douala',
-                subjects: ['Français', 'Philosophie', 'Littérature'],
-                levels: ['Collège', 'Lycée'],
-                city: 'Yaoundé',
-                areas: 'Bastos, Biyem-Assi, Melen, Omnisports',
-                rate: '4 000 FCFA / h',
-                bio: 'Spécialiste de la préparation au Baccalauréat et Probatoire en Français et Philosophie. Méthodologie claire, rigueur et astuces de dissertation.',
-                status: 'certified',
-                badgeCode: 'CERT-REPET-2026-002',
-                photoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                rating: 5.0,
-                reviewsCount: 42
-            },
-            {
-                id: 'tut-3',
-                name: 'Ing. David Kamdem',
-                email: 'david.kamdem@repetpro.cm',
-                phone: '+237 655 89 21 04',
-                diplomaTitle: 'Ingénieur de Conception en Génie Informatique',
-                university: 'École Nationale Supérieure Polytechnique',
-                subjects: ['Informatique', 'Mathématiques', 'Physique-Chimie'],
-                levels: ['Lycée', 'Supérieur'],
-                city: 'Douala',
-                areas: 'Makepe, Kotto, Logpom, Bonamoussadi',
-                rate: '4 500 FCFA / h',
-                bio: 'Passionné de pédagogie moderne. Cours de programmation Python, algorithmique et renforcement en sciences exactes pour élèves et étudiants.',
-                status: 'certified',
-                badgeCode: 'CERT-REPET-2026-003',
-                photoUrl: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=400&q=80',
-                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                rating: 4.8,
-                reviewsCount: 26
-            },
-            {
-                id: 'tut-4',
-                name: 'Mme Sandrine Bella',
-                email: 'sandrine.bella@repetpro.cm',
-                phone: '+237 690 12 44 77',
-                diplomaTitle: 'Licence en Sciences de l\'Éducation',
-                university: 'Université de Bafoussam',
-                subjects: ['Français', 'Mathématiques', 'Anglais'],
-                levels: ['Primaire', 'Collège'],
-                city: 'Bafoussam',
-                areas: 'Centre-ville, Djeleng, Banengo',
-                rate: '2 500 FCFA / h',
-                bio: 'Pédagogue patiente pour le cycle primaire et début de collège. Remise à niveau, aide aux devoirs et préparation aux concours d\'entrée en 6ème.',
-                status: 'pending',
-                badgeCode: null,
-                photoUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
-                cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                rating: 4.7,
-                reviewsCount: 14
-            }
-        ];
-
-        let TUTORS = JSON.parse(localStorage.getItem('repet_tutors')) || DEFAULT_AFRICAN_TUTORS;
+        // ================= DATABASE (STARTS WITH REAL DATA ONLY) =================
+        let TUTORS = JSON.parse(localStorage.getItem('repet_tutors')) || [];
         let BOOKINGS = JSON.parse(localStorage.getItem('repet_bookings')) || [];
         let currentTutor = JSON.parse(localStorage.getItem('repet_current_teacher')) || null;
+        let isAdminLoggedIn = false;
 
         function saveState() {
             localStorage.setItem('repet_tutors', JSON.stringify(TUTORS));
@@ -1904,6 +1521,11 @@
 
         // ================= NAVIGATION =================
         function switchTab(tabId) {
+            if (tabId === 'admin' && !isAdminLoggedIn) {
+                promptAdminLogin();
+                return;
+            }
+
             document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.desktop-link').forEach(d => d.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1931,45 +1553,6 @@
             setTimeout(() => { toast.style.display = 'none'; }, 3200);
         }
 
-        // ================= HERO CAROUSEL / SLIDER =================
-        let currentSlideIdx = 0;
-        let slideTimer = null;
-
-        function showSlide(idx) {
-            const slides = document.querySelectorAll('.slide-item');
-            const dots = document.querySelectorAll('.slider-dot');
-            if (slides.length === 0) return;
-
-            if (idx >= slides.length) currentSlideIdx = 0;
-            else if (idx < 0) currentSlideIdx = slides.length - 1;
-            else currentSlideIdx = idx;
-
-            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
-            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlideIdx));
-        }
-
-        function nextSlide() {
-            showSlide(currentSlideIdx + 1);
-            resetSlideTimer();
-        }
-
-        function prevSlide() {
-            showSlide(currentSlideIdx - 1);
-            resetSlideTimer();
-        }
-
-        function goToSlide(idx) {
-            showSlide(idx);
-            resetSlideTimer();
-        }
-
-        function resetSlideTimer() {
-            if (slideTimer) clearInterval(slideTimer);
-            slideTimer = setInterval(() => {
-                showSlide(currentSlideIdx + 1);
-            }, 4500);
-        }
-
         // ================= HERO MATCH SEARCH =================
         function handleHeroSearch() {
             const subj = document.getElementById('heroSubjectInput').value.trim();
@@ -1989,8 +1572,8 @@
             const status = document.getElementById('dirStatusSelect')?.value || '';
 
             const list = TUTORS.filter(t => {
-                const matchKw = !kw || t.name.toLowerCase().includes(kw) || t.subjects.some(s => s.toLowerCase().includes(kw)) || t.city.toLowerCase().includes(kw) || t.areas.toLowerCase().includes(kw);
-                const matchLvl = !level || t.levels.includes(level);
+                const matchKw = !kw || t.name.toLowerCase().includes(kw) || t.subjects.some(s => s.toLowerCase().includes(kw)) || (t.city && t.city.toLowerCase().includes(kw)) || (t.areas && t.areas.toLowerCase().includes(kw));
+                const matchLvl = !level || (t.levels && t.levels.includes(level));
                 const matchStatus = !status || t.status === 'certified';
                 return matchKw && matchLvl && matchStatus;
             });
@@ -1998,11 +1581,12 @@
             renderTutorCardsList(list, 'directoryTutorsGrid');
             const badge = document.getElementById('dirTutorCountBadge');
             if (badge) badge.innerText = list.length;
+            const heroCount = document.getElementById('heroStatCertifiedCount');
+            if (heroCount) heroCount.innerText = TUTORS.filter(t => t.status === 'certified').length;
         }
 
         function renderTutorsDirectory() {
             applyDirectoryFilters();
-            renderTutorCardsList(TUTORS.filter(t => t.status === 'certified').slice(0, 3), 'homeTutorsList');
         }
 
         function renderTutorCardsList(list, containerId) {
@@ -2012,8 +1596,12 @@
             if (list.length === 0) {
                 container.innerHTML = `
                     <div style="grid-column: 1 / -1; text-align:center; padding:35px 20px; background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
-                        <i class="fa-solid fa-user-slash" style="font-size:2rem; color:var(--text-muted); margin-bottom:10px;"></i>
-                        <p style="color:white; font-weight:700;">${currentLang === 'fr' ? 'Aucun répétiteur trouvé pour cette recherche.' : 'No tutors found matching your search.'}</p>
+                        <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
+                        <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
+                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Créez votre compte, déposez vos pièces justificatives et obtenez votre Badge Officiel !' : 'Are you a home tutor? Create your profile, upload your credentials and get your official certified badge!'}</p>
+                        <button class="btn-search-match" style="margin:0 auto;" onclick="switchTab('certif')">
+                            <i class="fa-solid fa-id-card-clip"></i> ${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}
+                        </button>
                     </div>
                 `;
                 return;
@@ -2021,6 +1609,8 @@
 
             container.innerHTML = list.map(t => {
                 const isCertified = t.status === 'certified';
+                const formattedRate = (t.rate || '3 500 FCFA').replace(/\/ *h.*$/i, '').trim();
+
                 return `
                     <div class="tutor-card">
                         <div>
@@ -2035,7 +1625,7 @@
                                         ${isCertified ? `<i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.85rem;" title="Enseignant Certifié"></i>` : ''}
                                     </h3>
                                     <div class="tutor-degree-label"><i class="fa-solid fa-graduation-cap"></i> ${t.diplomaTitle}</div>
-                                    <div class="tutor-zone-label"><i class="fa-solid fa-location-dot"></i> ${t.city} • ${t.areas}</div>
+                                    <div class="tutor-zone-label"><i class="fa-solid fa-location-dot"></i> ${t.city || 'Ville'} • ${t.areas || ''}</div>
                                     
                                     ${isCertified ? `
                                         <div class="verified-pill-label">
@@ -2049,23 +1639,22 @@
                                 </div>
                             </div>
 
-                            <p class="tutor-quote-bio">« ${t.bio} »</p>
+                            <p class="tutor-quote-bio">« ${t.bio || 'Enseignant expérimenté disponible pour cours de répétition à domicile.'} »</p>
 
                             <div class="tutor-tags-box">
-                                ${t.subjects.map(s => `<span class="tag-subject">${s}</span>`).join('')}
-                                ${t.levels.map(l => `<span class="tag-level">${l}</span>`).join('')}
+                                ${(t.subjects || []).map(s => `<span class="tag-subject">${s}</span>`).join('')}
                             </div>
                         </div>
 
                         <div class="tutor-card-foot">
                             <div class="tutor-hourly-rate">
-                                ${t.rate} <span>${currentLang === 'fr' ? '/ h' : '/ hr'}</span>
+                                ${formattedRate} / h
                             </div>
                             <div style="display:flex; gap:6px;">
                                 <button class="btn-book-action" onclick="openBookingModal('${t.id}')">
                                     <i class="fa-solid fa-calendar-plus"></i> ${currentLang === 'fr' ? 'Réserver' : 'Book'}
                                 </button>
-                                <a href="https://wa.me/${t.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil certifié sur REPET-PRO et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your verified profile on REPET-PRO and would like to arrange home lessons.`)}" target="_blank" class="btn-whatsapp-round" title="WhatsApp">
+                                <a href="https://wa.me/${(t.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil certifié sur REPET-PRO et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your verified profile on REPET-PRO and would like to arrange home lessons.`)}" target="_blank" class="btn-whatsapp-round" title="WhatsApp">
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </a>
                             </div>
@@ -2130,11 +1719,9 @@
                 bio: bio,
                 status: 'pending',
                 badgeCode: null,
-                photoUrl: uploadPhotoCache || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-                cniDocUrl: uploadCniCache || 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                diplomaDocUrl: uploadDiplomaCache || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                rating: 5.0,
-                reviewsCount: 1
+                photoUrl: uploadPhotoCache || 'icons/icon-192.png',
+                cniDocUrl: uploadCniCache || '',
+                diplomaDocUrl: uploadDiplomaCache || ''
             };
 
             TUTORS.unshift(newTeacher);
@@ -2194,11 +1781,16 @@
 
             if (activeAuthTab === 'login') {
                 const found = TUTORS.find(t => t.email.toLowerCase() === email);
-                currentTutor = found || TUTORS[0];
-                saveState();
-                closeAuthModal();
-                showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
-                switchTab('teacher');
+                if (found) {
+                    currentTutor = found;
+                    saveState();
+                    closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
+                    switchTab('teacher');
+                } else {
+                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez d'abord vous inscrire (Sign Up)." : "Account not found. Please sign up first.");
+                    switchAuthTab('signup');
+                }
             } else {
                 const newT = {
                     id: 'tut-' + Date.now(),
@@ -2211,15 +1803,13 @@
                     levels: ['Collège', 'Lycée'],
                     city: 'Douala',
                     areas: 'Akwa, Bonamoussadi',
-                    rate: '3 000 FCFA / h',
-                    bio: 'Nouvel enseignant pour cours de répétition à domicile.',
+                    rate: '3 500 FCFA / h',
+                    bio: 'Nouvel enseignant disponible pour cours de répétition à domicile.',
                     status: 'pending',
                     badgeCode: null,
-                    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-                    cniDocUrl: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80',
-                    diplomaDocUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
-                    rating: 5.0,
-                    reviewsCount: 0
+                    photoUrl: 'icons/icon-192.png',
+                    cniDocUrl: '',
+                    diplomaDocUrl: ''
                 };
                 TUTORS.unshift(newT);
                 currentTutor = newT;
@@ -2290,7 +1880,7 @@
 
             if (myBookings.length === 0) {
                 listEl.innerHTML = `
-                    <p style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:16px;">
+                    <p style="color:var(--text-muted); font-size:0.80rem; text-align:center; padding:16px;">
                         ${currentLang === 'fr' ? 'Aucune demande reçue pour le moment. Vos réservations de cours apparaîtront ici.' : 'No bookings yet. Requests from parents will appear here.'}
                     </p>
                 `;
@@ -2298,15 +1888,15 @@
             }
 
             listEl.innerHTML = myBookings.map(b => `
-                <div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--primary); border-radius:8px; padding:12px; margin-bottom:10px;">
+                <div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--primary); border-radius:8px; padding:10px; margin-bottom:8px;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <strong style="color:white; font-size:0.9rem;">${b.parentName}</strong>
+                        <strong style="color:white; font-size:0.88rem;">${b.parentName}</strong>
                         <span style="font-size:0.75rem; color:var(--primary); font-weight:700;"><i class="fa-solid fa-phone"></i> ${b.parentPhone}</span>
                     </div>
-                    <p style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;"><strong>Matière :</strong> ${b.subject} • <strong>Classe :</strong> ${b.studentClass}</p>
-                    <p style="font-size:0.78rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${b.address} • Créneaux: ${b.prefDays}</p>
-                    <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur REPET-PRO.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 12px; border-radius:15px; font-size:0.75rem; text-decoration:none; font-weight:700;">
+                    <p style="font-size:0.80rem; color:#cbd5e1; margin-top:2px;"><strong>Matière :</strong> ${b.subject} • <strong>Classe :</strong> ${b.studentClass}</p>
+                    <p style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${b.address} • Créneaux: ${b.prefDays}</p>
+                    <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur REPET-PRO.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 10px; border-radius:15px; font-size:0.72rem; text-decoration:none; font-weight:700;">
                             <i class="fa-brands fa-whatsapp"></i> Répondre WhatsApp
                         </a>
                     </div>
@@ -2368,51 +1958,90 @@
             }
         }
 
-        // ================= ADMIN BACKOFFICE =================
+        // ================= ADMIN DASHBOARD (VALIDATION + ÉDITION + CORBEILLE) =================
+        function promptAdminLogin() {
+            const pin = prompt(currentLang === 'fr' ? "Entrez le Code Secret Administrateur (PIN : 2026) :" : "Enter Admin Secret PIN (2026):");
+            if (pin === '2026') {
+                isAdminLoggedIn = true;
+                showToast(currentLang === 'fr' ? "Accès Administrateur Déverrouillé !" : "Admin Access Unlocked!");
+                document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+                document.getElementById('tab-admin').classList.add('active');
+                renderAdminTable();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pin !== null) {
+                alert(currentLang === 'fr' ? "Code PIN Administrateur incorrect." : "Incorrect Admin PIN.");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchTab('home');
+            showToast(currentLang === 'fr' ? "Session Administrateur fermée." : "Admin session closed.");
+        }
+
         function renderAdminTable() {
             const tbody = document.getElementById('adminTableBody');
             if (!tbody) return;
+
+            if (TUTORS.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">
+                            Aucun enseignant dans la base de données.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
 
             tbody.innerHTML = TUTORS.map(t => {
                 const isCert = t.status === 'certified';
                 return `
                     <tr style="border-bottom:1px solid var(--border-light);">
-                        <td style="padding:10px 8px;">
-                            <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1.5px solid var(--border);" alt="Photo">
+                        <td style="padding:8px 6px;">
+                            <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:1.5px solid var(--border);" alt="Photo">
                         </td>
-                        <td style="padding:10px 8px;">
-                            <strong style="color:white;">${t.name}</strong><br>
-                            <span style="color:var(--text-muted); font-size:0.75rem;">${t.phone}</span>
+                        <td style="padding:8px 6px;">
+                            <strong style="color:white; font-size:0.82rem;">${t.name}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.72rem;">${t.phone}</span>
                         </td>
-                        <td style="padding:10px 8px;">
-                            <span style="color:var(--gold-light); font-weight:700;">${t.diplomaTitle}</span>
+                        <td style="padding:8px 6px;">
+                            <span style="color:var(--gold-light); font-weight:700; font-size:0.75rem;">${t.diplomaTitle}</span>
                         </td>
-                        <td style="padding:10px 8px;">
-                            <button onclick="inspectTutorDocs('${t.id}')" style="background:rgba(0,210,255,0.15); border:1px solid var(--primary); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:0.72rem; cursor:pointer;">
-                                <i class="fa-solid fa-eye"></i> Voir CNI & Diplôme
+                        <td style="padding:8px 6px;">
+                            <button onclick="inspectTutorDocs('${t.id}')" style="background:rgba(0,210,255,0.15); border:1px solid var(--primary); color:var(--primary); padding:3px 6px; border-radius:6px; font-size:0.70rem; cursor:pointer;">
+                                <i class="fa-solid fa-eye"></i> Pièces
                             </button>
                         </td>
-                        <td style="padding:10px 8px;">
+                        <td style="padding:8px 6px;">
                             ${isCert ? `
-                                <span style="background:rgba(16,185,129,0.2); color:#6ee7b7; padding:2px 8px; border-radius:10px; font-weight:800; font-size:0.7rem;">
+                                <span style="background:rgba(16,185,129,0.2); color:#6ee7b7; padding:2px 6px; border-radius:8px; font-weight:800; font-size:0.68rem;">
                                     <i class="fa-solid fa-check"></i> Certifié
                                 </span>
                             ` : `
-                                <span style="background:rgba(245,158,11,0.2); color:#fde047; padding:2px 8px; border-radius:10px; font-weight:800; font-size:0.7rem;">
+                                <span style="background:rgba(245,158,11,0.2); color:#fde047; padding:2px 6px; border-radius:8px; font-weight:800; font-size:0.68rem;">
                                     <i class="fa-solid fa-hourglass"></i> En attente
                                 </span>
                             `}
                         </td>
-                        <td style="padding:10px 8px;">
-                            ${!isCert ? `
-                                <button onclick="adminValidateTutor('${t.id}')" style="background:var(--green-gradient); color:#06122c; border:none; padding:5px 10px; border-radius:6px; font-weight:800; font-size:0.72rem; cursor:pointer;">
-                                    <i class="fa-solid fa-shield-check"></i> Valider Badge
+                        <td style="padding:8px 6px;">
+                            <div style="display:flex; gap:4px; align-items:center;">
+                                ${!isCert ? `
+                                    <button onclick="adminValidateTutor('${t.id}')" style="background:var(--green-gradient); color:#06122c; border:none; padding:4px 8px; border-radius:6px; font-weight:800; font-size:0.70rem; cursor:pointer;" title="Valider Badge">
+                                        <i class="fa-solid fa-shield-check"></i>
+                                    </button>
+                                ` : `
+                                    <button onclick="adminRevokeTutor('${t.id}')" style="background:rgba(245,158,11,0.2); border:1px solid var(--gold); color:var(--gold-light); padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Suspendre Badge">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                `}
+                                <button onclick="openAdminEditTutor('${t.id}')" style="background:rgba(0,210,255,0.2); border:1px solid var(--primary); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Modifier / Éditer">
+                                    <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
-                            ` : `
-                                <button onclick="adminRevokeTutor('${t.id}')" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:5px 10px; border-radius:6px; font-size:0.72rem; cursor:pointer;">
-                                    <i class="fa-solid fa-ban"></i> Suspendre
+                                <button onclick="adminDeleteTutor('${t.id}')" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Corbeille / Supprimer">
+                                    <i class="fa-solid fa-trash"></i>
                                 </button>
-                            `}
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -2432,7 +2061,7 @@
             renderAdminTable();
             renderTutorsDirectory();
             updateTeacherDashboard();
-            showToast(currentLang === 'fr' ? `Badge accordé à ${t.name} !` : `Badge granted to ${t.name}!`);
+            showToast(`Badge accordé à ${t.name} !`);
         }
 
         function adminRevokeTutor(id) {
@@ -2448,7 +2077,72 @@
             renderAdminTable();
             renderTutorsDirectory();
             updateTeacherDashboard();
-            showToast(currentLang === 'fr' ? `Badge suspendu pour ${t.name}.` : `Badge suspended for ${t.name}.`);
+            showToast(`Badge suspendu pour ${t.name}.`);
+        }
+
+        function adminDeleteTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            if (confirm(`Voulez-vous vraiment supprimer définitivement le profil de "${t.name}" ?`)) {
+                TUTORS = TUTORS.filter(tut => tut.id !== id);
+                if (currentTutor && currentTutor.id === id) currentTutor = null;
+
+                saveState();
+                renderAdminTable();
+                renderTutorsDirectory();
+                updateTeacherDashboard();
+                showToast(`Profil de "${t.name}" supprimé.`);
+            }
+        }
+
+        function openAdminEditTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            document.getElementById('editTutorId').value = t.id;
+            document.getElementById('editName').value = t.name || '';
+            document.getElementById('editPhone').value = t.phone || '';
+            document.getElementById('editRate').value = t.rate || '';
+            document.getElementById('editDiploma').value = t.diplomaTitle || '';
+            document.getElementById('editSubjects').value = (t.subjects || []).join(', ');
+            document.getElementById('editAreas').value = t.areas || '';
+            document.getElementById('editBio').value = t.bio || '';
+
+            document.getElementById('modalAdminEdit').style.display = 'flex';
+        }
+
+        function closeAdminEdit() {
+            document.getElementById('modalAdminEdit').style.display = 'none';
+        }
+
+        function closeAdminEditOnBg(e) {
+            if (e.target.id === 'modalAdminEdit') closeAdminEdit();
+        }
+
+        function saveAdminEditTutor(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('editTutorId').value;
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            t.name = document.getElementById('editName').value.trim();
+            t.phone = document.getElementById('editPhone').value.trim();
+            t.rate = document.getElementById('editRate').value.trim();
+            t.diplomaTitle = document.getElementById('editDiploma').value.trim();
+            t.subjects = document.getElementById('editSubjects').value.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+            t.areas = document.getElementById('editAreas').value.trim();
+            t.bio = document.getElementById('editBio').value.trim();
+
+            if (currentTutor && currentTutor.id === t.id) currentTutor = t;
+
+            saveState();
+            closeAdminEdit();
+            renderAdminTable();
+            renderTutorsDirectory();
+            updateTeacherDashboard();
+            showToast("Modifications enregistrées avec succès !");
         }
 
         function inspectTutorDocs(id) {
@@ -2457,19 +2151,19 @@
 
             document.getElementById('inspectTutorHeader').innerText = `${t.name} • ${t.diplomaTitle}`;
             document.getElementById('inspectContentBox').innerHTML = `
-                <div style="margin-bottom:14px;">
-                    <h4 style="font-size:0.85rem; color:var(--gold-light); margin-bottom:4px;"><i class="fa-solid fa-id-card"></i> CNI / Récépissé :</h4>
-                    <img src="${t.cniDocUrl}" style="width:100%; max-height:160px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="CNI">
+                <div style="margin-bottom:12px;">
+                    <h4 style="font-size:0.80rem; color:var(--gold-light); margin-bottom:3px;"><i class="fa-solid fa-id-card"></i> CNI / Récépissé :</h4>
+                    ${t.cniDocUrl ? `<img src="${t.cniDocUrl}" style="width:100%; max-height:150px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="CNI">` : `<p style="color:var(--text-muted); font-size:0.75rem;">Aucune CNI téléchargée</p>`}
                 </div>
-                <div style="margin-bottom:14px;">
-                    <h4 style="font-size:0.85rem; color:var(--green-light); margin-bottom:4px;"><i class="fa-solid fa-graduation-cap"></i> Diplôme Universitaire :</h4>
-                    <img src="${t.diplomaDocUrl}" style="width:100%; max-height:160px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="Diplôme">
+                <div style="margin-bottom:12px;">
+                    <h4 style="font-size:0.80rem; color:var(--green-light); margin-bottom:3px;"><i class="fa-solid fa-graduation-cap"></i> Diplôme Universitaire :</h4>
+                    ${t.diplomaDocUrl ? `<img src="${t.diplomaDocUrl}" style="width:100%; max-height:150px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="Diplôme">` : `<p style="color:var(--text-muted); font-size:0.75rem;">Aucun diplôme téléchargé</p>`}
                 </div>
-                <div style="display:flex; gap:8px;">
-                    <button class="btn-search-match" style="flex:1; justify-content:center; padding:10px;" onclick="adminValidateTutor('${t.id}'); closeInspector();">
+                <div style="display:flex; gap:6px;">
+                    <button class="btn-search-match" style="flex:1; justify-content:center; padding:8px;" onclick="adminValidateTutor('${t.id}'); closeInspector();">
                         <i class="fa-solid fa-shield-check"></i> Valider & Accorder le Badge
                     </button>
-                    <button class="btn-header-teacher" style="flex:1; justify-content:center; padding:10px;" onclick="closeInspector()">
+                    <button onclick="closeInspector()" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:8px 12px; border-radius:20px; font-size:0.75rem; cursor:pointer;">
                         Fermer
                     </button>
                 </div>
@@ -2488,9 +2182,7 @@
         // ================= INITIALIZATION =================
         setLanguage(currentLang);
         renderTutorsDirectory();
-        renderAdminTable();
         updateTeacherDashboard();
-        resetSlideTimer();
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error', e));
