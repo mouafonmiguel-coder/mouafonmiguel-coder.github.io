@@ -61,12 +61,12 @@
 
         /* ================= TOP NAVBAR ================= */
         .site-header {
-            background: rgba(6, 18, 44, 0.96);
+            background: rgba(6, 18, 44, 0.98);
             backdrop-filter: blur(18px);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(0, 210, 255, 0.18);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.22);
             padding: 10px 14px;
             display: flex;
             justify-content: space-between;
@@ -77,7 +77,7 @@
         .header-left {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
             min-width: 0;
         }
 
@@ -91,120 +91,131 @@
         }
 
         .logo-emblem {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #06122c;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 900;
             box-shadow: 0 3px 12px rgba(0, 210, 255, 0.4);
             flex-shrink: 0;
         }
 
         .logo-title h1 {
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 900;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             line-height: 1.1;
-            white-space: nowrap;
         }
 
         .logo-title p {
-            font-size: 0.58rem;
+            font-size: 0.66rem;
             color: var(--gold-light);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 800;
+            font-weight: 700;
+            letter-spacing: 0.2px;
             white-space: nowrap;
         }
 
         .nav-links-desktop {
             display: none;
+            gap: 6px;
             align-items: center;
-            gap: 18px;
         }
 
         .desktop-link {
-            color: #cbd5e1;
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 20px;
             transition: all 0.2s;
+            cursor: pointer;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .desktop-link:hover, .desktop-link.active {
-            color: var(--primary);
+            color: #ffffff;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid rgba(0, 210, 255, 0.35);
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
-        /* Language Toggle */
+        /* Language Toggle Pill */
         .lang-toggle-box {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 2px 4px;
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 3px;
         }
 
         .lang-btn {
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.70rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 3px 6px;
-            border-radius: 12px;
+            padding: 3px 7px;
+            border-radius: 14px;
             cursor: pointer;
             transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 3px;
         }
 
         .lang-btn.active {
-            background: var(--primary);
+            background: var(--primary-gradient);
             color: #06122c;
+            box-shadow: 0 2px 8px rgba(0, 210, 255, 0.4);
         }
 
         .btn-header-auth {
             background: var(--gold-gradient);
             color: #06122c;
             border: none;
-            padding: 5px 12px;
+            padding: 6px 13px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 800;
+            font-size: 0.76rem;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 5px;
             white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .btn-header-auth:hover {
+            transform: scale(1.03);
         }
 
         /* ================= BUILT-IN HERO SECTION ================= */
         .builtin-hero {
-            background: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 10% 80%, rgba(0, 132, 255, 0.12) 0%, transparent 40%),
+            background: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.16) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(0, 132, 255, 0.14) 0%, transparent 40%),
                         linear-gradient(135deg, #071738 0%, #030b1c 100%);
             border-bottom: 1px solid rgba(0, 210, 255, 0.2);
-            padding: 36px 18px 30px 18px;
+            padding: 32px 18px 28px 18px;
             position: relative;
             overflow: hidden;
         }
@@ -214,7 +225,7 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 28px;
+            gap: 24px;
             align-items: center;
         }
 
@@ -253,61 +264,67 @@
 
         @media (min-width: 768px) {
             .hero-main-title {
-                font-size: 2.8rem;
+                font-size: 2.5rem;
             }
         }
 
-        .hero-main-title span.highlight-cyan {
+        .highlight-cyan {
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-stats-line {
-            font-size: 0.78rem;
-            color: #94a3b8;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
         }
 
         .hero-stats-line span {
-            color: var(--primary);
+            color: var(--gold-light);
+            font-weight: 800;
         }
 
-        /* BUILT IN SEARCH MATCH BOX */
+        /* Built In Search Box */
         .builtin-search-box {
             background: #ffffff;
             border-radius: var(--radius-lg);
-            padding: 8px 10px 8px 16px;
-            display: grid;
-            grid-template-columns: 1fr;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
             gap: 8px;
-            align-items: center;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         @media (min-width: 768px) {
             .builtin-search-box {
-                grid-template-columns: 1.3fr 1.1fr 1fr auto;
-                border-radius: 50px;
+                flex-direction: row;
+                align-items: center;
+                border-radius: 40px;
+                padding: 6px 8px;
             }
         }
 
         .search-input-field {
             border: none;
             outline: none;
-            background: transparent;
-            font-size: 0.90rem;
+            padding: 10px 14px;
+            font-size: 0.85rem;
             color: #0f172a;
+            flex: 1;
+            background: transparent;
             font-weight: 600;
-            padding: 8px 4px;
             width: 100%;
+        }
+
+        .search-input-field::placeholder {
+            color: #64748b;
         }
 
         .search-divider {
@@ -325,20 +342,21 @@
 
         .btn-search-match {
             background: var(--primary-gradient);
-            color: #06122c;
+            color: #06122c !important;
             border: none;
-            padding: 10px 20px;
-            border-radius: 40px;
+            padding: 10px 18px;
+            border-radius: 30px;
             font-size: 0.85rem;
             font-weight: 900;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: all 0.2s;
+            transition: transform 0.2s;
             box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
-            white-space: nowrap;
+            white-space: normal;
+            text-align: center;
         }
 
         .btn-search-match:hover {
@@ -353,15 +371,15 @@
         }
 
         .trust-pill-item {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             gap: 6px;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #cbd5e1;
-            padding: 5px 12px;
+            border: 1px solid var(--border-light);
+            padding: 4px 10px;
             border-radius: 20px;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
             font-weight: 600;
         }
 
@@ -369,42 +387,107 @@
             color: var(--primary);
         }
 
-        /* Hero Right Box Presentation */
+        /* Right Side Hero Presentation Card */
         .hero-presentation-card {
-            background: rgba(10, 27, 61, 0.85);
-            border: 1.5px solid rgba(0, 210, 255, 0.35);
+            background: linear-gradient(135deg, rgba(16, 38, 82, 0.85) 0%, rgba(6, 18, 44, 0.95) 100%);
+            border: 1.5px solid var(--gold);
             border-radius: var(--radius-xl);
             padding: 22px;
-            backdrop-filter: blur(12px);
-            box-shadow: var(--shadow-lg), var(--shadow-glow);
             text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
         }
 
         .hero-presentation-badge {
-            width: 65px;
-            height: 65px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             background: var(--gold-gradient);
             color: #06122c;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 12px auto;
+            margin: 0 auto 10px auto;
             box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
         }
 
-        /* ================= TABS CONTAINER ================= */
-        .tab-view {
-            display: none;
-            animation: fadeIn 0.3s ease;
+        /* ================= SUBMIT BUTTON (RESPONSIVE & NEVER OVERFLOWS) ================= */
+        .btn-submit-certif {
+            background: linear-gradient(135deg, #00d2ff 0%, #0084ff 100%);
+            color: #ffffff !important;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            white-space: normal !important;
+            text-align: center;
+            line-height: 1.35;
+            box-shadow: 0 4px 18px rgba(0, 132, 255, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit-certif:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 210, 255, 0.55);
+        }
+
+        /* ================= PASSWORD INPUT WITH EYE TOGGLE ================= */
+        .pwd-input-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .pwd-input-wrapper input {
+            padding-right: 44px !important;
+        }
+
+        .btn-toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: color 0.2s;
+        }
+
+        .btn-toggle-eye:hover {
+            color: var(--primary);
+        }
+
+        /* ================= MAIN CONTAINER & TABS ================= */
+        .app-container {
             max-width: 1150px;
             margin: 0 auto;
-            padding: 20px 16px;
+            padding: 20px 14px;
+        }
+
+        .tab-view {
+            display: none;
         }
 
         .tab-view.active {
             display: block;
+            animation: fadeIn 0.25s ease-in-out;
         }
 
         @keyframes fadeIn {
@@ -412,33 +495,32 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ================= FEATURE CARDS ================= */
+        /* ================= FEATURE CARDS GRID (HOW IT WORKS) ================= */
         .feature-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 16px;
-            margin: 24px 0 32px 0;
+            margin-bottom: 24px;
         }
 
         .feature-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 20px;
-            transition: all 0.3s;
+            padding: 18px;
+            transition: all 0.2s;
         }
 
         .feature-card:hover {
-            transform: translateY(-3px);
             border-color: var(--primary);
-            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
         }
 
         .feature-icon-box {
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: rgba(0, 210, 255, 0.12);
+            background: rgba(0, 210, 255, 0.15);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -448,35 +530,24 @@
         }
 
         .feature-card h3 {
-            font-size: 1.05rem;
-            color: white;
+            font-size: 1rem;
+            color: #ffffff;
             font-weight: 800;
             margin-bottom: 6px;
         }
 
         .feature-card p {
-            font-size: 0.82rem;
-            color: #cbd5e1;
+            font-size: 0.80rem;
+            color: var(--text-muted);
             line-height: 1.5;
         }
 
-        /* ================= TUTORS GRID & CARDS ================= */
+        /* ================= TUTORS DIRECTORY ================= */
         .tutors-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 16px;
-        }
-
-        @media (min-width: 768px) {
-            .tutors-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .tutors-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            margin-top: 14px;
         }
 
         .tutor-card {
@@ -484,16 +555,13 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             padding: 16px;
-            position: relative;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-lg);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: all 0.2s;
         }
 
         .tutor-card:hover {
-            transform: translateY(-3px);
             border-color: var(--primary);
             background: var(--bg-card-hover);
         }
@@ -507,63 +575,57 @@
 
         .tutor-avatar-wrap {
             position: relative;
-            width: 68px;
-            height: 68px;
             flex-shrink: 0;
         }
 
         .tutor-avatar-img {
-            width: 68px;
-            height: 68px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid var(--primary);
-            background: #1e293b;
+            border: 2px solid var(--border);
+            background: #0f172a;
         }
 
         .verified-badge-floating {
             position: absolute;
             bottom: -2px;
             right: -2px;
+            background: var(--gold-gradient);
+            color: #06122c;
             width: 22px;
             height: 22px;
-            background: var(--green-gradient);
-            border: 2px solid #06122c;
             border-radius: 50%;
-            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.68rem;
-            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.6);
+            font-size: 0.70rem;
+            font-weight: 900;
+            border: 2px solid var(--bg-card);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
         }
 
         .tutor-info h3 {
-            font-size: 0.95rem;
-            font-weight: 800;
+            font-size: 1rem;
             color: #ffffff;
-            margin-bottom: 2px;
+            font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            margin-bottom: 2px;
         }
 
         .tutor-degree-label {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--gold-light);
             font-weight: 700;
-            margin-bottom: 3px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            margin-bottom: 2px;
         }
 
         .tutor-zone-label {
             font-size: 0.72rem;
             color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            margin-bottom: 4px;
         }
 
         .verified-pill-label {
@@ -571,38 +633,25 @@
             align-items: center;
             gap: 4px;
             background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            border: 1px solid var(--green);
             color: var(--green-light);
             padding: 2px 8px;
-            border-radius: 15px;
+            border-radius: 12px;
             font-size: 0.68rem;
             font-weight: 800;
-            margin-top: 3px;
-        }
-
-        .tutor-quote-bio {
-            font-size: 0.80rem;
-            color: #cbd5e1;
-            margin: 6px 0 10px 0;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
         }
 
         .tutor-tags-box {
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
-            margin-bottom: 10px;
+            margin: 10px 0;
         }
 
         .tag-subject {
-            background: rgba(0, 210, 255, 0.1);
-            border: 1px solid rgba(0, 210, 255, 0.25);
+            background: rgba(0, 210, 255, 0.12);
             color: var(--primary);
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 10px;
             font-size: 0.70rem;
             font-weight: 700;
@@ -614,65 +663,66 @@
             align-items: center;
             border-top: 1px solid var(--border-light);
             padding-top: 10px;
-            margin-top: auto;
+            margin-top: 6px;
         }
 
         .tutor-hourly-rate {
-            font-size: 0.90rem;
+            font-size: 0.92rem;
             font-weight: 900;
-            color: var(--gold-light);
+            color: #ffffff;
         }
 
         .btn-book-action {
             background: var(--primary-gradient);
             color: #06122c;
             border: none;
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            transition: all 0.2s;
         }
 
         .btn-whatsapp-round {
             background: #25d366;
             color: white;
-            border: none;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            font-size: 1rem;
             text-decoration: none;
-            font-size: 0.90rem;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.4);
+            flex-shrink: 0;
         }
 
-        /* ================= FORM STYLES ================= */
+        /* ================= FORMS & UPLOAD DROPZONES ================= */
         .form-control-custom {
             width: 100%;
-            background: rgba(6, 18, 44, 0.7);
+            background: rgba(0, 0, 0, 0.35);
             border: 1px solid var(--border-light);
-            border-radius: var(--radius-sm);
-            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             outline: none;
-            transition: all 0.2s;
+            transition: border-color 0.2s;
         }
 
         .form-control-custom:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
         }
 
         .upload-dropzone {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1.5px dashed var(--border);
+            border: 2px dashed rgba(0, 210, 255, 0.4);
+            background: rgba(0, 210, 255, 0.04);
             border-radius: var(--radius-md);
             padding: 14px;
             text-align: center;
@@ -682,32 +732,32 @@
 
         .upload-dropzone:hover {
             border-color: var(--primary);
-            background: rgba(0, 210, 255, 0.05);
+            background: rgba(0, 210, 255, 0.08);
         }
 
         .upload-preview-img {
-            max-height: 120px;
             max-width: 100%;
-            border-radius: 8px;
-            margin-top: 8px;
-            border: 1px solid var(--border);
+            max-height: 80px;
+            object-fit: contain;
+            border-radius: 6px;
+            margin-top: 6px;
             display: none;
         }
 
-        /* ================= MODALS ================= */
+        /* ================= MODAL DIALOGS ================= */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(10px);
-            z-index: 5000;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
         }
 
         .modal-card {
@@ -715,91 +765,104 @@
             border: 1.5px solid var(--border);
             border-radius: var(--radius-xl);
             width: 100%;
-            max-width: 520px;
-            padding: 22px;
+            max-width: 480px;
             max-height: 90vh;
             overflow-y: auto;
+            padding: 22px;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            box-shadow: var(--shadow-lg);
         }
 
         .modal-close-btn {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(255, 255, 255, 0.08);
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.1);
             border: none;
-            color: var(--text-muted);
+            color: white;
             width: 30px;
             height: 30px;
             border-radius: 50%;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            font-size: 0.9rem;
         }
 
-        /* ================= TOAST NOTIFICATION ================= */
-        .toast {
-            position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-gradient);
-            color: #06122c;
-            padding: 9px 20px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            display: none;
-            z-index: 6000;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        /* ================= BOTTOM NAVIGATION (MOBILE) ================= */
+        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE) ================= */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
-            right: 0;
+            width: 100%;
             background: rgba(6, 18, 44, 0.98);
-            backdrop-filter: blur(16px);
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 4px 10px 4px;
-            z-index: 2000;
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 0;
+            z-index: 1000;
+        }
+
+        @media (min-width: 992px) {
+            .bottom-nav {
+                display: none;
+            }
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            justify-content: center;
             color: var(--text-muted);
             font-size: 0.68rem;
             font-weight: 700;
+            padding: 4px;
             cursor: pointer;
-            flex: 1;
             transition: all 0.2s;
             text-align: center;
         }
 
         .nav-item i {
             font-size: 1.15rem;
+            margin-bottom: 2px;
         }
 
         .nav-item.active {
             color: var(--primary);
         }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        /* Toast notification */
+        .app-toast {
+            position: fixed;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-gradient);
+            color: #06122c;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.80rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
     </style>
 </head>
 <body>
-
-    <!-- TOAST NOTIFICATION -->
-    <div id="appToast" class="toast">Action effectuée avec succès !</div>
 
     <!-- ================= TOP NAVBAR ================= -->
     <header class="site-header">
@@ -814,26 +877,32 @@
 
             <nav class="nav-links-desktop">
                 <span class="desktop-link active" id="desk-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Accueil</span></span>
-                <span class="desktop-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Trouver un Prof</span></span>
+                <span class="desktop-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Répétiteurs</span></span>
                 <span class="desktop-link" id="desk-certif" onclick="switchTab('certif')"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
-                <span class="desktop-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-user-tie"></i> <span data-i18n="nav_teacher">Espace Prof</span></span>
+                <span class="desktop-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_teacher">Compte / Login</span></span>
             </nav>
         </div>
 
         <div class="header-right">
             <!-- Language Switcher -->
             <div class="lang-toggle-box">
-                <button class="lang-btn active" id="btnLangFr" onclick="setLanguage('fr')">FR</button>
-                <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn active" id="btnLangFr" onclick="setLanguage('fr')" title="Version Française">🇫🇷 FR</button>
+                <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')" title="English Version">🇬🇧 EN</button>
             </div>
 
+            <!-- Header Login/Sign Up Button -->
             <button class="btn-header-auth" id="authBtnHeader" onclick="openAuthModal()">
                 <i class="fa-solid fa-circle-user"></i> <span id="authBtnHeaderText" data-i18n="btn_login_signup">Connexion</span>
             </button>
         </div>
     </header>
 
-    <!-- ================= VIEW 1: BUILT-IN HERO & PRESENTATION ================= -->
+    <!-- TOAST NOTIFICATION -->
+    <div id="appToast" class="app-toast"></div>
+
+    <!-- ================= MAIN VIEWS ================= -->
+
+    <!-- TAB 1: ACCUEIL (HOME / LANDING PAGE) -->
     <main id="tab-home" class="tab-view active" style="max-width:100%; padding:0;">
         <section class="builtin-hero">
             <div class="hero-container">
@@ -898,12 +967,12 @@
                         <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:16px;" data-i18n="hero_card_desc">
                             Inscrivez-vous, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
                         </p>
-                        <div style="display:flex; justify-content:center; gap:8px;">
+                        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
                             <button class="btn-search-match" onclick="switchTab('certif')">
                                 <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_certif_now">Déposer mes Pièces</span>
                             </button>
-                            <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:8px 14px; border-radius:30px; font-size:0.8rem; font-weight:700; cursor:pointer;">
-                                <span data-i18n="tab_signup">S'inscrire</span>
+                            <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.12); border:1px solid var(--border-light); color:white; padding:8px 16px; border-radius:30px; font-size:0.8rem; font-weight:800; cursor:pointer;">
+                                <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte</span>
                             </button>
                         </div>
                     </div>
@@ -938,18 +1007,24 @@
                 </div>
             </div>
 
-            <!-- Footer Secure Admin Link -->
-            <div style="text-align:center; padding:18px 0; border-top:1px solid var(--border-light); font-size:0.75rem; color:var(--text-muted);">
-                <span>&copy; 2026 REPET-PRO. Tous droits réservés.</span> • 
-                <span onclick="promptAdminLogin()" style="cursor:pointer; color:#fca5a5; text-decoration:underline;">
-                    <i class="fa-solid fa-lock"></i> Accès Dashboard Administrateur
-                </span>
+            <!-- Footer Secure Admin Link & Language switcher -->
+            <div style="text-align:center; padding:18px 0; border-top:1px solid var(--border-light); font-size:0.75rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; align-items:center;">
+                <div>
+                    <span>&copy; 2026 REPET-PRO. Tous droits réservés.</span> • 
+                    <span onclick="openAdminPinModal()" style="cursor:pointer; color:#fca5a5; text-decoration:underline;">
+                        <i class="fa-solid fa-lock"></i> <span data-i18n="admin_link">Accès Dashboard Administrateur</span>
+                    </span>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span onclick="setLanguage('fr')" style="cursor:pointer; color:var(--primary); font-weight:700;">🇫🇷 Version Française</span> | 
+                    <span onclick="setLanguage('en')" style="cursor:pointer; color:var(--primary); font-weight:700;">🇬🇧 English Version</span>
+                </div>
             </div>
         </div>
     </main>
 
-    <!-- ================= VIEW 2: TUTORS DIRECTORY ================= -->
-    <main id="tab-tutors" class="tab-view">
+    <!-- TAB 2: ANNUAIRE DES RÉPÉTITEURS -->
+    <main id="tab-tutors" class="tab-view app-container">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
                 <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés</span>
@@ -978,8 +1053,8 @@
         <div class="tutors-grid" id="directoryTutorsGrid"></div>
     </main>
 
-    <!-- ================= VIEW 3: TEACHER CERTIFICATION PORTAL ================= -->
-    <main id="tab-certif" class="tab-view">
+    <!-- TAB 3: DÉPÔT DE CERTIFICATION (SANS LE CHAMP PRÉSENTATION & AVEC BOUTON RESPONSIVE) -->
+    <main id="tab-certif" class="tab-view app-container">
         <div style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:22px; margin-bottom:20px;">
             <div style="text-align:center; margin-bottom:18px;">
                 <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto;">
@@ -1033,8 +1108,8 @@
                     </div>
                 </div>
 
-                <!-- 3 UPLOADS -->
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
+                <!-- 3 UPLOADS (PHOTO, CNI/RECEIPT, DIPLOMA) -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:18px;">
                     <div class="upload-dropzone" onclick="document.getElementById('inputPhotoFile').click()">
                         <input type="file" id="inputPhotoFile" accept="image/*" style="display:none;" onchange="handleDocUpload(event, 'previewPhoto', 'lblPhoto')">
                         <i class="fa-solid fa-camera" style="font-size:1.5rem; color:var(--primary); margin-bottom:4px;"></i>
@@ -1060,36 +1135,72 @@
                     </div>
                 </div>
 
-                <div style="margin-bottom:14px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_bio">Présentation & Expérience (Bio) *</label>
-                    <textarea id="cBio" class="form-control-custom" style="height:70px;" required placeholder="Expliquez votre méthodologie de répétition à domicile et vos réussites..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:12px; font-size:0.90rem;">
+                <!-- SUBMIT BUTTON WITH HIGH CONTRAST & RESPONSIVE WRAPPING -->
+                <button type="submit" class="btn-submit-certif">
                     <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_submit_certif">Soumettre mon Dossier pour Certification</span>
                 </button>
             </form>
         </div>
     </main>
 
-    <!-- ================= VIEW 4: TEACHER DASHBOARD ================= -->
-    <main id="tab-teacher" class="tab-view">
-        <div id="teacherLoggedOutState" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:24px; text-align:center;">
-            <div style="font-size:2.5rem; color:var(--gold); margin-bottom:10px;"><i class="fa-solid fa-lock"></i></div>
-            <h2 style="font-size:1.25rem; color:white; font-weight:800;" data-i18n="t_portal_title">Espace Réservé aux Enseignants</h2>
-            <p style="font-size:0.80rem; color:var(--text-muted); max-width:480px; margin:4px auto 16px auto;" data-i18n="t_portal_desc">
-                Connectez-vous pour suivre l'état de votre badge de certification et consulter les demandes de répétition reçues des parents.
-            </p>
-            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-                <button class="btn-header-auth" onclick="openAuthModal('login')">
-                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="tab_login">Se Connecter (Login)</span>
+    <!-- TAB 4: COMPTE / LOGIN / SIGN UP / DASHBOARD -->
+    <main id="tab-teacher" class="tab-view app-container">
+        <!-- LOGGED OUT VIEW (LOGIN / SIGN UP PORTAL ON PAGE) -->
+        <div id="teacherLoggedOutState" style="background:var(--bg-card); border:1.5px solid var(--border); border-radius:var(--radius-xl); padding:24px; max-width:520px; margin:0 auto;">
+            <div style="text-align:center; margin-bottom:16px;">
+                <div style="width:58px; height:58px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto;">
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+                <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="t_portal_title">Espace Compte & Authentification</h2>
+                <p style="font-size:0.80rem; color:var(--text-muted); margin-top:4px;" data-i18n="t_portal_desc">
+                    Connectez-vous ou créez votre compte pour suivre votre badge de certification et recevoir des cours.
+                </p>
+            </div>
+
+            <!-- TABS LOGIN / SIGN UP -->
+            <div style="display:flex; background:rgba(0,0,0,0.35); border-radius:12px; padding:4px; margin-bottom:16px;">
+                <button type="button" id="tabDirectLoginBtn" onclick="switchDirectAuthTab('login')" style="flex:1; background:var(--primary-gradient); color:#06122c; border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_login">
+                    Se Connecter (Login)
                 </button>
-                <button onclick="openAuthModal('signup')" style="background:rgba(0,210,255,0.12); color:var(--primary); border:1.5px solid var(--primary); padding:7px 16px; border-radius:20px; font-weight:800; font-size:0.78rem; cursor:pointer;">
-                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte (Sign Up)</span>
+                <button type="button" id="tabDirectSignupBtn" onclick="switchDirectAuthTab('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_signup">
+                    Créer un Compte (Sign Up)
                 </button>
             </div>
+
+            <form id="directAuthForm" onsubmit="handleDirectAuthSubmit(event)">
+                <div id="directSignupFields" style="display:none;">
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
+                        <input type="text" id="directNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                        <input type="tel" id="directPhoneInput" class="form-control-custom" placeholder="+237 6XX XX XX XX">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                    <input type="email" id="directEmailInput" class="form-control-custom" required placeholder="nom@gmail.com">
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_password">Mot de passe *</label>
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="directPasswordInput" class="form-control-custom" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('directPasswordInput', this)" title="Afficher/Masquer le mot de passe">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-certif" id="directAuthSubmitBtn">
+                    <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
+                </button>
+            </form>
         </div>
 
+        <!-- LOGGED IN VIEW (TEACHER DASHBOARD) -->
         <div id="teacherLoggedInState" style="display:none;">
             <div style="background:linear-gradient(135deg, #0e224d 0%, #06122c 100%); border:1.5px solid var(--primary); border-radius:var(--radius-xl); padding:18px; margin-bottom:16px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1121,18 +1232,18 @@
         </div>
     </main>
 
-    <!-- ================= VIEW 5: ADMIN DASHBOARD (CORBEILLE + ÉDITION + VALIDATION) ================= -->
-    <main id="tab-admin" class="tab-view">
+    <!-- TAB 5: DASHBOARD ADMINISTRATEUR SÉCURISÉ -->
+    <main id="tab-admin" class="tab-view app-container">
         <div style="background:linear-gradient(135deg, #101f44 0%, #061026 100%); border:2px solid var(--red); border-radius:var(--radius-xl); padding:20px; margin-bottom:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                 <h2 style="font-size:1.2rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span>Dashboard Administrateur — Contrôle & Gestion</span>
+                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_dash_title">Dashboard Administrateur — Contrôle & Gestion</span>
                 </h2>
-                <button onclick="logoutAdmin()" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:4px 10px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
-                    Quitter Admin
+                <button onclick="logoutAdmin()" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Quitter Admin
                 </button>
             </div>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="admin_dash_desc">
                 Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.
             </p>
 
@@ -1154,7 +1265,7 @@
         </div>
     </main>
 
-    <!-- ================= AUTH MODAL (LOGIN / SIGN UP) ================= -->
+    <!-- ================= AUTH MODAL (POPUP LOGIN / SIGN UP) ================= -->
     <div id="modalAuth" class="modal-overlay" onclick="closeAuthOnBg(event)">
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -1193,11 +1304,47 @@
 
                 <div style="margin-bottom:14px;">
                     <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_password">Mot de passe *</label>
-                    <input type="password" id="authPasswordInput" class="form-control-custom" required placeholder="••••••••">
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="authPasswordInput" class="form-control-custom" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('authPasswordInput', this)" title="Afficher/Masquer le mot de passe">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;" id="authSubmitBtn">
+                <button type="submit" class="btn-submit-certif" id="authSubmitBtn">
                     <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN PIN MODAL (WITH EYE TOGGLE) ================= -->
+    <div id="modalAdminPin" class="modal-overlay" onclick="closeAdminPinOnBg(event)">
+        <div class="modal-card" style="max-width:380px;">
+            <button class="modal-close-btn" onclick="closeAdminPinModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:16px;">
+                <div style="width:52px; height:52px; border-radius:50%; background:rgba(239, 68, 68, 0.15); color:var(--red); font-size:1.5rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; border:2px solid var(--red);">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" data-i18n="admin_pin_title">Accès Administrateur Sécurisé</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;" data-i18n="admin_pin_desc">Entrez le code PIN secret (Défaut : 2026)</p>
+            </div>
+
+            <form id="adminPinForm" onsubmit="submitAdminPinForm(event)">
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_admin_pin">Code PIN Secret *</label>
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="adminPinInput" class="form-control-custom" required placeholder="••••" style="text-align:center; font-size:1.2rem; letter-spacing:4px; font-weight:900;">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('adminPinInput', this)" title="Afficher/Masquer le PIN">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-certif" style="background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);">
+                    <i class="fa-solid fa-key"></i> <span data-i18n="btn_enter_admin">Déverrouiller le Dashboard</span>
                 </button>
             </form>
         </div>
@@ -1208,47 +1355,49 @@
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:12px;">
-                <h3 style="font-size:1.1rem; color:var(--gold-light); font-weight:900;" data-i18n="book_modal_h3">Réserver un Cours à Domicile</h3>
-                <p style="font-size:0.75rem; color:var(--text-muted);" id="bookTutorTargetInfo">Enseignant</p>
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 6px auto;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;" data-i18n="book_modal_h3">Réserver un Cours à Domicile</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="bookTutorTargetInfo">Professeur</p>
             </div>
 
-            <form id="bookForm" onsubmit="submitBookingForm(event)">
+            <form id="bookingForm" onsubmit="submitBookingForm(event)">
                 <input type="hidden" id="bookTutorId">
 
                 <div style="margin-bottom:8px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
-                    <input type="text" id="bParentName" class="form-control-custom" required placeholder="Ex: M. / Mme Kamga">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
+                    <input type="text" id="bParentName" class="form-control-custom" required placeholder="Ex: M. Ekwalla">
                 </div>
 
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
                     <div>
-                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_class">Classe de l'élève *</label>
-                        <input type="text" id="bClass" class="form-control-custom" required placeholder="Ex: Tle C / 3ème">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_class">Classe de l'élève *</label>
+                        <input type="text" id="bClass" class="form-control-custom" required placeholder="Ex: 3ème / Terminale D">
                     </div>
                     <div>
-                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_subject">Matière demandée *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_subject">Matière demandée *</label>
                         <input type="text" id="bSubject" class="form-control-custom" required placeholder="Ex: Mathématiques">
                     </div>
                 </div>
 
                 <div style="margin-bottom:8px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_address">Quartier & Adresse du domicile *</label>
-                    <input type="text" id="bAddress" class="form-control-custom" required placeholder="Ex: Douala, Bonapriso">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_address">Quartier & Adresse du domicile *</label>
+                    <input type="text" id="bAddress" class="form-control-custom" required placeholder="Ex: Douala, Bonamoussadi">
                 </div>
 
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
-                    <div>
-                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
-                        <input type="tel" id="bPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
-                    </div>
-                    <div>
-                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_days">Jours & Heures souhaités *</label>
-                        <input type="text" id="bDays" class="form-control-custom" required placeholder="Ex: Mercredi & Samedi 16h">
-                    </div>
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_phone">Téléphone WhatsApp du Parent *</label>
+                    <input type="tel" id="bPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
                 </div>
 
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;">
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_days">Jours & Heures souhaités *</label>
+                    <input type="text" id="bDays" class="form-control-custom" required placeholder="Ex: Mercredi & Samedi après-midi">
+                </div>
+
+                <button type="submit" class="btn-submit-certif">
                     <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_confirm_book">Confirmer & Envoyer au Répétiteur</span>
                 </button>
             </form>
@@ -1260,9 +1409,12 @@
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeAdminEdit()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:12px;">
-                <h3 style="font-size:1.1rem; color:var(--primary); font-weight:900;">Modifier / Corriger le Profil Enseignant</h3>
-                <p style="font-size:0.75rem; color:var(--text-muted);">Corrigez les erreurs saisies par l'enseignant</p>
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 6px auto;">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;">Modifier / Corriger le Profil Enseignant</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);">Rectifiez les fautes commises par le répétiteur</p>
             </div>
 
             <form id="adminEditForm" onsubmit="saveAdminEditTutor(event)">
@@ -1273,19 +1425,19 @@
                     <input type="text" id="editName" class="form-control-custom" required>
                 </div>
 
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
                     <div>
                         <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Téléphone *</label>
-                        <input type="text" id="editPhone" class="form-control-custom" required>
+                        <input type="tel" id="editPhone" class="form-control-custom" required>
                     </div>
                     <div>
-                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Tarif horaire *</label>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Tarif Horaire *</label>
                         <input type="text" id="editRate" class="form-control-custom" required>
                     </div>
                 </div>
 
                 <div style="margin-bottom:8px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Diplôme le plus élevé *</label>
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Diplôme & Établissement *</label>
                     <input type="text" id="editDiploma" class="form-control-custom" required>
                 </div>
 
@@ -1294,17 +1446,12 @@
                     <input type="text" id="editSubjects" class="form-control-custom" required>
                 </div>
 
-                <div style="margin-bottom:8px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Quartiers & Ville desservis *</label>
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Ville & Quartiers desservis *</label>
                     <input type="text" id="editAreas" class="form-control-custom" required>
                 </div>
 
-                <div style="margin-bottom:12px;">
-                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Bio & Expérience *</label>
-                    <textarea id="editBio" class="form-control-custom" style="height:60px;" required></textarea>
-                </div>
-
-                <button type="submit" class="btn-search-match" style="width:100%; justify-content:center; padding:10px;">
+                <button type="submit" class="btn-submit-certif">
                     <i class="fa-solid fa-floppy-disk"></i> Enregistrer les Corrections
                 </button>
             </form>
@@ -1313,12 +1460,12 @@
 
     <!-- ================= ADMIN DOCUMENT INSPECTOR MODAL ================= -->
     <div id="modalInspector" class="modal-overlay" onclick="closeInspectorOnBg(event)">
-        <div class="modal-card">
+        <div class="modal-card" style="max-width:540px;">
             <button class="modal-close-btn" onclick="closeInspector()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div style="text-align:center; margin-bottom:12px;">
-                <h3 style="font-size:1.1rem; color:var(--primary); font-weight:900;" data-i18n="inspect_h3">Inspection des Pièces Justificatives</h3>
-                <p style="font-size:0.75rem; color:var(--text-muted);" id="inspectTutorHeader">Nom</p>
+            <div style="text-align:center; margin-bottom:14px;">
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;" data-i18n="inspect_h3">Inspection des Pièces Justificatives</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="inspectTutorHeader">Professeur</p>
             </div>
 
             <div id="inspectContentBox"></div>
@@ -1340,8 +1487,8 @@
             <span data-i18n="nav_certif">Certification</span>
         </div>
         <div class="nav-item" id="nav-teacher" onclick="switchTab('teacher')">
-            <i class="fa-solid fa-user-tie"></i>
-            <span data-i18n="nav_teacher">Espace Prof</span>
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_teacher">Compte / Login</span>
         </div>
     </nav>
 
@@ -1353,10 +1500,11 @@
         const i18n = {
             fr: {
                 nav_home: "Accueil",
-                nav_tutors: "Trouver un Prof",
+                nav_tutors: "Répétiteurs",
                 nav_certif: "Certification",
-                nav_teacher: "Espace Prof",
+                nav_teacher: "Compte / Login",
                 btn_login_signup: "Connexion",
+                btn_login_signup_hero: "Connexion / Inscription",
                 hero_kicker: "Plateforme N°1 de Répétition à Domicile",
                 hero_title_p1: "Apprendre. Évoluer.",
                 hero_title_p2: "Réussir son Année Scolaire.",
@@ -1381,6 +1529,7 @@
                 f2_desc: "Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.",
                 f3_title: "3. Cours à Domicile & Suivi",
                 f3_desc: "Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.",
+                admin_link: "Accès Dashboard Administrateur",
                 dir_h2: "Annuaire des Répétiteurs Certifiés",
                 opt_all_tutors: "Tous les Enseignants",
                 opt_certified_only: "Badge Certifié Uniquement",
@@ -1397,10 +1546,9 @@
                 up_photo: "1. Photo de Profil",
                 up_cni: "2. CNI ou Récépissé",
                 up_diploma: "3. Diplôme Académique",
-                lbl_bio: "Présentation & Expérience (Bio) *",
                 btn_submit_certif: "Soumettre mon Dossier pour Certification",
-                t_portal_title: "Espace Réservé aux Enseignants",
-                t_portal_desc: "Connectez-vous pour suivre l'état de votre badge de certification et consulter les demandes de répétition reçues des parents.",
+                t_portal_title: "Espace Compte & Authentification",
+                t_portal_desc: "Connectez-vous ou créez votre compte pour suivre votre badge de certification et recevoir des cours.",
                 tab_login: "Se Connecter (Login)",
                 tab_signup: "Créer un Compte (Sign Up)",
                 btn_logout: "Déconnexion",
@@ -1414,14 +1562,21 @@
                 lbl_address: "Quartier & Adresse du domicile *",
                 lbl_days: "Jours & Heures souhaités *",
                 btn_confirm_book: "Confirmer & Envoyer au Répétiteur",
-                inspect_h3: "Inspection des Pièces Justificatives"
+                inspect_h3: "Inspection des Pièces Justificatives",
+                admin_pin_title: "Accès Administrateur Sécurisé",
+                admin_pin_desc: "Entrez le code PIN secret (Défaut : 2026)",
+                lbl_admin_pin: "Code PIN Secret *",
+                btn_enter_admin: "Déverrouiller le Dashboard",
+                admin_dash_title: "Dashboard Administrateur — Contrôle & Gestion",
+                admin_dash_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille."
             },
             en: {
                 nav_home: "Home",
-                nav_tutors: "Find a Tutor",
+                nav_tutors: "Tutors",
                 nav_certif: "Certification",
-                nav_teacher: "Tutor Portal",
+                nav_teacher: "Account / Login",
                 btn_login_signup: "Sign In",
+                btn_login_signup_hero: "Sign In / Register",
                 hero_kicker: "Leading Home Tutoring Platform",
                 hero_title_p1: "Learn. Grow.",
                 hero_title_p2: "Master Every School Subject.",
@@ -1446,6 +1601,7 @@
                 f2_desc: "Upon admin inspection, approved teachers receive an official badge with a unique verification ID.",
                 f3_title: "3. Home Lessons & WhatsApp",
                 f3_desc: "Parents match with certified teachers in their neighborhood with instant WhatsApp booking.",
+                admin_link: "Admin Dashboard Access",
                 dir_h2: "Directory of Certified Tutors",
                 opt_all_tutors: "All Tutors",
                 opt_certified_only: "Certified Badge Only",
@@ -1462,10 +1618,9 @@
                 up_photo: "1. Profile Picture",
                 up_cni: "2. National ID Card / Receipt",
                 up_diploma: "3. Academic Diploma",
-                lbl_bio: "Teaching Experience & Bio *",
                 btn_submit_certif: "Submit Documents for Certification",
-                t_portal_title: "Teacher Portal",
-                t_portal_desc: "Sign in to track your certification badge and view lesson booking requests received from parents.",
+                t_portal_title: "Account & Authentication Portal",
+                t_portal_desc: "Sign in or create your profile to track your certification badge and receive lesson requests.",
                 tab_login: "Sign In (Login)",
                 tab_signup: "Register (Sign Up)",
                 btn_logout: "Sign Out",
@@ -1479,15 +1634,24 @@
                 lbl_address: "Neighborhood & Home Address *",
                 lbl_days: "Preferred Days & Times *",
                 btn_confirm_book: "Confirm & Send to Tutor",
-                inspect_h3: "Inspect Teacher Documents"
+                inspect_h3: "Inspect Teacher Documents",
+                admin_pin_title: "Secure Admin Access",
+                admin_pin_desc: "Enter secret PIN code (Default : 2026)",
+                lbl_admin_pin: "Secret PIN Code *",
+                btn_enter_admin: "Unlock Admin Dashboard",
+                admin_dash_title: "Admin Dashboard — Control & Management",
+                admin_dash_desc: "Inspect IDs (National ID / receipt) and degrees, edit tutor info or delete profiles permanently."
             }
         };
 
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('repet_lang', lang);
-            document.getElementById('btnLangFr').classList.toggle('active', lang === 'fr');
-            document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+            
+            const btnFr = document.getElementById('btnLangFr');
+            const btnEn = document.getElementById('btnLangEn');
+            if (btnFr) btnFr.classList.toggle('active', lang === 'fr');
+            if (btnEn) btnEn.classList.toggle('active', lang === 'en');
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -1501,6 +1665,26 @@
 
             renderTutorsDirectory();
             if (isAdminLoggedIn) renderAdminTable();
+        }
+
+        // ================= SHOW / HIDE PASSWORD (EYE TOGGLE) =================
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            } else {
+                input.type = 'password';
+                if (icon) {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
         }
 
         // ================= DATABASE (STARTS WITH REAL DATA ONLY) =================
@@ -1522,7 +1706,7 @@
         // ================= NAVIGATION =================
         function switchTab(tabId) {
             if (tabId === 'admin' && !isAdminLoggedIn) {
-                promptAdminLogin();
+                openAdminPinModal();
                 return;
             }
 
@@ -1599,8 +1783,8 @@
                         <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
                         <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
                         <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Créez votre compte, déposez vos pièces justificatives et obtenez votre Badge Officiel !' : 'Are you a home tutor? Create your profile, upload your credentials and get your official certified badge!'}</p>
-                        <button class="btn-search-match" style="margin:0 auto;" onclick="switchTab('certif')">
-                            <i class="fa-solid fa-id-card-clip"></i> ${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}
+                        <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="switchTab('certif')">
+                            <i class="fa-solid fa-id-card-clip"></i> <span>${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}</span>
                         </button>
                     </div>
                 `;
@@ -1638,8 +1822,6 @@
                                     `}
                                 </div>
                             </div>
-
-                            <p class="tutor-quote-bio">« ${t.bio || 'Enseignant expérimenté disponible pour cours de répétition à domicile.'} »</p>
 
                             <div class="tutor-tags-box">
                                 ${(t.subjects || []).map(s => `<span class="tag-subject">${s}</span>`).join('')}
@@ -1700,7 +1882,6 @@
             const rate = document.getElementById('cRate').value.trim();
             const diploma = document.getElementById('cDiploma').value.trim();
             const university = document.getElementById('cUniversity').value.trim();
-            const bio = document.getElementById('cBio').value.trim();
 
             const subjectsList = subjectsStr.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
 
@@ -1716,7 +1897,6 @@
                 city: areas.split(/[,(]/)[0].trim() || 'Douala',
                 areas: areas,
                 rate: rate,
-                bio: bio,
                 status: 'pending',
                 badgeCode: null,
                 photoUrl: uploadPhotoCache || 'icons/icon-192.png',
@@ -1733,8 +1913,9 @@
             switchTab('teacher');
         }
 
-        // ================= AUTH (LOGIN / SIGN UP) =================
+        // ================= AUTH (LOGIN / SIGN UP) MODAL & DIRECT =================
         let activeAuthTab = 'login';
+        let directAuthTab = 'login';
 
         function openAuthModal(mode = 'login') {
             activeAuthTab = mode;
@@ -1771,6 +1952,23 @@
                 : `<span>${currentLang === 'fr' ? 'Créer mon Compte' : 'Create My Account'}</span>`;
         }
 
+        function switchDirectAuthTab(mode) {
+            directAuthTab = mode;
+            const isLogin = mode === 'login';
+
+            document.getElementById('tabDirectLoginBtn').style.background = isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabDirectLoginBtn').style.color = isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('tabDirectSignupBtn').style.background = !isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabDirectSignupBtn').style.color = !isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('directSignupFields').style.display = isLogin ? 'none' : 'block';
+
+            document.getElementById('directAuthSubmitBtn').innerHTML = isLogin 
+                ? `<span>${currentLang === 'fr' ? 'Valider & Se Connecter' : 'Sign In Now'}</span>`
+                : `<span>${currentLang === 'fr' ? 'Créer mon Compte' : 'Create My Account'}</span>`;
+        }
+
         function submitAuthForm(e) {
             e.preventDefault();
 
@@ -1779,17 +1977,33 @@
             const name = document.getElementById('authNameInput')?.value.trim();
             const phone = document.getElementById('authPhoneInput')?.value.trim();
 
-            if (activeAuthTab === 'login') {
-                const found = TUTORS.find(t => t.email.toLowerCase() === email);
+            processAuthUser(activeAuthTab, email, password, name, phone, true);
+        }
+
+        function handleDirectAuthSubmit(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('directEmailInput').value.trim().toLowerCase();
+            const password = document.getElementById('directPasswordInput').value;
+            const name = document.getElementById('directNameInput')?.value.trim();
+            const phone = document.getElementById('directPhoneInput')?.value.trim();
+
+            processAuthUser(directAuthTab, email, password, name, phone, false);
+        }
+
+        function processAuthUser(mode, email, password, name, phone, fromModal) {
+            if (mode === 'login') {
+                const found = TUTORS.find(t => t.email && t.email.toLowerCase() === email);
                 if (found) {
                     currentTutor = found;
                     saveState();
-                    closeAuthModal();
+                    if (fromModal) closeAuthModal();
                     showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
                     switchTab('teacher');
                 } else {
-                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez d'abord vous inscrire (Sign Up)." : "Account not found. Please sign up first.");
-                    switchAuthTab('signup');
+                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez créer un compte (Sign Up)." : "Account not found. Please register first.");
+                    if (fromModal) switchAuthTab('signup');
+                    else switchDirectAuthTab('signup');
                 }
             } else {
                 const newT = {
@@ -1804,7 +2018,6 @@
                     city: 'Douala',
                     areas: 'Akwa, Bonamoussadi',
                     rate: '3 500 FCFA / h',
-                    bio: 'Nouvel enseignant disponible pour cours de répétition à domicile.',
                     status: 'pending',
                     badgeCode: null,
                     photoUrl: 'icons/icon-192.png',
@@ -1814,7 +2027,7 @@
                 TUTORS.unshift(newT);
                 currentTutor = newT;
                 saveState();
-                closeAuthModal();
+                if (fromModal) closeAuthModal();
                 showToast(currentLang === 'fr' ? "Compte créé ! Veuillez déposer vos justificatifs." : "Account created! Please submit your certification docs.");
                 switchTab('certif');
             }
@@ -1841,7 +2054,7 @@
 
             if (outState) outState.style.display = 'none';
             if (inState) inState.style.display = 'block';
-            if (authText) authText.innerText = currentTutor.name.split(' ')[0] || "Profil";
+            if (authText) authText.innerText = currentTutor.name.split(' ')[0] || "Compte";
 
             document.getElementById('dashTutorName').innerText = currentTutor.name;
             document.getElementById('dashTutorDiploma').innerText = currentTutor.diplomaTitle;
@@ -1958,18 +2171,34 @@
             }
         }
 
-        // ================= ADMIN DASHBOARD (VALIDATION + ÉDITION + CORBEILLE) =================
-        function promptAdminLogin() {
-            const pin = prompt(currentLang === 'fr' ? "Entrez le Code Secret Administrateur (PIN : 2026) :" : "Enter Admin Secret PIN (2026):");
+        // ================= ADMIN PIN MODAL & LOGIN =================
+        function openAdminPinModal() {
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('modalAdminPin').style.display = 'flex';
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('modalAdminPin').style.display = 'none';
+        }
+
+        function closeAdminPinOnBg(e) {
+            if (e.target.id === 'modalAdminPin') closeAdminPinModal();
+        }
+
+        function submitAdminPinForm(e) {
+            e.preventDefault();
+
+            const pin = document.getElementById('adminPinInput').value.trim();
             if (pin === '2026') {
                 isAdminLoggedIn = true;
+                closeAdminPinModal();
                 showToast(currentLang === 'fr' ? "Accès Administrateur Déverrouillé !" : "Admin Access Unlocked!");
                 document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
                 document.getElementById('tab-admin').classList.add('active');
                 renderAdminTable();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else if (pin !== null) {
-                alert(currentLang === 'fr' ? "Code PIN Administrateur incorrect." : "Incorrect Admin PIN.");
+            } else {
+                showToast(currentLang === 'fr' ? "Code PIN Administrateur incorrect." : "Incorrect Admin PIN.");
             }
         }
 
@@ -1996,13 +2225,14 @@
 
             tbody.innerHTML = TUTORS.map(t => {
                 const isCert = t.status === 'certified';
+
                 return `
                     <tr style="border-bottom:1px solid var(--border-light);">
                         <td style="padding:8px 6px;">
-                            <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:1.5px solid var(--border);" alt="Photo">
+                            <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:38px; height:38px; border-radius:50%; object-fit:cover;" alt="Photo">
                         </td>
                         <td style="padding:8px 6px;">
-                            <strong style="color:white; font-size:0.82rem;">${t.name}</strong><br>
+                            <strong style="color:white;">${t.name}</strong><br>
                             <span style="color:var(--text-muted); font-size:0.72rem;">${t.phone}</span>
                         </td>
                         <td style="padding:8px 6px;">
@@ -2107,7 +2337,6 @@
             document.getElementById('editDiploma').value = t.diplomaTitle || '';
             document.getElementById('editSubjects').value = (t.subjects || []).join(', ');
             document.getElementById('editAreas').value = t.areas || '';
-            document.getElementById('editBio').value = t.bio || '';
 
             document.getElementById('modalAdminEdit').style.display = 'flex';
         }
@@ -2133,7 +2362,6 @@
             t.diplomaTitle = document.getElementById('editDiploma').value.trim();
             t.subjects = document.getElementById('editSubjects').value.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
             t.areas = document.getElementById('editAreas').value.trim();
-            t.bio = document.getElementById('editBio').value.trim();
 
             if (currentTutor && currentTutor.id === t.id) currentTutor = t;
 
@@ -2160,7 +2388,7 @@
                     ${t.diplomaDocUrl ? `<img src="${t.diplomaDocUrl}" style="width:100%; max-height:150px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="Diplôme">` : `<p style="color:var(--text-muted); font-size:0.75rem;">Aucun diplôme téléchargé</p>`}
                 </div>
                 <div style="display:flex; gap:6px;">
-                    <button class="btn-search-match" style="flex:1; justify-content:center; padding:8px;" onclick="adminValidateTutor('${t.id}'); closeInspector();">
+                    <button class="btn-submit-certif" style="flex:1; justify-content:center; padding:10px; font-size:0.82rem;" onclick="adminValidateTutor('${t.id}'); closeInspector();">
                         <i class="fa-solid fa-shield-check"></i> Valider & Accorder le Badge
                     </button>
                     <button onclick="closeInspector()" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:8px 12px; border-radius:20px; font-size:0.75rem; cursor:pointer;">
