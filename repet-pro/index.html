@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#06122c">
-    <title>REPET-PRO — Cours de Répétition & Enseignants Certifiés à Domicile</title>
+    <title>Répétiteur à Domicile (R.A.D) — Enseignants & Répétiteurs Certifiés</title>
     
     <!-- PWA MANIFEST -->
     <link rel="manifest" href="manifest.webmanifest">
@@ -91,24 +91,24 @@
         }
 
         .logo-emblem {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #06122c;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 900;
             box-shadow: 0 3px 12px rgba(0, 210, 255, 0.4);
             flex-shrink: 0;
         }
 
         .logo-title h1 {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 900;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -116,9 +116,9 @@
         }
 
         .logo-title p {
-            font-size: 0.66rem;
+            font-size: 0.65rem;
             color: var(--gold-light);
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.2px;
             white-space: nowrap;
         }
@@ -192,7 +192,7 @@
             background: var(--gold-gradient);
             color: #06122c;
             border: none;
-            padding: 6px 13px;
+            padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.76rem;
             font-weight: 900;
@@ -751,7 +751,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.82);
             backdrop-filter: blur(8px);
             z-index: 2000;
             display: none;
@@ -790,7 +790,7 @@
             font-size: 0.9rem;
         }
 
-        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE) ================= */
+        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICT 4 TABS, NO ADMIN) ================= */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -870,8 +870,8 @@
             <div class="brand-logo" onclick="switchTab('home')">
                 <div class="logo-emblem"><i class="fa-solid fa-graduation-cap"></i></div>
                 <div class="logo-title">
-                    <h1>REPET-PRO</h1>
-                    <p id="topBadgeText">Répétiteurs Certifiés</p>
+                    <h1>R.A.D</h1>
+                    <p id="topBadgeText">Répétiteur à Domicile</p>
                 </div>
             </div>
 
@@ -908,11 +908,11 @@
             <div class="hero-container">
                 <div>
                     <div class="hero-kicker">
-                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="hero_kicker">Plateforme N°1 de Répétition à Domicile</span>
+                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="hero_kicker">R.A.D — Plateforme N°1 de Répétition à Domicile</span>
                     </div>
                     <h1 class="hero-main-title">
-                        <span class="highlight-cyan" data-i18n="hero_title_p1">Apprendre. Évoluer.</span><br>
-                        <span data-i18n="hero_title_p2">Réussir son Année Scolaire.</span>
+                        <span class="highlight-cyan" data-i18n="hero_title_p1">Répétiteur à Domicile (R.A.D).</span><br>
+                        <span data-i18n="hero_title_p2">Réussite & Excellence Académique.</span>
                     </h1>
 
                     <div class="hero-stats-line">
@@ -965,7 +965,7 @@
                         </div>
                         <h3 style="font-size:1.15rem; color:white; font-weight:800; margin-bottom:8px;" data-i18n="hero_card_title">Vous êtes Enseignant Répétiteur ?</h3>
                         <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:16px;" data-i18n="hero_card_desc">
-                            Inscrivez-vous, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
+                            Inscrivez-vous sur R.A.D, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
                         </p>
                         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
                             <button class="btn-search-match" onclick="switchTab('certif')">
@@ -983,7 +983,7 @@
         <!-- HOW IT WORKS SECTION -->
         <div style="max-width:1150px; margin:0 auto; padding:24px 16px;">
             <div style="text-align:center; margin-bottom:20px;">
-                <h2 style="font-size:1.45rem; color:white; font-weight:900;" data-i18n="how_works_h2">Comment fonctionne REPET-PRO ?</h2>
+                <h2 style="font-size:1.45rem; color:white; font-weight:900;" data-i18n="how_works_h2">Comment fonctionne R.A.D ?</h2>
                 <p style="font-size:0.82rem; color:var(--text-muted); max-width:540px; margin:4px auto 0 auto;" data-i18n="how_works_p">
                     Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.
                 </p>
@@ -1010,9 +1010,9 @@
             <!-- Footer Secure Admin Link & Language switcher -->
             <div style="text-align:center; padding:18px 0; border-top:1px solid var(--border-light); font-size:0.75rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; align-items:center;">
                 <div>
-                    <span>&copy; 2026 REPET-PRO. Tous droits réservés.</span> • 
+                    <span>&copy; 2026 Répétiteur à Domicile (R.A.D). Tous droits réservés.</span> • 
                     <span onclick="openAdminPinModal()" style="cursor:pointer; color:#fca5a5; text-decoration:underline;">
-                        <i class="fa-solid fa-lock"></i> <span data-i18n="admin_link">Accès Dashboard Administrateur</span>
+                        <i class="fa-solid fa-lock"></i> <span data-i18n="admin_link">Accès Administrateur (PIN)</span>
                     </span>
                 </div>
                 <div style="display:flex; gap:10px; align-items:center;">
@@ -1027,7 +1027,7 @@
     <main id="tab-tutors" class="tab-view app-container">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés</span>
+                <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés (R.A.D)</span>
             </h2>
             <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
         </div>
@@ -1060,9 +1060,9 @@
                 <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto;">
                     <i class="fa-solid fa-award"></i>
                 </div>
-                <h2 style="font-size:1.35rem; color:white; font-weight:900;" data-i18n="certif_title">Dépôt des Pièces de Certification</h2>
+                <h2 style="font-size:1.35rem; color:white; font-weight:900;" data-i18n="certif_title">Dépôt des Pièces de Certification R.A.D</h2>
                 <p style="font-size:0.8rem; color:var(--text-muted); max-width:580px; margin:4px auto 0 auto;" data-i18n="certif_subtitle">
-                    Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé.
+                    Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.
                 </p>
             </div>
 
@@ -1135,7 +1135,7 @@
                     </div>
                 </div>
 
-                <!-- SUBMIT BUTTON WITH HIGH CONTRAST & RESPONSIVE WRAPPING -->
+                <!-- SUBMIT BUTTON -->
                 <button type="submit" class="btn-submit-certif">
                     <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_submit_certif">Soumettre mon Dossier pour Certification</span>
                 </button>
@@ -1153,7 +1153,7 @@
                 </div>
                 <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="t_portal_title">Espace Compte & Authentification</h2>
                 <p style="font-size:0.80rem; color:var(--text-muted); margin-top:4px;" data-i18n="t_portal_desc">
-                    Connectez-vous ou créez votre compte pour suivre votre badge de certification et recevoir des cours.
+                    Connectez-vous ou créez votre compte R.A.D pour suivre votre badge de certification et recevoir des cours.
                 </p>
             </div>
 
@@ -1232,16 +1232,21 @@
         </div>
     </main>
 
-    <!-- TAB 5: DASHBOARD ADMINISTRATEUR SÉCURISÉ -->
+    <!-- TAB 5: DASHBOARD ADMINISTRATEUR SÉCURISÉ (ACCESSIBLE SEULEMENT PAR CODE PIN) -->
     <main id="tab-admin" class="tab-view app-container">
         <div style="background:linear-gradient(135deg, #101f44 0%, #061026 100%); border:2px solid var(--red); border-radius:var(--radius-xl); padding:20px; margin-bottom:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                 <h2 style="font-size:1.2rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_dash_title">Dashboard Administrateur — Contrôle & Gestion</span>
+                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_dash_title">Dashboard Administrateur R.A.D — Contrôle & Gestion</span>
                 </h2>
-                <button onclick="logoutAdmin()" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
-                    <i class="fa-solid fa-right-from-bracket"></i> Quitter Admin
-                </button>
+                <div style="display:flex; gap:6px;">
+                    <button onclick="adminResetDatabase()" style="background:rgba(239,68,68,0.3); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;" title="Vider toute la base">
+                        <i class="fa-solid fa-trash-can"></i> Réinitialiser Base
+                    </button>
+                    <button onclick="logoutAdmin()" style="background:rgba(255,255,255,0.1); border:1px solid var(--border-light); color:white; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Quitter Admin
+                    </button>
+                </div>
             </div>
             <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="admin_dash_desc">
                 Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.
@@ -1273,7 +1278,7 @@
             <div style="text-align:center; margin-bottom:14px;">
                 <div class="logo-emblem" style="margin:0 auto 6px auto;"><i class="fa-solid fa-user-graduate"></i></div>
                 <h3 style="font-size:1.1rem; color:white; font-weight:900;" id="authModalTitle">Connexion Enseignant</h3>
-                <p style="font-size:0.75rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à votre espace répétiteur</p>
+                <p style="font-size:0.75rem; color:var(--text-muted);" id="authModalSubtitle">Accédez à votre espace R.A.D</p>
             </div>
 
             <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:14px;">
@@ -1328,7 +1333,7 @@
                 <div style="width:52px; height:52px; border-radius:50%; background:rgba(239, 68, 68, 0.15); color:var(--red); font-size:1.5rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; border:2px solid var(--red);">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <h3 style="font-size:1.15rem; color:white; font-weight:900;" data-i18n="admin_pin_title">Accès Administrateur Sécurisé</h3>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" data-i18n="admin_pin_title">Accès Administrateur R.A.D</h3>
                 <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;" data-i18n="admin_pin_desc">Entrez le code PIN secret (Défaut : 2026)</p>
             </div>
 
@@ -1472,7 +1477,7 @@
         </div>
     </div>
 
-    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE) ================= -->
+    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS, AUCUN ADMIN) ================= -->
     <nav class="bottom-nav">
         <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
             <i class="fa-solid fa-house"></i>
@@ -1495,7 +1500,7 @@
     <!-- ================= CORE JAVASCRIPT ================= -->
     <script>
         // ================= BILINGUAL TRANSLATION (FR / EN) =================
-        let currentLang = localStorage.getItem('repet_lang') || 'fr';
+        let currentLang = localStorage.getItem('rad_lang') || localStorage.getItem('repet_lang') || 'fr';
 
         const i18n = {
             fr: {
@@ -1505,9 +1510,9 @@
                 nav_teacher: "Compte / Login",
                 btn_login_signup: "Connexion",
                 btn_login_signup_hero: "Connexion / Inscription",
-                hero_kicker: "Plateforme N°1 de Répétition à Domicile",
-                hero_title_p1: "Apprendre. Évoluer.",
-                hero_title_p2: "Réussir son Année Scolaire.",
+                hero_kicker: "R.A.D — Plateforme N°1 de Répétition à Domicile",
+                hero_title_p1: "Répétiteur à Domicile (R.A.D).",
+                hero_title_p2: "Réussite & Excellence Académique.",
                 stat_line_1: "Enseignants Certifiés",
                 stat_line_2: "CNI & Diplômes Audités",
                 stat_line_3: "À Domicile",
@@ -1519,9 +1524,9 @@
                 pill_home: "À Domicile dans votre Quartier",
                 pill_wa: "Contact Direct WhatsApp",
                 hero_card_title: "Vous êtes Enseignant Répétiteur ?",
-                hero_card_desc: "Inscrivez-vous, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.",
+                hero_card_desc: "Inscrivez-vous sur R.A.D, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.",
                 btn_certif_now: "Déposer mes Pièces",
-                how_works_h2: "Comment fonctionne REPET-PRO ?",
+                how_works_h2: "Comment fonctionne R.A.D ?",
                 how_works_p: "Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.",
                 f1_title: "1. Audit CNI & Diplômes",
                 f1_desc: "Chaque enseignant télécharge obligatoirement sa CNI / Récépissé et ses diplômes universitaires certifiés.",
@@ -1529,12 +1534,12 @@
                 f2_desc: "Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.",
                 f3_title: "3. Cours à Domicile & Suivi",
                 f3_desc: "Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.",
-                admin_link: "Accès Dashboard Administrateur",
-                dir_h2: "Annuaire des Répétiteurs Certifiés",
+                admin_link: "Accès Administrateur (PIN)",
+                dir_h2: "Annuaire des Répétiteurs Certifiés (R.A.D)",
                 opt_all_tutors: "Tous les Enseignants",
                 opt_certified_only: "Badge Certifié Uniquement",
-                certif_title: "Dépôt des Pièces de Certification",
-                certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel sera activé.",
+                certif_title: "Dépôt des Pièces de Certification R.A.D",
+                certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.",
                 lbl_name: "Nom complet de l'Enseignant *",
                 lbl_phone: "Numéro Téléphone / WhatsApp *",
                 lbl_email: "Adresse E-mail *",
@@ -1548,7 +1553,7 @@
                 up_diploma: "3. Diplôme Académique",
                 btn_submit_certif: "Soumettre mon Dossier pour Certification",
                 t_portal_title: "Espace Compte & Authentification",
-                t_portal_desc: "Connectez-vous ou créez votre compte pour suivre votre badge de certification et recevoir des cours.",
+                t_portal_desc: "Connectez-vous ou créez votre compte R.A.D pour suivre votre badge de certification et recevoir des cours.",
                 tab_login: "Se Connecter (Login)",
                 tab_signup: "Créer un Compte (Sign Up)",
                 btn_logout: "Déconnexion",
@@ -1563,11 +1568,11 @@
                 lbl_days: "Jours & Heures souhaités *",
                 btn_confirm_book: "Confirmer & Envoyer au Répétiteur",
                 inspect_h3: "Inspection des Pièces Justificatives",
-                admin_pin_title: "Accès Administrateur Sécurisé",
+                admin_pin_title: "Accès Administrateur R.A.D",
                 admin_pin_desc: "Entrez le code PIN secret (Défaut : 2026)",
                 lbl_admin_pin: "Code PIN Secret *",
                 btn_enter_admin: "Déverrouiller le Dashboard",
-                admin_dash_title: "Dashboard Administrateur — Contrôle & Gestion",
+                admin_dash_title: "Dashboard Administrateur R.A.D — Contrôle & Gestion",
                 admin_dash_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille."
             },
             en: {
@@ -1577,9 +1582,9 @@
                 nav_teacher: "Account / Login",
                 btn_login_signup: "Sign In",
                 btn_login_signup_hero: "Sign In / Register",
-                hero_kicker: "Leading Home Tutoring Platform",
-                hero_title_p1: "Learn. Grow.",
-                hero_title_p2: "Master Every School Subject.",
+                hero_kicker: "R.A.D — Leading Home Tutoring Platform",
+                hero_title_p1: "Home Tutoring Services (R.A.D).",
+                hero_title_p2: "Academic Excellence & Success.",
                 stat_line_1: "Certified Tutors",
                 stat_line_2: "National ID & Degrees Audited",
                 stat_line_3: "At Home",
@@ -1591,9 +1596,9 @@
                 pill_home: "At Home in Your Neighborhood",
                 pill_wa: "Direct WhatsApp Contact",
                 hero_card_title: "Are You a Home Tutor?",
-                hero_card_desc: "Register, upload your academic credentials, and get your Official Verified Badge to receive regular home lesson bookings.",
+                hero_card_desc: "Register on R.A.D, upload your academic credentials, and get your Official Verified Badge to receive regular home lesson bookings.",
                 btn_certif_now: "Upload Credentials",
-                how_works_h2: "How does REPET-PRO work?",
+                how_works_h2: "How does R.A.D work?",
                 how_works_p: "A secure platform ensuring academic excellence and peace of mind for parents.",
                 f1_title: "1. National ID & Degree Audit",
                 f1_desc: "Every tutor must upload their genuine National ID card and certified university degrees.",
@@ -1601,11 +1606,11 @@
                 f2_desc: "Upon admin inspection, approved teachers receive an official badge with a unique verification ID.",
                 f3_title: "3. Home Lessons & WhatsApp",
                 f3_desc: "Parents match with certified teachers in their neighborhood with instant WhatsApp booking.",
-                admin_link: "Admin Dashboard Access",
-                dir_h2: "Directory of Certified Tutors",
+                admin_link: "Admin Access (PIN)",
+                dir_h2: "Directory of Certified Tutors (R.A.D)",
                 opt_all_tutors: "All Tutors",
                 opt_certified_only: "Certified Badge Only",
-                certif_title: "Tutor Certification Portal",
+                certif_title: "R.A.D Tutor Certification Portal",
                 certif_subtitle: "Submit your genuine credentials (Profile picture, National ID / receipt, and Degrees). Once validated by admin, your Verified Badge is activated.",
                 lbl_name: "Teacher Full Name *",
                 lbl_phone: "Phone / WhatsApp Number *",
@@ -1620,7 +1625,7 @@
                 up_diploma: "3. Academic Diploma",
                 btn_submit_certif: "Submit Documents for Certification",
                 t_portal_title: "Account & Authentication Portal",
-                t_portal_desc: "Sign in or create your profile to track your certification badge and receive lesson requests.",
+                t_portal_desc: "Sign in or create your R.A.D profile to track your certification badge and receive lesson requests.",
                 tab_login: "Sign In (Login)",
                 tab_signup: "Register (Sign Up)",
                 btn_logout: "Sign Out",
@@ -1639,14 +1644,14 @@
                 admin_pin_desc: "Enter secret PIN code (Default : 2026)",
                 lbl_admin_pin: "Secret PIN Code *",
                 btn_enter_admin: "Unlock Admin Dashboard",
-                admin_dash_title: "Admin Dashboard — Control & Management",
+                admin_dash_title: "R.A.D Admin Dashboard — Control & Management",
                 admin_dash_desc: "Inspect IDs (National ID / receipt) and degrees, edit tutor info or delete profiles permanently."
             }
         };
 
         function setLanguage(lang) {
             currentLang = lang;
-            localStorage.setItem('repet_lang', lang);
+            localStorage.setItem('rad_lang', lang);
             
             const btnFr = document.getElementById('btnLangFr');
             const btnEn = document.getElementById('btnLangEn');
@@ -1661,7 +1666,7 @@
             });
 
             const topBadge = document.getElementById('topBadgeText');
-            if (topBadge) topBadge.innerText = lang === 'fr' ? "Répétiteurs Certifiés" : "Certified Home Tutors";
+            if (topBadge) topBadge.innerText = lang === 'fr' ? "Répétiteur à Domicile" : "Certified Home Tutors";
 
             renderTutorsDirectory();
             if (isAdminLoggedIn) renderAdminTable();
@@ -1687,23 +1692,40 @@
             }
         }
 
-        // ================= DATABASE (STARTS WITH REAL DATA ONLY) =================
-        let TUTORS = JSON.parse(localStorage.getItem('repet_tutors')) || [];
-        let BOOKINGS = JSON.parse(localStorage.getItem('repet_bookings')) || [];
-        let currentTutor = JSON.parse(localStorage.getItem('repet_current_teacher')) || null;
+        // ================= DATABASE (PURGING DEMO TUTORS & REAL DATA ONLY) =================
+        const DEMO_NAMES = [
+            'Michel Tchuente', 'Jeanne Ngono', 'David Kamdem', 'Sandrine Bella',
+            'Mamadou Diallo', 'Koffi Mensah', 'Aïssatou Traoré', 'Alain Nguema',
+            'Paul Ndongo', 'Prof. Michel', 'Dr. Jeanne', 'Ing. David', 'Mme Sandrine'
+        ];
+
+        let rawStored = JSON.parse(localStorage.getItem('rad_tutors') || localStorage.getItem('repet_tutors') || '[]');
+        
+        // Strictly filter out any demo profiles
+        let TUTORS = rawStored.filter(t => {
+            if (!t || !t.name) return false;
+            if (t.isDemo) return false;
+            return !DEMO_NAMES.some(dn => (t.name || '').toLowerCase().includes(dn.toLowerCase()));
+        });
+
+        localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
+        localStorage.removeItem('repet_tutors'); // Erase old key
+
+        let BOOKINGS = JSON.parse(localStorage.getItem('rad_bookings') || localStorage.getItem('repet_bookings') || '[]');
+        let currentTutor = JSON.parse(localStorage.getItem('rad_current_teacher') || localStorage.getItem('repet_current_teacher') || 'null');
         let isAdminLoggedIn = false;
 
         function saveState() {
-            localStorage.setItem('repet_tutors', JSON.stringify(TUTORS));
-            localStorage.setItem('repet_bookings', JSON.stringify(BOOKINGS));
+            localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
+            localStorage.setItem('rad_bookings', JSON.stringify(BOOKINGS));
             if (currentTutor) {
-                localStorage.setItem('repet_current_teacher', JSON.stringify(currentTutor));
+                localStorage.setItem('rad_current_teacher', JSON.stringify(currentTutor));
             } else {
-                localStorage.removeItem('repet_current_teacher');
+                localStorage.removeItem('rad_current_teacher');
             }
         }
 
-        // ================= NAVIGATION =================
+        // ================= NAVIGATION (4 STRICT PUBLIC TABS, NO ADMIN IN NAV) =================
         function switchTab(tabId) {
             if (tabId === 'admin' && !isAdminLoggedIn) {
                 openAdminPinModal();
@@ -1782,7 +1804,7 @@
                     <div style="grid-column: 1 / -1; text-align:center; padding:35px 20px; background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
                         <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
                         <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
-                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Créez votre compte, déposez vos pièces justificatives et obtenez votre Badge Officiel !' : 'Are you a home tutor? Create your profile, upload your credentials and get your official certified badge!'}</p>
+                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Créez votre compte R.A.D, déposez vos pièces justificatives et obtenez votre Badge Officiel !' : 'Are you a home tutor? Create your R.A.D profile, upload your credentials and get your official certified badge!'}</p>
                         <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="switchTab('certif')">
                             <i class="fa-solid fa-id-card-clip"></i> <span>${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}</span>
                         </button>
@@ -1813,7 +1835,7 @@
                                     
                                     ${isCertified ? `
                                         <div class="verified-pill-label">
-                                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié & Vérifié' : 'Certified & Verified Badge'}
+                                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié & Vérifié R.A.D' : 'Certified & Verified Badge'}
                                         </div>
                                     ` : `
                                         <div class="verified-pill-label" style="background:rgba(245,158,11,0.15); border-color:var(--gold); color:var(--gold-light);">
@@ -1836,7 +1858,7 @@
                                 <button class="btn-book-action" onclick="openBookingModal('${t.id}')">
                                     <i class="fa-solid fa-calendar-plus"></i> ${currentLang === 'fr' ? 'Réserver' : 'Book'}
                                 </button>
-                                <a href="https://wa.me/${(t.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil certifié sur REPET-PRO et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your verified profile on REPET-PRO and would like to arrange home lessons.`)}" target="_blank" class="btn-whatsapp-round" title="WhatsApp">
+                                <a href="https://wa.me/${(t.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil certifié sur Répétiteur à Domicile (R.A.D) et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your verified profile on R.A.D and would like to arrange home lessons.`)}" target="_blank" class="btn-whatsapp-round" title="WhatsApp">
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </a>
                             </div>
@@ -2068,7 +2090,7 @@
                 if (isCert) {
                     statusBox.innerHTML = `
                         <div class="verified-pill-label">
-                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié Actif' : 'Certified Badge Active'} (${currentTutor.badgeCode || 'CERT-REPET-2026'})
+                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié Actif' : 'Certified Badge Active'} (${currentTutor.badgeCode || 'CERT-RAD-2026'})
                         </div>
                     `;
                 } else {
@@ -2109,7 +2131,7 @@
                     <p style="font-size:0.80rem; color:#cbd5e1; margin-top:2px;"><strong>Matière :</strong> ${b.subject} • <strong>Classe :</strong> ${b.studentClass}</p>
                     <p style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${b.address} • Créneaux: ${b.prefDays}</p>
                     <div style="display:flex; justify-content:flex-end; margin-top:6px;">
-                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur REPET-PRO.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 10px; border-radius:15px; font-size:0.72rem; text-decoration:none; font-weight:700;">
+                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur R.A.D.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 10px; border-radius:15px; font-size:0.72rem; text-decoration:none; font-weight:700;">
                             <i class="fa-brands fa-whatsapp"></i> Répondre WhatsApp
                         </a>
                     </div>
@@ -2166,7 +2188,7 @@
 
             const tutor = TUTORS.find(tut => tut.id === tutorId);
             if (tutor && tutor.phone) {
-                const waUrl = `https://wa.me/${tutor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour Prof. ${tutor.name}, je suis ${parentName}. Je viens de faire une demande de répétition à domicile pour mon enfant en ${sClass} (${subject}) à ${address}.`)}`;
+                const waUrl = `https://wa.me/${tutor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour Prof. ${tutor.name}, je suis ${parentName}. Je viens de faire une demande de répétition à domicile R.A.D pour mon enfant en ${sClass} (${subject}) à ${address}.`)}`;
                 window.open(waUrl, '_blank');
             }
         }
@@ -2208,6 +2230,19 @@
             showToast(currentLang === 'fr' ? "Session Administrateur fermée." : "Admin session closed.");
         }
 
+        function adminResetDatabase() {
+            if (confirm(currentLang === 'fr' ? "Voulez-vous vraiment effacer tous les enseignants et réinitialiser la base de données à zéro ?" : "Do you really want to reset the database and clear all records?")) {
+                TUTORS = [];
+                BOOKINGS = [];
+                currentTutor = null;
+                saveState();
+                renderAdminTable();
+                renderTutorsDirectory();
+                updateTeacherDashboard();
+                showToast(currentLang === 'fr' ? "Base de données entièrement vidée et réinitialisée !" : "Database successfully wiped and reset!");
+            }
+        }
+
         function renderAdminTable() {
             const tbody = document.getElementById('adminTableBody');
             if (!tbody) return;
@@ -2215,8 +2250,9 @@
             if (TUTORS.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">
-                            Aucun enseignant dans la base de données.
+                        <td colspan="6" style="text-align:center; padding:25px; color:var(--text-muted);">
+                            <i class="fa-solid fa-folder-open" style="font-size:1.8rem; margin-bottom:6px; display:block; color:var(--primary);"></i>
+                            ${currentLang === 'fr' ? 'Aucun enseignant dans la base de données. Tous les profils enregistrés apparaîtront ici.' : 'No tutors in database. New registered tutors will appear here.'}
                         </td>
                     </tr>
                 `;
@@ -2283,7 +2319,7 @@
             if (!t) return;
 
             t.status = 'certified';
-            t.badgeCode = 'CERT-REPET-2026-' + String(Math.floor(Math.random() * 900 + 100));
+            t.badgeCode = 'CERT-RAD-2026-' + String(Math.floor(Math.random() * 900 + 100));
 
             if (currentTutor && currentTutor.id === t.id) currentTutor = t;
 
@@ -2413,7 +2449,9 @@
         updateTeacherDashboard();
 
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error', e));
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                reg.update();
+            }).catch(e => console.log('SW error', e));
         }
     </script>
 </body>
