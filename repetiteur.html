@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#06122c">
+    <title>Répétiteur à Domicile (R.A.D) — Enseignants & Répétiteurs Certifiés</title>
+    
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #06122c;
+            --bg-card: #0a1b3d;
+            --bg-card-hover: #102652;
+            --bg-card-light: #163268;
+            --primary: #00d2ff;
+            --primary-dark: #0084ff;
+            --primary-gradient: linear-gradient(135deg, #00d2ff 0%, #0084ff 100%);
+            --gold: #f59e0b;
+            --gold-light: #fef08a;
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #fef08a 50%, #d97706 100%);
+            --green: #10b981;
+            --green-light: #6ee7b7;
+            --green-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            --red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(0, 210, 255, 0.22);
+            --border-gold: rgba(245, 158, 11, 0.35);
+            --border-light: rgba(255, 255, 255, 0.08);
+            --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            --shadow-glow: 0 0 25px rgba(0, 210, 255, 0.25);
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 95px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ================= TOP NAVBAR (RESPONSIVE NO WRAP) ================= */
+        .site-header {
+            background: rgba(6, 18, 44, 0.98);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.22);
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 6px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex-shrink: 1;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 0;
+        }
+
+        .logo-emblem {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #06122c;
+            font-size: 1.1rem;
+            font-weight: 900;
+            box-shadow: 0 3px 10px rgba(0, 210, 255, 0.4);
+            flex-shrink: 0;
+        }
+
+        .logo-title {
+            min-width: 0;
+        }
+
+        .logo-title h1 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .logo-title p {
+            font-size: 0.60rem;
+            color: var(--gold-light);
+            font-weight: 800;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-links-desktop {
+            display: none;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .desktop-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .desktop-link:hover, .desktop-link.active {
+            color: #ffffff;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Language Toggle Pill */
+        .lang-toggle-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2px 3px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-gradient);
+            color: #06122c;
+            box-shadow: 0 2px 8px rgba(0, 210, 255, 0.4);
+        }
+
+        .btn-header-auth {
+            background: var(--gold-gradient);
+            color: #06122c;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .btn-header-auth:hover {
+            transform: scale(1.03);
+        }
+
+        /* ================= BUILT-IN HERO SECTION ================= */
+        .builtin-hero {
+            background: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.16) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(0, 132, 255, 0.14) 0%, transparent 40%),
+                        linear-gradient(135deg, #071738 0%, #030b1c 100%);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 30px 16px 26px 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1.15fr 0.85fr;
+            }
+            .nav-links-desktop {
+                display: flex;
+            }
+            .site-header {
+                padding: 12px 24px;
+            }
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .hero-main-title {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .hero-main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        .highlight-cyan {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-stats-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .hero-stats-line span {
+            color: var(--gold-light);
+            font-weight: 800;
+        }
+
+        /* Built In Search Box */
+        .builtin-search-box {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .builtin-search-box {
+                flex-direction: row;
+                align-items: center;
+                border-radius: 40px;
+                padding: 6px 8px;
+            }
+        }
+
+        .search-input-field {
+            border: none;
+            outline: none;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: #0f172a;
+            flex: 1;
+            background: transparent;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .search-input-field::placeholder {
+            color: #64748b;
+        }
+
+        .search-divider {
+            display: none;
+            width: 1px;
+            height: 26px;
+            background: #e2e8f0;
+        }
+
+        @media (min-width: 768px) {
+            .search-divider {
+                display: block;
+            }
+        }
+
+        .btn-search-match {
+            background: var(--primary-gradient);
+            color: #06122c !important;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+            white-space: normal;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .btn-search-match:hover {
+            transform: scale(1.02);
+        }
+
+        /* Hero Quick Trust Pills */
+        .hero-trust-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .trust-pill-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .trust-pill-item i {
+            color: var(--primary);
+        }
+
+        /* Right Side Hero Presentation Card */
+        .hero-presentation-card {
+            background: linear-gradient(135deg, rgba(16, 38, 82, 0.85) 0%, rgba(6, 18, 44, 0.95) 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .hero-presentation-badge {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #06122c;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+
+        /* ================= SUBMIT BUTTON (RESPONSIVE & NEVER OVERFLOWS) ================= */
+        .btn-submit-certif {
+            background: linear-gradient(135deg, #00d2ff 0%, #0084ff 100%);
+            color: #ffffff !important;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            white-space: normal !important;
+            text-align: center;
+            line-height: 1.35;
+            box-shadow: 0 4px 18px rgba(0, 132, 255, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit-certif:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 210, 255, 0.55);
+        }
+
+        /* ================= PASSWORD INPUT WITH EYE TOGGLE ================= */
+        .pwd-input-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .pwd-input-wrapper input {
+            padding-right: 44px !important;
+        }
+
+        .btn-toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: color 0.2s;
+        }
+
+        .btn-toggle-eye:hover {
+            color: var(--primary);
+        }
+
+        /* ================= MAIN CONTAINER & TABS ================= */
+        .app-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 20px 14px;
+        }
+
+        .tab-view {
+            display: none;
+        }
+
+        .tab-view.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= FEATURE CARDS GRID (HOW IT WORKS) ================= */
+        .feature-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 0.80rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ================= TUTORS DIRECTORY ================= */
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .tutor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+
+        .tutor-card:hover {
+            border-color: var(--primary);
+            background: var(--bg-card-hover);
+        }
+
+        .tutor-top-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .tutor-avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .tutor-avatar-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            background: #0f172a;
+        }
+
+        .verified-badge-floating {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: var(--gold-gradient);
+            color: #06122c;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.70rem;
+            font-weight: 900;
+            border: 2px solid var(--bg-card);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .tutor-info h3 {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .tutor-degree-label {
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .tutor-zone-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .verified-pill-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--green);
+            color: var(--green-light);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }
+
+        .tutor-tags-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 10px 0;
+        }
+
+        .tag-subject {
+            background: rgba(0, 210, 255, 0.12);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.70rem;
+            font-weight: 700;
+        }
+
+        .tutor-card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 10px;
+            margin-top: 6px;
+        }
+
+        .tutor-hourly-rate {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .btn-book-action {
+            background: var(--primary-gradient);
+            color: #06122c;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-whatsapp-round {
+            background: #25d366;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.4);
+            flex-shrink: 0;
+        }
+
+        /* ================= FORMS & UPLOAD DROPZONES ================= */
+        .form-control-custom {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 0.82rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        .upload-dropzone {
+            border: 2px dashed rgba(0, 210, 255, 0.4);
+            background: rgba(0, 210, 255, 0.04);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-dropzone:hover {
+            border-color: var(--primary);
+            background: rgba(0, 210, 255, 0.08);
+        }
+
+        .upload-preview-img {
+            max-width: 100%;
+            max-height: 80px;
+            object-fit: contain;
+            border-radius: 6px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        /* ================= MODAL DIALOGS ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS) ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(6, 18, 44, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 0;
+            z-index: 1000;
+        }
+
+        @media (min-width: 992px) {
+            .bottom-nav {
+                display: none;
+            }
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .nav-item i {
+            font-size: 1.15rem;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        /* Toast notification */
+        .app-toast {
+            position: fixed;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-gradient);
+            color: #06122c;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.80rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            display: none;
+            animation: slideUp 0.3s ease;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP NAVBAR ================= -->
+    <header class="site-header">
+        <div class="header-left">
+            <div class="brand-logo" onclick="switchTab('home')">
+                <div class="logo-emblem"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-title">
+                    <h1>R.A.D</h1>
+                    <p id="topBadgeText">Répétiteur à Domicile</p>
+                </div>
+            </div>
+
+            <nav class="nav-links-desktop">
+                <span class="desktop-link active" id="desk-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Accueil</span></span>
+                <span class="desktop-link" id="desk-tutors" onclick="switchTab('tutors')"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="nav_tutors">Répétiteurs</span></span>
+                <span class="desktop-link" id="desk-certif" onclick="switchTab('certif')"><i class="fa-solid fa-id-card-clip"></i> <span data-i18n="nav_certif">Certification</span></span>
+                <span class="desktop-link" id="desk-teacher" onclick="switchTab('teacher')"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_teacher">Compte / Login</span></span>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <!-- Language Switcher -->
+            <div class="lang-toggle-box">
+                <button class="lang-btn active" id="btnLangFr" onclick="setLanguage('fr')" title="Version Française">🇫🇷 FR</button>
+                <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')" title="English Version">🇬🇧 EN</button>
+            </div>
+
+            <!-- Header Login/Account Button -->
+            <button class="btn-header-auth" id="authBtnHeader" onclick="handleHeaderAuthClick()">
+                <i class="fa-solid fa-circle-user"></i> <span id="authBtnHeaderText" data-i18n="btn_login_signup">Connexion</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="appToast" class="app-toast"></div>
+
+    <!-- ================= MAIN VIEWS ================= -->
+
+    <!-- TAB 1: ACCUEIL (HOME / LANDING PAGE) -->
+    <main id="tab-home" class="tab-view active" style="max-width:100%; padding:0;">
+        <section class="builtin-hero">
+            <div class="hero-container">
+                <div>
+                    <div class="hero-kicker">
+                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="hero_kicker">R.A.D — Plateforme N°1 de Répétition à Domicile</span>
+                    </div>
+                    <h1 class="hero-main-title">
+                        <span class="highlight-cyan" data-i18n="hero_title_p1">Répétiteur à Domicile (R.A.D).</span><br>
+                        <span data-i18n="hero_title_p2">Réussite & Excellence Académique.</span>
+                    </h1>
+
+                    <div class="hero-stats-line">
+                        <div><span id="heroStatCertifiedCount">0</span> <span data-i18n="stat_line_1">Enseignants Certifiés</span></div>
+                        <div>•</div>
+                        <div><span>100%</span> <span data-i18n="stat_line_2">CNI & Diplômes Audités</span></div>
+                        <div>•</div>
+                        <div><span>100%</span> <span data-i18n="stat_line_3">À Domicile</span></div>
+                    </div>
+
+                    <!-- SEARCH BAR -->
+                    <div class="builtin-search-box">
+                        <input type="text" id="heroSubjectInput" class="search-input-field" placeholder="Matière (Mathématiques, Français, Physique)...">
+                        <div class="search-divider"></div>
+                        <select id="heroLevelSelect" class="search-input-field">
+                            <option value="" data-i18n="opt_all_levels">Tous Niveaux (Primaire, Collège, Lycée)</option>
+                            <option value="Primaire">Primaire (SIL - CM2)</option>
+                            <option value="Collège">Collège (6ème - 3ème)</option>
+                            <option value="Lycée">Lycée (2nde - Tle)</option>
+                            <option value="Supérieur">Université / Supérieur</option>
+                        </select>
+                        <div class="search-divider"></div>
+                        <select id="heroCitySelect" class="search-input-field">
+                            <option value="" data-i18n="opt_all_cities">Toutes les Villes</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Yaoundé">Yaoundé</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                            <option value="Abidjan">Abidjan</option>
+                            <option value="Dakar">Dakar</option>
+                            <option value="Paris">Paris & Île-de-France</option>
+                        </select>
+                        <button class="btn-search-match" onclick="handleHeroSearch()">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btn_search_tutors">Trouver mon Répétiteur</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-trust-pills">
+                        <div class="trust-pill-item"><i class="fa-solid fa-id-card"></i> <span data-i18n="pill_cni">CNI & Récépissé Audités</span></div>
+                        <div class="trust-pill-item"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="pill_diploma">Diplômes d'État Vérifiés</span></div>
+                        <div class="trust-pill-item"><i class="fa-solid fa-house-user"></i> <span data-i18n="pill_home">À Domicile dans votre Quartier</span></div>
+                        <div class="trust-pill-item"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="pill_wa">Contact Direct WhatsApp</span></div>
+                    </div>
+                </div>
+
+                <!-- Right Presentation Card -->
+                <div>
+                    <div class="hero-presentation-card">
+                        <div class="hero-presentation-badge">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 style="font-size:1.15rem; color:white; font-weight:800; margin-bottom:8px;" data-i18n="hero_card_title">Vous êtes Enseignant Répétiteur ?</h3>
+                        <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:16px;" data-i18n="hero_card_desc">
+                            Inscrivez-vous sur R.A.D, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.
+                        </p>
+                        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                            <button class="btn-search-match" onclick="switchTab('certif')">
+                                <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_certif_now">Déposer mes Pièces</span>
+                            </button>
+                            <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.12); border:1px solid var(--border-light); color:white; padding:8px 16px; border-radius:30px; font-size:0.8rem; font-weight:800; cursor:pointer;">
+                                <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <div style="max-width:1150px; margin:0 auto; padding:24px 16px;">
+            <div style="text-align:center; margin-bottom:20px;">
+                <h2 style="font-size:1.45rem; color:white; font-weight:900;" data-i18n="how_works_h2">Comment fonctionne R.A.D ?</h2>
+                <p style="font-size:0.82rem; color:var(--text-muted); max-width:540px; margin:4px auto 0 auto;" data-i18n="how_works_p">
+                    Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.
+                </p>
+            </div>
+
+            <div class="feature-cards-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-box"><i class="fa-solid fa-id-card"></i></div>
+                    <h3 data-i18n="f1_title">1. Audit CNI & Diplômes</h3>
+                    <p data-i18n="f1_desc">Chaque enseignant télécharge obligatoirement sa CNI / Récépissé et ses diplômes universitaires certifiés.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box" style="background:rgba(245, 158, 11, 0.15); color:var(--gold);"><i class="fa-solid fa-award"></i></div>
+                    <h3 data-i18n="f2_title">2. Badge Officiel de Certification</h3>
+                    <p data-i18n="f2_desc">Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box" style="background:rgba(16, 185, 129, 0.15); color:var(--green);"><i class="fa-solid fa-house-chimney-user"></i></div>
+                    <h3 data-i18n="f3_title">3. Cours à Domicile & Suivi</h3>
+                    <p data-i18n="f3_desc">Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.</p>
+                </div>
+            </div>
+
+            <!-- Footer Secure Admin Link & Language switcher -->
+            <div style="text-align:center; padding:18px 0; border-top:1px solid var(--border-light); font-size:0.75rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; align-items:center;">
+                <div>
+                    <span>&copy; 2026 Répétiteur à Domicile (R.A.D). Tous droits réservés.</span> • 
+                    <span onclick="openAdminPinModal()" style="cursor:pointer; color:#fca5a5; text-decoration:underline;">
+                        <i class="fa-solid fa-lock"></i> <span data-i18n="admin_link">Accès Administrateur (PIN)</span>
+                    </span>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span onclick="setLanguage('fr')" style="cursor:pointer; color:var(--primary); font-weight:700;">🇫🇷 Version Française</span> | 
+                    <span onclick="setLanguage('en')" style="cursor:pointer; color:var(--primary); font-weight:700;">🇬🇧 English Version</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TAB 2: ANNUAIRE DES RÉPÉTITEURS (VERROUILLÉ SI NON CONNECTÉ) -->
+    <main id="tab-tutors" class="tab-view app-container">
+        <!-- LOCKED STATE WHEN NOT LOGGED IN -->
+        <div id="tutorsLockedView" style="display:none; background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:32px 20px; text-align:center; max-width:540px; margin:20px auto;">
+            <div style="width:64px; height:64px; border-radius:50%; background:rgba(245, 158, 11, 0.18); color:var(--gold); font-size:2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; border:2px solid var(--gold);">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="locked_dir_title">Accès Réservé aux Membres R.A.D</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:8px auto 20px auto; max-width:440px;" data-i18n="locked_dir_desc">
+                Veuillez vous connecter ou créer un compte gratuit pour voir les fiches complètes des répétiteurs, leurs diplômes et leurs contacts WhatsApp.
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button class="btn-submit-certif" style="max-width:240px;" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="tab_login">Se Connecter (Login)</span>
+                </button>
+                <button onclick="openAuthModal('signup')" style="background:rgba(255,255,255,0.08); border:1.5px solid var(--border); color:white; padding:12px 20px; border-radius:14px; font-weight:800; font-size:0.88rem; cursor:pointer;">
+                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="tab_signup">Créer un Compte</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- UNLOCKED DIRECTORY VIEW (WHEN LOGGED IN) -->
+        <div id="tutorsUnlockedView">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h2 style="font-size:1.25rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-chalkboard-user" style="color:var(--primary);"></i> <span data-i18n="dir_h2">Annuaire des Répétiteurs Certifiés (R.A.D)</span>
+                </h2>
+                <span id="dirTutorCountBadge" style="background:var(--primary); color:#06122c; padding:2px 10px; border-radius:12px; font-weight:800; font-size:0.75rem;">0</span>
+            </div>
+
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px; margin-bottom:18px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
+                    <input type="text" id="dirKeywordInput" class="form-control-custom" placeholder="Nom, Matière ou Quartier..." oninput="applyDirectoryFilters()">
+                    <select id="dirLevelSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
+                        <option value="" data-i18n="opt_all_levels">Tous les Niveaux</option>
+                        <option value="Primaire">Primaire</option>
+                        <option value="Collège">Collège</option>
+                        <option value="Lycée">Lycée</option>
+                        <option value="Supérieur">Supérieur</option>
+                    </select>
+                    <select id="dirStatusSelect" class="form-control-custom" onchange="applyDirectoryFilters()">
+                        <option value="" data-i18n="opt_all_tutors">Tous les Enseignants</option>
+                        <option value="certified" selected data-i18n="opt_certified_only">Badge Certifié Uniquement</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- LISTING GRID -->
+            <div class="tutors-grid" id="directoryTutorsGrid"></div>
+        </div>
+    </main>
+
+    <!-- TAB 3: DÉPÔT DE CERTIFICATION (SANS LE CHAMP PRÉSENTATION & AVEC BOUTON RESPONSIVE) -->
+    <main id="tab-certif" class="tab-view app-container">
+        <div style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:var(--radius-xl); padding:22px; margin-bottom:20px;">
+            <div style="text-align:center; margin-bottom:18px;">
+                <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-gradient); color:#06122c; font-size:1.8rem; display:flex; align-items:center; justify-content:center; margin:0 auto 8px auto;">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 style="font-size:1.35rem; color:white; font-weight:900;" data-i18n="certif_title">Dépôt des Pièces de Certification R.A.D</h2>
+                <p style="font-size:0.8rem; color:var(--text-muted); max-width:580px; margin:4px auto 0 auto;" data-i18n="certif_subtitle">
+                    Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.
+                </p>
+            </div>
+
+            <form id="certifForm" onsubmit="handleCertifFormSubmit(event)">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet de l'Enseignant *</label>
+                        <input type="text" id="cName" class="form-control-custom" required placeholder="Ex: Jean Paul Ndongo">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Numéro Téléphone / WhatsApp *</label>
+                        <input type="tel" id="cPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                        <input type="email" id="cEmail" class="form-control-custom" required placeholder="enseignant@gmail.com">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_subjects">Matières enseignées *</label>
+                        <input type="text" id="cSubjects" class="form-control-custom" required placeholder="Ex: Mathématiques, Physique">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_areas">Ville & Quartiers desservis *</label>
+                        <input type="text" id="cAreas" class="form-control-custom" required placeholder="Ex: Douala (Akwa, Bonapriso)">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_rate">Tarif Horaire souhaité *</label>
+                        <input type="text" id="cRate" class="form-control-custom" required placeholder="Ex: 3 500 FCFA / h">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_diploma">Diplôme le plus élevé *</label>
+                        <input type="text" id="cDiploma" class="form-control-custom" required placeholder="Ex: Master 2 / Licence / DIPES">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_university">Université / École d'obtention *</label>
+                        <input type="text" id="cUniversity" class="form-control-custom" required placeholder="Ex: Université de Yaoundé I">
+                    </div>
+                </div>
+
+                <!-- 3 UPLOADS (PHOTO, CNI/RECEIPT, DIPLOMA) -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:18px;">
+                    <div class="upload-dropzone" onclick="document.getElementById('inputPhotoFile').click()">
+                        <input type="file" id="inputPhotoFile" accept="image/*" style="display:none;" onchange="handleDocUpload(event, 'previewPhoto', 'lblPhoto')">
+                        <i class="fa-solid fa-camera" style="font-size:1.5rem; color:var(--primary); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_photo">1. Photo de Profil</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblPhoto">Touchez pour sélectionner</p>
+                        <img id="previewPhoto" class="upload-preview-img" alt="Photo">
+                    </div>
+
+                    <div class="upload-dropzone" onclick="document.getElementById('inputCniFile').click()">
+                        <input type="file" id="inputCniFile" accept="image/*,application/pdf" style="display:none;" onchange="handleDocUpload(event, 'previewCni', 'lblCni')">
+                        <i class="fa-solid fa-id-card" style="font-size:1.5rem; color:var(--gold); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_cni">2. CNI ou Récépissé</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblCni">Photo de la pièce</p>
+                        <img id="previewCni" class="upload-preview-img" alt="CNI">
+                    </div>
+
+                    <div class="upload-dropzone" onclick="document.getElementById('inputDiplomaFile').click()">
+                        <input type="file" id="inputDiplomaFile" accept="image/*,application/pdf" style="display:none;" onchange="handleDocUpload(event, 'previewDiploma', 'lblDiploma')">
+                        <i class="fa-solid fa-graduation-cap" style="font-size:1.5rem; color:var(--green); margin-bottom:4px;"></i>
+                        <h4 style="font-size:0.80rem; color:white;" data-i18n="up_diploma">3. Diplôme Académique</h4>
+                        <p style="font-size:0.70rem; color:var(--text-muted);" id="lblDiploma">Scan du diplôme</p>
+                        <img id="previewDiploma" class="upload-preview-img" alt="Diplôme">
+                    </div>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="btn-submit-certif">
+                    <i class="fa-solid fa-shield-check"></i> <span data-i18n="btn_submit_certif">Soumettre mon Dossier pour Certification</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- TAB 4: COMPTE / LOGIN / SIGN UP / DASHBOARD -->
+    <main id="tab-teacher" class="tab-view app-container">
+        <!-- LOGGED OUT VIEW (LOGIN / SIGN UP PORTAL ON PAGE) -->
+        <div id="teacherLoggedOutState" style="background:var(--bg-card); border:1.5px solid var(--border); border-radius:var(--radius-xl); padding:24px; max-width:520px; margin:0 auto;">
+            <div style="text-align:center; margin-bottom:16px;">
+                <div style="width:58px; height:58px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto;">
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+                <h2 style="font-size:1.3rem; color:white; font-weight:900;" data-i18n="t_portal_title">Espace Compte & Authentification</h2>
+                <p style="font-size:0.80rem; color:var(--text-muted); margin-top:4px;" data-i18n="t_portal_desc">
+                    Connectez-vous ou créez votre compte R.A.D pour accéder aux répétiteurs et gérer votre profil.
+                </p>
+            </div>
+
+            <!-- TABS LOGIN / SIGN UP -->
+            <div style="display:flex; background:rgba(0,0,0,0.35); border-radius:12px; padding:4px; margin-bottom:16px;">
+                <button type="button" id="tabDirectLoginBtn" onclick="switchDirectAuthTab('login')" style="flex:1; background:var(--primary-gradient); color:#06122c; border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_login">
+                    Se Connecter (Login)
+                </button>
+                <button type="button" id="tabDirectSignupBtn" onclick="switchDirectAuthTab('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;" data-i18n="tab_signup">
+                    Créer un Compte (Sign Up)
+                </button>
+            </div>
+
+            <form id="directAuthForm" onsubmit="handleDirectAuthSubmit(event)">
+                <div id="directSignupFields" style="display:none;">
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
+                        <input type="text" id="directNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                        <input type="tel" id="directPhoneInput" class="form-control-custom" placeholder="+237 6XX XX XX XX">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                    <input type="email" id="directEmailInput" class="form-control-custom" required placeholder="nom@gmail.com">
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_password">Mot de passe *</label>
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="directPasswordInput" class="form-control-custom" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('directPasswordInput', this)" title="Afficher/Masquer le mot de passe">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-certif" id="directAuthSubmitBtn">
+                    <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- LOGGED IN VIEW (TEACHER OR PARENT DASHBOARD) -->
+        <div id="teacherLoggedInState" style="display:none;">
+            <div style="background:linear-gradient(135deg, #0e224d 0%, #06122c 100%); border:1.5px solid var(--primary); border-radius:var(--radius-xl); padding:18px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <div style="position:relative; width:64px; height:64px;">
+                            <img id="dashAvatarImg" src="icons/icon-192.png" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold);" alt="Photo">
+                            <div id="dashVerifiedIcon" class="verified-badge-floating" style="display:none;"><i class="fa-solid fa-check"></i></div>
+                        </div>
+                        <div>
+                            <h2 style="font-size:1.1rem; color:white; font-weight:800;" id="dashTutorName">Utilisateur</h2>
+                            <p style="font-size:0.78rem; color:var(--gold-light); font-weight:700;" id="dashTutorDiploma">Membre R.A.D</p>
+                            <div id="dashBadgeStatusBox"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button onclick="switchTab('tutors')" style="background:var(--primary-gradient); color:#06122c; border:none; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:800; cursor:pointer;">
+                            <i class="fa-solid fa-chalkboard-user"></i> Voir les Répétiteurs
+                        </button>
+                        <button onclick="logoutUser()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red); color:#fca5a5; padding:6px 14px; border-radius:20px; font-size:0.75rem; font-weight:800; cursor:pointer;">
+                            <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">Déconnexion</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Requests / Activity -->
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="font-size:1rem; color:white; font-weight:800;"><i class="fa-solid fa-bell" style="color:var(--primary);"></i> <span data-i18n="req_h3">Demandes de Cours & Réservations</span></h3>
+                    <span id="dashRequestsBadgeCount" style="background:var(--gold); color:#06122c; padding:2px 8px; border-radius:12px; font-weight:800; font-size:0.72rem;">0</span>
+                </div>
+                <div id="dashBookingsContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TAB 5: DASHBOARD ADMINISTRATEUR SÉCURISÉ (ACCESSIBLE SEULEMENT PAR CODE PIN) -->
+    <main id="tab-admin" class="tab-view app-container">
+        <div style="background:linear-gradient(135deg, #101f44 0%, #061026 100%); border:2px solid var(--red); border-radius:var(--radius-xl); padding:20px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <h2 style="font-size:1.2rem; color:white; font-weight:900; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--red);"></i> <span data-i18n="admin_dash_title">Dashboard Administrateur R.A.D — Contrôle & Gestion</span>
+                </h2>
+                <div style="display:flex; gap:6px;">
+                    <button onclick="adminResetDatabase()" style="background:rgba(239,68,68,0.3); border:1px solid var(--red); color:#fca5a5; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;" title="Vider toute la base">
+                        <i class="fa-solid fa-trash-can"></i> Réinitialiser Base
+                    </button>
+                    <button onclick="logoutAdmin()" style="background:rgba(255,255,255,0.1); border:1px solid var(--border-light); color:white; padding:5px 12px; border-radius:12px; font-weight:800; font-size:0.72rem; cursor:pointer;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Quitter Admin
+                    </button>
+                </div>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="admin_dash_desc">
+                Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.
+            </p>
+
+            <div style="overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; font-size:0.80rem;">
+                    <thead>
+                        <tr style="border-bottom:1px solid var(--border-light); color:var(--primary);">
+                            <th style="padding:8px 6px; text-align:left;">Photo</th>
+                            <th style="padding:8px 6px; text-align:left;">Enseignant & Contact</th>
+                            <th style="padding:8px 6px; text-align:left;">Diplôme</th>
+                            <th style="padding:8px 6px; text-align:left;">Pièces</th>
+                            <th style="padding:8px 6px; text-align:left;">Statut Badge</th>
+                            <th style="padding:8px 6px; text-align:left;">Gestion & Corbeille</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= AUTH MODAL (POPUP LOGIN / SIGN UP) ================= -->
+    <div id="modalAuth" class="modal-overlay" onclick="closeAuthOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <div class="logo-emblem" style="margin:0 auto 6px auto;"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" id="authModalTitle">Connexion R.A.D</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="authModalSubtitle">Connectez-vous pour débloquer l'annuaire des répétiteurs</p>
+            </div>
+
+            <div style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:3px; margin-bottom:14px;">
+                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" style="flex:1; background:var(--primary-gradient); color:#06122c; border:none; padding:7px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;" data-i18n="tab_login">
+                    Se Connecter (Login)
+                </button>
+                <button type="button" id="tabSignupBtn" onclick="switchAuthTab('signup')" style="flex:1; background:none; color:var(--text-muted); border:none; padding:7px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;" data-i18n="tab_signup">
+                    Créer un Compte (Sign Up)
+                </button>
+            </div>
+
+            <form id="authForm" onsubmit="submitAuthForm(event)">
+                <div id="signupGroupFields" style="display:none;">
+                    <div style="margin-bottom:8px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_name">Nom complet *</label>
+                        <input type="text" id="authNameInput" class="form-control-custom" placeholder="Ex: Jean Paul Ndongo">
+                    </div>
+                    <div style="margin-bottom:8px;">
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_phone">Téléphone / WhatsApp *</label>
+                        <input type="tel" id="authPhoneInput" class="form-control-custom" placeholder="+237 6XX XX XX XX">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_email">Adresse E-mail *</label>
+                    <input type="email" id="authEmailInput" class="form-control-custom" required placeholder="nom@gmail.com">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:3px;" data-i18n="lbl_password">Mot de passe *</label>
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="authPasswordInput" class="form-control-custom" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('authPasswordInput', this)" title="Afficher/Masquer le mot de passe">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-certif" id="authSubmitBtn">
+                    <span data-i18n="btn_login_submit">Valider & Se Connecter</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN PIN MODAL (WITH EYE TOGGLE) ================= -->
+    <div id="modalAdminPin" class="modal-overlay" onclick="closeAdminPinOnBg(event)">
+        <div class="modal-card" style="max-width:380px;">
+            <button class="modal-close-btn" onclick="closeAdminPinModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:16px;">
+                <div style="width:52px; height:52px; border-radius:50%; background:rgba(239, 68, 68, 0.15); color:var(--red); font-size:1.5rem; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; border:2px solid var(--red);">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 style="font-size:1.15rem; color:white; font-weight:900;" data-i18n="admin_pin_title">Accès Administrateur R.A.D</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;" data-i18n="admin_pin_desc">Entrez le code PIN secret (Défaut : 2026)</p>
+            </div>
+
+            <form id="adminPinForm" onsubmit="submitAdminPinForm(event)">
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.78rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:4px;" data-i18n="lbl_admin_pin">Code PIN Secret *</label>
+                    <div class="pwd-input-wrapper">
+                        <input type="password" id="adminPinInput" class="form-control-custom" required placeholder="••••" style="text-align:center; font-size:1.2rem; letter-spacing:4px; font-weight:900;">
+                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('adminPinInput', this)" title="Afficher/Masquer le PIN">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-certif" style="background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);">
+                    <i class="fa-solid fa-key"></i> <span data-i18n="btn_enter_admin">Déverrouiller le Dashboard</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL (POUR LES PARENTS) ================= -->
+    <div id="modalBooking" class="modal-overlay" onclick="closeBookingOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 6px auto;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;" data-i18n="book_modal_h3">Réserver un Cours à Domicile</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="bookTutorTargetInfo">Professeur</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="submitBookingForm(event)">
+                <input type="hidden" id="bookTutorId">
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_parent_name">Nom du Parent / Responsable *</label>
+                    <input type="text" id="bParentName" class="form-control-custom" required placeholder="Ex: M. Ekwalla">
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_class">Classe de l'élève *</label>
+                        <input type="text" id="bClass" class="form-control-custom" required placeholder="Ex: 3ème / Terminale D">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_subject">Matière demandée *</label>
+                        <input type="text" id="bSubject" class="form-control-custom" required placeholder="Ex: Mathématiques">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_address">Quartier & Adresse du domicile *</label>
+                    <input type="text" id="bAddress" class="form-control-custom" required placeholder="Ex: Douala, Bonamoussadi">
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_phone">Téléphone WhatsApp du Parent *</label>
+                    <input type="tel" id="bPhone" class="form-control-custom" required placeholder="+237 6XX XX XX XX">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;" data-i18n="lbl_days">Jours & Heures souhaités *</label>
+                    <input type="text" id="bDays" class="form-control-custom" required placeholder="Ex: Mercredi & Samedi après-midi">
+                </div>
+
+                <button type="submit" class="btn-submit-certif">
+                    <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_confirm_book">Confirmer & Envoyer au Répétiteur</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN EDIT TUTOR MODAL ================= -->
+    <div id="modalAdminEdit" class="modal-overlay" onclick="closeAdminEditOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeAdminEdit()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-gradient); color:#06122c; font-size:1.3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 6px auto;">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;">Modifier / Corriger le Profil Enseignant</h3>
+                <p style="font-size:0.75rem; color:var(--text-muted);">Rectifiez les fautes commises par le répétiteur</p>
+            </div>
+
+            <form id="adminEditForm" onsubmit="saveAdminEditTutor(event)">
+                <input type="hidden" id="editTutorId">
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Nom complet *</label>
+                    <input type="text" id="editName" class="form-control-custom" required>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Téléphone *</label>
+                        <input type="tel" id="editPhone" class="form-control-custom" required>
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Tarif Horaire *</label>
+                        <input type="text" id="editRate" class="form-control-custom" required>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Diplôme & Établissement *</label>
+                    <input type="text" id="editDiploma" class="form-control-custom" required>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Matières enseignées *</label>
+                    <input type="text" id="editSubjects" class="form-control-custom" required>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="font-size:0.75rem; color:#cbd5e1; font-weight:700; display:block; margin-bottom:2px;">Ville & Quartiers desservis *</label>
+                    <input type="text" id="editAreas" class="form-control-custom" required>
+                </div>
+
+                <button type="submit" class="btn-submit-certif">
+                    <i class="fa-solid fa-floppy-disk"></i> Enregistrer les Corrections
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN DOCUMENT INSPECTOR MODAL ================= -->
+    <div id="modalInspector" class="modal-overlay" onclick="closeInspectorOnBg(event)">
+        <div class="modal-card" style="max-width:540px;">
+            <button class="modal-close-btn" onclick="closeInspector()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <h3 style="font-size:1.1rem; color:white; font-weight:900;" data-i18n="inspect_h3">Inspection des Pièces Justificatives</h3>
+                <p style="font-size:0.75rem; color:var(--gold-light);" id="inspectTutorHeader">Professeur</p>
+            </div>
+
+            <div id="inspectContentBox"></div>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING BOTTOM NAVIGATION (MOBILE - STRICTEMENT 4 ONGLETS) ================= -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Accueil</span>
+        </div>
+        <div class="nav-item" id="nav-tutors" onclick="switchTab('tutors')">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span data-i18n="nav_tutors">Répétiteurs</span>
+        </div>
+        <div class="nav-item" id="nav-certif" onclick="switchTab('certif')">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <span data-i18n="nav_certif">Certification</span>
+        </div>
+        <div class="nav-item" id="nav-teacher" onclick="switchTab('teacher')">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_teacher">Compte / Login</span>
+        </div>
+    </nav>
+
+    <!-- ================= CORE JAVASCRIPT ================= -->
+    <script>
+        // ================= BILINGUAL TRANSLATION (FR / EN) =================
+        let currentLang = localStorage.getItem('rad_lang') || 'fr';
+
+        const i18n = {
+            fr: {
+                nav_home: "Accueil",
+                nav_tutors: "Répétiteurs",
+                nav_certif: "Certification",
+                nav_teacher: "Compte / Login",
+                btn_login_signup: "Connexion",
+                btn_login_signup_hero: "Connexion / Inscription",
+                hero_kicker: "R.A.D — Plateforme N°1 de Répétition à Domicile",
+                hero_title_p1: "Répétiteur à Domicile (R.A.D).",
+                hero_title_p2: "Réussite & Excellence Académique.",
+                stat_line_1: "Enseignants Certifiés",
+                stat_line_2: "CNI & Diplômes Audités",
+                stat_line_3: "À Domicile",
+                opt_all_levels: "Tous Niveaux (Primaire, Collège, Lycée)",
+                opt_all_cities: "Toutes les Villes",
+                btn_search_tutors: "Trouver mon Répétiteur",
+                pill_cni: "CNI & Récépissé Audités",
+                pill_diploma: "Diplômes d'État Vérifiés",
+                pill_home: "À Domicile dans votre Quartier",
+                pill_wa: "Contact Direct WhatsApp",
+                hero_card_title: "Vous êtes Enseignant Répétiteur ?",
+                hero_card_desc: "Inscrivez-vous sur R.A.D, déposez vos justificatifs académiques et obtenez votre Badge Officiel Certifié & Vérifié pour recevoir des cours à domicile réguliers.",
+                btn_certif_now: "Déposer mes Pièces",
+                how_works_h2: "Comment fonctionne R.A.D ?",
+                how_works_p: "Une plateforme sécurisée garantissant l'excellence pédagogique et la sérénité des parents.",
+                f1_title: "1. Audit CNI & Diplômes",
+                f1_desc: "Chaque enseignant télécharge obligatoirement sa CNI / Récépissé et ses diplômes universitaires certifiés.",
+                f2_title: "2. Badge Officiel de Certification",
+                f2_desc: "Après vérification par l'administrateur, le répétiteur reçoit son badge officiel vérifié avec identifiant unique.",
+                f3_title: "3. Cours à Domicile & Suivi",
+                f3_desc: "Les parents sélectionnent le profil vérifié dans leur quartier et le contactent directement sur WhatsApp.",
+                admin_link: "Accès Administrateur (PIN)",
+                dir_h2: "Annuaire des Répétiteurs Certifiés (R.A.D)",
+                opt_all_tutors: "Tous les Enseignants",
+                opt_certified_only: "Badge Certifié Uniquement",
+                certif_title: "Dépôt des Pièces de Certification R.A.D",
+                certif_subtitle: "Fournissez vos justificatifs (Photo de profil, CNI / Récépissé et Diplôme). Dès validation par l'administrateur, votre Badge Officiel R.A.D sera activé.",
+                lbl_name: "Nom complet *",
+                lbl_phone: "Numéro Téléphone / WhatsApp *",
+                lbl_email: "Adresse E-mail *",
+                lbl_subjects: "Matières enseignées *",
+                lbl_areas: "Ville & Quartiers desservis *",
+                lbl_rate: "Tarif Horaire souhaité *",
+                lbl_diploma: "Diplôme le plus élevé *",
+                lbl_university: "Université / École d'obtention *",
+                up_photo: "1. Photo de Profil",
+                up_cni: "2. CNI ou Récépissé",
+                up_diploma: "3. Diplôme Académique",
+                btn_submit_certif: "Soumettre mon Dossier pour Certification",
+                t_portal_title: "Espace Compte & Authentification",
+                t_portal_desc: "Connectez-vous ou créez votre compte R.A.D pour accéder aux répétiteurs et gérer votre profil.",
+                tab_login: "Se Connecter (Login)",
+                tab_signup: "Créer un Compte (Sign Up)",
+                btn_logout: "Déconnexion",
+                req_h3: "Demandes de Cours & Réservations",
+                lbl_password: "Mot de passe *",
+                btn_login_submit: "Valider & Se Connecter",
+                book_modal_h3: "Réserver un Cours à Domicile",
+                lbl_parent_name: "Nom du Parent / Responsable *",
+                lbl_class: "Classe de l'élève *",
+                lbl_subject: "Matière demandée *",
+                lbl_address: "Quartier & Adresse du domicile *",
+                lbl_days: "Jours & Heures souhaités *",
+                btn_confirm_book: "Confirmer & Envoyer au Répétiteur",
+                inspect_h3: "Inspection des Pièces Justificatives",
+                admin_pin_title: "Accès Administrateur R.A.D",
+                admin_pin_desc: "Entrez le code PIN secret (Défaut : 2026)",
+                lbl_admin_pin: "Code PIN Secret *",
+                btn_enter_admin: "Déverrouiller le Dashboard",
+                admin_dash_title: "Dashboard Administrateur R.A.D — Contrôle & Gestion",
+                admin_dash_desc: "Vérifiez les pièces d'identité (CNI / Récépissé) et diplômes, modifiez les erreurs des enseignants ou supprimez les profils avec la corbeille.",
+                locked_dir_title: "Accès Réservé aux Membres R.A.D",
+                locked_dir_desc: "Veuillez vous connecter ou créer un compte gratuit pour voir les fiches complètes des répétiteurs, leurs diplômes et leurs contacts WhatsApp."
+            },
+            en: {
+                nav_home: "Home",
+                nav_tutors: "Tutors",
+                nav_certif: "Certification",
+                nav_teacher: "Account / Login",
+                btn_login_signup: "Sign In",
+                btn_login_signup_hero: "Sign In / Register",
+                hero_kicker: "R.A.D — Leading Home Tutoring Platform",
+                hero_title_p1: "Home Tutoring Services (R.A.D).",
+                hero_title_p2: "Academic Excellence & Success.",
+                stat_line_1: "Certified Tutors",
+                stat_line_2: "National ID & Degrees Audited",
+                stat_line_3: "At Home",
+                opt_all_levels: "All Levels (Primary, Middle, High School)",
+                opt_all_cities: "All Cities",
+                btn_search_tutors: "Find My Home Tutor",
+                pill_cni: "National ID Card Audited",
+                pill_diploma: "State Degrees Verified",
+                pill_home: "At Home in Your Neighborhood",
+                pill_wa: "Direct WhatsApp Contact",
+                hero_card_title: "Are You a Home Tutor?",
+                hero_card_desc: "Register on R.A.D, upload your academic credentials, and get your Official Verified Badge to receive regular home lesson bookings.",
+                btn_certif_now: "Upload Credentials",
+                how_works_h2: "How does R.A.D work?",
+                how_works_p: "A secure platform ensuring academic excellence and peace of mind for parents.",
+                f1_title: "1. National ID & Degree Audit",
+                f1_desc: "Every tutor must upload their genuine National ID card and certified university degrees.",
+                f2_title: "2. Official Verified Badge",
+                f2_desc: "Upon admin inspection, approved teachers receive an official badge with a unique verification ID.",
+                f3_title: "3. Home Lessons & WhatsApp",
+                f3_desc: "Parents match with certified teachers in their neighborhood with instant WhatsApp booking.",
+                admin_link: "Admin Access (PIN)",
+                dir_h2: "Directory of Certified Tutors (R.A.D)",
+                opt_all_tutors: "All Tutors",
+                opt_certified_only: "Certified Badge Only",
+                certif_title: "R.A.D Tutor Certification Portal",
+                certif_subtitle: "Submit your genuine credentials (Profile picture, National ID / receipt, and Degrees). Once validated by admin, your Verified Badge is activated.",
+                lbl_name: "Full Name *",
+                lbl_phone: "Phone / WhatsApp Number *",
+                lbl_email: "Email Address *",
+                lbl_subjects: "Subjects Taught *",
+                lbl_areas: "City & Service Neighborhoods *",
+                lbl_rate: "Hourly Rate *",
+                lbl_diploma: "Highest Academic Degree *",
+                lbl_university: "University / Institution *",
+                up_photo: "1. Profile Picture",
+                up_cni: "2. National ID Card / Receipt",
+                up_diploma: "3. Academic Diploma",
+                btn_submit_certif: "Submit Documents for Certification",
+                t_portal_title: "Account & Authentication Portal",
+                t_portal_desc: "Sign in or create your R.A.D profile to access tutors and manage your profile.",
+                tab_login: "Sign In (Login)",
+                tab_signup: "Register (Sign Up)",
+                btn_logout: "Sign Out",
+                req_h3: "Lesson Requests & Bookings",
+                lbl_password: "Password *",
+                btn_login_submit: "Sign In Now",
+                book_modal_h3: "Book Home Tutoring Lessons",
+                lbl_parent_name: "Parent / Guardian Name *",
+                lbl_class: "Student Class / Level *",
+                lbl_subject: "Subject Needed *",
+                lbl_address: "Neighborhood & Home Address *",
+                lbl_days: "Preferred Days & Times *",
+                btn_confirm_book: "Confirm & Send to Tutor",
+                inspect_h3: "Inspect Teacher Documents",
+                admin_pin_title: "Secure Admin Access",
+                admin_pin_desc: "Enter secret PIN code (Default : 2026)",
+                lbl_admin_pin: "Secret PIN Code *",
+                btn_enter_admin: "Unlock Admin Dashboard",
+                admin_dash_title: "R.A.D Admin Dashboard — Control & Management",
+                admin_dash_desc: "Inspect IDs (National ID / receipt) and degrees, edit tutor info or delete profiles permanently.",
+                locked_dir_title: "R.A.D Members Only",
+                locked_dir_desc: "Please sign in or create a free account to view certified tutor profiles, degrees, and WhatsApp contacts."
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('rad_lang', lang);
+            
+            const btnFr = document.getElementById('btnLangFr');
+            const btnEn = document.getElementById('btnLangEn');
+            if (btnFr) btnFr.classList.toggle('active', lang === 'fr');
+            if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.innerText = i18n[lang][key];
+                }
+            });
+
+            const topBadge = document.getElementById('topBadgeText');
+            if (topBadge) topBadge.innerText = lang === 'fr' ? "Répétiteur à Domicile" : "Certified Home Tutors";
+
+            renderTutorsDirectory();
+            if (isAdminLoggedIn) renderAdminTable();
+        }
+
+        // ================= SHOW / HIDE PASSWORD (EYE TOGGLE) =================
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            } else {
+                input.type = 'password';
+                if (icon) {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+        }
+
+        // ================= DATABASE (PURGING DEMO TUTORS & REAL DATA ONLY) =================
+        const DEMO_NAMES = [
+            'Michel Tchuente', 'Jeanne Ngono', 'David Kamdem', 'Sandrine Bella',
+            'Mamadou Diallo', 'Koffi Mensah', 'Aïssatou Traoré', 'Alain Nguema',
+            'Paul Ndongo', 'Prof. Michel', 'Dr. Jeanne', 'Ing. David', 'Mme Sandrine'
+        ];
+
+        let rawStored = JSON.parse(localStorage.getItem('rad_tutors') || '[]');
+        
+        let TUTORS = rawStored.filter(t => {
+            if (!t || !t.name) return false;
+            if (t.isDemo) return false;
+            return !DEMO_NAMES.some(dn => (t.name || '').toLowerCase().includes(dn.toLowerCase()));
+        });
+
+        localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
+
+        let BOOKINGS = JSON.parse(localStorage.getItem('rad_bookings') || '[]');
+        let USERS = JSON.parse(localStorage.getItem('rad_users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('rad_current_user') || 'null');
+        let currentTutor = JSON.parse(localStorage.getItem('rad_current_teacher') || 'null');
+        let isAdminLoggedIn = false;
+        let pendingSearch = null;
+
+        function saveState() {
+            localStorage.setItem('rad_tutors', JSON.stringify(TUTORS));
+            localStorage.setItem('rad_bookings', JSON.stringify(BOOKINGS));
+            localStorage.setItem('rad_users', JSON.stringify(USERS));
+            if (currentUser) {
+                localStorage.setItem('rad_current_user', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('rad_current_user');
+            }
+            if (currentTutor) {
+                localStorage.setItem('rad_current_teacher', JSON.stringify(currentTutor));
+            } else {
+                localStorage.removeItem('rad_current_teacher');
+            }
+        }
+
+        function isUserAuthenticated() {
+            return (currentUser !== null || currentTutor !== null);
+        }
+
+        // ================= NAVIGATION (LOCKED TUTORS DIRECTORY UNLESS LOGGED IN) =================
+        function switchTab(tabId) {
+            // Require login for tutors directory
+            if (tabId === 'tutors' && !isUserAuthenticated()) {
+                showToast(currentLang === 'fr' ? "🔒 Veuillez vous connecter pour accéder aux répétiteurs." : "🔒 Please sign in to access tutors directory.");
+                openAuthModal('login');
+                return;
+            }
+
+            if (tabId === 'admin' && !isAdminLoggedIn) {
+                openAdminPinModal();
+                return;
+            }
+
+            document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.desktop-link').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            const view = document.getElementById('tab-' + tabId);
+            const desk = document.getElementById('desk-' + tabId);
+            const nav = document.getElementById('nav-' + tabId);
+
+            if (view) view.classList.add('active');
+            if (desk) desk.classList.add('active');
+            if (nav) nav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'tutors') renderTutorsDirectory();
+            if (tabId === 'admin') renderAdminTable();
+            if (tabId === 'teacher') updateTeacherDashboard();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('appToast');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3400);
+        }
+
+        function handleHeaderAuthClick() {
+            if (isUserAuthenticated()) {
+                switchTab('teacher');
+            } else {
+                openAuthModal('login');
+            }
+        }
+
+        // ================= HERO MATCH SEARCH (LOGIN REQUIRED) =================
+        function handleHeroSearch() {
+            const subj = document.getElementById('heroSubjectInput').value.trim();
+            const level = document.getElementById('heroLevelSelect').value;
+            const city = document.getElementById('heroCitySelect').value;
+
+            // If user is not logged in, prompt login before allowing access
+            if (!isUserAuthenticated()) {
+                pendingSearch = { subj, level, city };
+                showToast(currentLang === 'fr' ? "🔒 Veuillez vous connecter pour trouver votre répétiteur." : "🔒 Please sign in to find your tutor.");
+                openAuthModal('login');
+                return;
+            }
+
+            document.getElementById('dirKeywordInput').value = subj || city;
+            document.getElementById('dirLevelSelect').value = level;
+            switchTab('tutors');
+            applyDirectoryFilters();
+        }
+
+        // ================= TUTORS DIRECTORY =================
+        function applyDirectoryFilters() {
+            if (!isUserAuthenticated()) {
+                renderTutorsDirectory();
+                return;
+            }
+
+            const kw = (document.getElementById('dirKeywordInput')?.value || '').toLowerCase().trim();
+            const level = document.getElementById('dirLevelSelect')?.value || '';
+            const status = document.getElementById('dirStatusSelect')?.value || '';
+
+            const list = TUTORS.filter(t => {
+                const matchKw = !kw || t.name.toLowerCase().includes(kw) || t.subjects.some(s => s.toLowerCase().includes(kw)) || (t.city && t.city.toLowerCase().includes(kw)) || (t.areas && t.areas.toLowerCase().includes(kw));
+                const matchLvl = !level || (t.levels && t.levels.includes(level));
+                const matchStatus = !status || t.status === 'certified';
+                return matchKw && matchLvl && matchStatus;
+            });
+
+            renderTutorCardsList(list, 'directoryTutorsGrid');
+            const badge = document.getElementById('dirTutorCountBadge');
+            if (badge) badge.innerText = list.length;
+            const heroCount = document.getElementById('heroStatCertifiedCount');
+            if (heroCount) heroCount.innerText = TUTORS.filter(t => t.status === 'certified').length;
+        }
+
+        function renderTutorsDirectory() {
+            const lockedView = document.getElementById('tutorsLockedView');
+            const unlockedView = document.getElementById('tutorsUnlockedView');
+
+            if (!isUserAuthenticated()) {
+                if (lockedView) lockedView.style.display = 'block';
+                if (unlockedView) unlockedView.style.display = 'none';
+                return;
+            }
+
+            if (lockedView) lockedView.style.display = 'none';
+            if (unlockedView) unlockedView.style.display = 'block';
+
+            applyDirectoryFilters();
+        }
+
+        function renderTutorCardsList(list, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align:center; padding:35px 20px; background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
+                        <i class="fa-solid fa-user-graduate" style="font-size:2.2rem; color:var(--gold); margin-bottom:10px;"></i>
+                        <p style="color:white; font-weight:800; font-size:1.05rem;">${currentLang === 'fr' ? 'Aucun enseignant certifié enregistré pour le moment.' : 'No certified tutors registered yet.'}</p>
+                        <p style="font-size:0.80rem; color:#94a3b8; margin:6px auto 16px auto; max-width:480px;">${currentLang === 'fr' ? 'Vous êtes enseignant ou répétiteur à domicile ? Déposez vos pièces justificatives pour obtenir votre Badge Officiel !' : 'Are you a home tutor? Submit your credentials to get your official certified badge!'}</p>
+                        <button class="btn-submit-certif" style="max-width:320px; margin:0 auto;" onclick="switchTab('certif')">
+                            <i class="fa-solid fa-id-card-clip"></i> <span>${currentLang === 'fr' ? 'Déposer mes Pièces de Certification' : 'Submit Credentials'}</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(t => {
+                const isCertified = t.status === 'certified';
+                const formattedRate = (t.rate || '3 500 FCFA').replace(/\/ *h.*$/i, '').trim();
+
+                return `
+                    <div class="tutor-card">
+                        <div>
+                            <div class="tutor-top-row">
+                                <div class="tutor-avatar-wrap">
+                                    <img src="${t.photoUrl || 'icons/icon-192.png'}" class="tutor-avatar-img" alt="${t.name}">
+                                    ${isCertified ? `<div class="verified-badge-floating" title="Badge Certifié & Vérifié"><i class="fa-solid fa-check"></i></div>` : ''}
+                                </div>
+                                <div class="tutor-info">
+                                    <h3>
+                                        ${t.name}
+                                        ${isCertified ? `<i class="fa-solid fa-circle-check" style="color:var(--green); font-size:0.85rem;" title="Enseignant Certifié"></i>` : ''}
+                                    </h3>
+                                    <div class="tutor-degree-label"><i class="fa-solid fa-graduation-cap"></i> ${t.diplomaTitle}</div>
+                                    <div class="tutor-zone-label"><i class="fa-solid fa-location-dot"></i> ${t.city || 'Ville'} • ${t.areas || ''}</div>
+                                    
+                                    ${isCertified ? `
+                                        <div class="verified-pill-label">
+                                            <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié & Vérifié R.A.D' : 'Certified & Verified Badge'}
+                                        </div>
+                                    ` : `
+                                        <div class="verified-pill-label" style="background:rgba(245,158,11,0.15); border-color:var(--gold); color:var(--gold-light);">
+                                            <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'En cours de validation' : 'Pending Verification'}
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+
+                            <div class="tutor-tags-box">
+                                ${(t.subjects || []).map(s => `<span class="tag-subject">${s}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="tutor-card-foot">
+                            <div class="tutor-hourly-rate">
+                                ${formattedRate} / h
+                            </div>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn-book-action" onclick="openBookingModal('${t.id}')">
+                                    <i class="fa-solid fa-calendar-plus"></i> ${currentLang === 'fr' ? 'Réserver' : 'Book'}
+                                </button>
+                                <a href="https://wa.me/${(t.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(currentLang === 'fr' ? `Bonjour ${t.name}, j'ai vu votre profil certifié sur Répétiteur à Domicile (R.A.D) et je souhaite des cours à domicile.` : `Hello ${t.name}, I saw your verified profile on R.A.D and would like to arrange home lessons.`)}" target="_blank" class="btn-whatsapp-round" title="WhatsApp">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= CERTIFICATION UPLOAD =================
+        let uploadPhotoCache = '';
+        let uploadCniCache = '';
+        let uploadDiplomaCache = '';
+
+        function handleDocUpload(event, previewId, labelId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const res = e.target.result;
+                const pImg = document.getElementById(previewId);
+                const pLbl = document.getElementById(labelId);
+
+                if (pImg) { pImg.src = res; pImg.style.display = 'block'; }
+                if (pLbl) { pLbl.innerText = file.name + ' (' + Math.round(file.size / 1024) + ' KB)'; pLbl.style.color = '#6ee7b7'; }
+
+                if (previewId === 'previewPhoto') uploadPhotoCache = res;
+                if (previewId === 'previewCni') uploadCniCache = res;
+                if (previewId === 'previewDiploma') uploadDiplomaCache = res;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleCertifFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cName').value.trim();
+            const phone = document.getElementById('cPhone').value.trim();
+            const email = document.getElementById('cEmail').value.trim();
+            const subjectsStr = document.getElementById('cSubjects').value.trim();
+            const areas = document.getElementById('cAreas').value.trim();
+            const rate = document.getElementById('cRate').value.trim();
+            const diploma = document.getElementById('cDiploma').value.trim();
+            const university = document.getElementById('cUniversity').value.trim();
+
+            const subjectsList = subjectsStr.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+
+            const newTeacher = {
+                id: 'tut-' + Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                diplomaTitle: diploma + (university ? ' (' + university + ')' : ''),
+                university: university,
+                subjects: subjectsList.length > 0 ? subjectsList : ['Général'],
+                levels: ['Collège', 'Lycée'],
+                city: areas.split(/[,(]/)[0].trim() || 'Douala',
+                areas: areas,
+                rate: rate,
+                status: 'pending',
+                badgeCode: null,
+                photoUrl: uploadPhotoCache || 'icons/icon-192.png',
+                cniDocUrl: uploadCniCache || '',
+                diplomaDocUrl: uploadDiplomaCache || ''
+            };
+
+            TUTORS.unshift(newTeacher);
+            currentTutor = newTeacher;
+            currentUser = { id: newTeacher.id, name: newTeacher.name, email: newTeacher.email, phone: newTeacher.phone, role: 'teacher' };
+            saveState();
+
+            showToast(currentLang === 'fr' ? "Dossier soumis avec succès ! L'administrateur va valider votre badge." : "Documents submitted! Admin will review and validate your badge.");
+            document.getElementById('certifForm').reset();
+            switchTab('teacher');
+        }
+
+        // ================= AUTH (LOGIN / SIGN UP) MODAL & DIRECT =================
+        let activeAuthTab = 'login';
+        let directAuthTab = 'login';
+
+        function openAuthModal(mode = 'login') {
+            activeAuthTab = mode;
+            switchAuthTab(mode);
+            document.getElementById('modalAuth').style.display = 'flex';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('modalAuth').style.display = 'none';
+        }
+
+        function closeAuthOnBg(e) {
+            if (e.target.id === 'modalAuth') closeAuthModal();
+        }
+
+        function switchAuthTab(mode) {
+            activeAuthTab = mode;
+            const isLogin = mode === 'login';
+
+            document.getElementById('tabLoginBtn').style.background = isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabLoginBtn').style.color = isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('tabSignupBtn').style.background = !isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabSignupBtn').style.color = !isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('signupGroupFields').style.display = isLogin ? 'none' : 'block';
+
+            document.getElementById('authModalTitle').innerText = isLogin 
+                ? (currentLang === 'fr' ? "Connexion R.A.D" : "R.A.D Sign In")
+                : (currentLang === 'fr' ? "Créer un Compte R.A.D" : "Create R.A.D Account");
+
+            document.getElementById('authSubmitBtn').innerHTML = isLogin 
+                ? `<span>${currentLang === 'fr' ? 'Valider & Se Connecter' : 'Sign In Now'}</span>`
+                : `<span>${currentLang === 'fr' ? 'Créer mon Compte' : 'Create My Account'}</span>`;
+        }
+
+        function switchDirectAuthTab(mode) {
+            directAuthTab = mode;
+            const isLogin = mode === 'login';
+
+            document.getElementById('tabDirectLoginBtn').style.background = isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabDirectLoginBtn').style.color = isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('tabDirectSignupBtn').style.background = !isLogin ? 'var(--primary-gradient)' : 'none';
+            document.getElementById('tabDirectSignupBtn').style.color = !isLogin ? '#06122c' : 'var(--text-muted)';
+
+            document.getElementById('directSignupFields').style.display = isLogin ? 'none' : 'block';
+
+            document.getElementById('directAuthSubmitBtn').innerHTML = isLogin 
+                ? `<span>${currentLang === 'fr' ? 'Valider & Se Connecter' : 'Sign In Now'}</span>`
+                : `<span>${currentLang === 'fr' ? 'Créer mon Compte' : 'Create My Account'}</span>`;
+        }
+
+        function submitAuthForm(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
+            const password = document.getElementById('authPasswordInput').value;
+            const name = document.getElementById('authNameInput')?.value.trim();
+            const phone = document.getElementById('authPhoneInput')?.value.trim();
+
+            processAuthUser(activeAuthTab, email, password, name, phone, true);
+        }
+
+        function handleDirectAuthSubmit(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('directEmailInput').value.trim().toLowerCase();
+            const password = document.getElementById('directPasswordInput').value;
+            const name = document.getElementById('directNameInput')?.value.trim();
+            const phone = document.getElementById('directPhoneInput')?.value.trim();
+
+            processAuthUser(directAuthTab, email, password, name, phone, false);
+        }
+
+        function processAuthUser(mode, email, password, name, phone, fromModal) {
+            if (mode === 'login') {
+                const foundTutor = TUTORS.find(t => t.email && t.email.toLowerCase() === email);
+                const foundUser = USERS.find(u => u.email && u.email.toLowerCase() === email);
+
+                if (foundTutor) {
+                    currentTutor = foundTutor;
+                    currentUser = { id: foundTutor.id, name: foundTutor.name, email: foundTutor.email, phone: foundTutor.phone, role: 'teacher' };
+                    saveState();
+                    if (fromModal) closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Bienvenue ${currentTutor.name} !` : `Welcome ${currentTutor.name}!`);
+                    
+                    if (pendingSearch) {
+                        executePendingSearch();
+                    } else {
+                        switchTab('tutors');
+                    }
+                } else if (foundUser) {
+                    currentUser = foundUser;
+                    currentTutor = null;
+                    saveState();
+                    if (fromModal) closeAuthModal();
+                    showToast(currentLang === 'fr' ? `Bienvenue ${currentUser.name} !` : `Welcome ${currentUser.name}!`);
+                    
+                    if (pendingSearch) {
+                        executePendingSearch();
+                    } else {
+                        switchTab('tutors');
+                    }
+                } else {
+                    // Create account on the fly or prompt sign up
+                    showToast(currentLang === 'fr' ? "Compte introuvable. Veuillez créer un compte (Sign Up)." : "Account not found. Please register first.");
+                    if (fromModal) switchAuthTab('signup');
+                    else switchDirectAuthTab('signup');
+                }
+            } else {
+                // Sign Up (Parent or User)
+                const newUser = {
+                    id: 'usr-' + Date.now(),
+                    name: name || 'Utilisateur',
+                    email: email,
+                    phone: phone || '+237 600 00 00 00',
+                    role: 'parent'
+                };
+                USERS.unshift(newUser);
+                currentUser = newUser;
+                currentTutor = null;
+                saveState();
+                if (fromModal) closeAuthModal();
+                showToast(currentLang === 'fr' ? "Compte créé avec succès ! Bienvenue sur R.A.D." : "Account created! Welcome to R.A.D.");
+                
+                if (pendingSearch) {
+                    executePendingSearch();
+                } else {
+                    switchTab('tutors');
+                }
+            }
+
+            updateTeacherDashboard();
+        }
+
+        function executePendingSearch() {
+            if (!pendingSearch) return;
+            document.getElementById('dirKeywordInput').value = pendingSearch.subj || pendingSearch.city || '';
+            document.getElementById('dirLevelSelect').value = pendingSearch.level || '';
+            pendingSearch = null;
+            switchTab('tutors');
+            applyDirectoryFilters();
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            currentTutor = null;
+            saveState();
+            updateTeacherDashboard();
+            switchTab('home');
+            showToast(currentLang === 'fr' ? "Déconnecté avec succès." : "Signed out successfully.");
+        }
+
+        function updateTeacherDashboard() {
+            const outState = document.getElementById('teacherLoggedOutState');
+            const inState = document.getElementById('teacherLoggedInState');
+            const authText = document.getElementById('authBtnHeaderText');
+
+            if (!isUserAuthenticated()) {
+                if (outState) outState.style.display = 'block';
+                if (inState) inState.style.display = 'none';
+                if (authText) authText.innerText = currentLang === 'fr' ? "Connexion" : "Sign In";
+                return;
+            }
+
+            if (outState) outState.style.display = 'none';
+            if (inState) inState.style.display = 'block';
+
+            const userDisplayName = (currentTutor ? currentTutor.name : (currentUser ? currentUser.name : "Membre"));
+            if (authText) authText.innerText = userDisplayName.split(' ')[0] || "Compte";
+
+            document.getElementById('dashTutorName').innerText = userDisplayName;
+            document.getElementById('dashTutorDiploma').innerText = currentTutor ? currentTutor.diplomaTitle : (currentLang === 'fr' ? "Parent / Membre R.A.D" : "Parent / Member R.A.D");
+            document.getElementById('dashAvatarImg').src = (currentTutor && currentTutor.photoUrl) ? currentTutor.photoUrl : 'icons/icon-192.png';
+
+            const isCert = currentTutor && currentTutor.status === 'certified';
+            document.getElementById('dashVerifiedIcon').style.display = isCert ? 'flex' : 'none';
+
+            const statusBox = document.getElementById('dashBadgeStatusBox');
+            if (statusBox) {
+                if (currentTutor) {
+                    if (isCert) {
+                        statusBox.innerHTML = `
+                            <div class="verified-pill-label">
+                                <i class="fa-solid fa-shield-check"></i> ${currentLang === 'fr' ? 'Badge Certifié Actif' : 'Certified Badge Active'} (${currentTutor.badgeCode || 'CERT-RAD-2026'})
+                            </div>
+                        `;
+                    } else {
+                        statusBox.innerHTML = `
+                            <div class="verified-pill-label" style="background:rgba(245,158,11,0.2); border-color:var(--gold); color:var(--gold-light);">
+                                <i class="fa-solid fa-hourglass-half"></i> ${currentLang === 'fr' ? 'Pièces en attente d\'audit par l\'administrateur' : 'Pending Admin Verification'}
+                            </div>
+                        `;
+                    }
+                } else {
+                    statusBox.innerHTML = `
+                        <div class="verified-pill-label" style="background:rgba(0,210,255,0.15); border-color:var(--primary); color:var(--primary);">
+                            <i class="fa-solid fa-circle-check"></i> ${currentLang === 'fr' ? 'Compte Membre Actif' : 'Active Member Account'}
+                        </div>
+                    `;
+                }
+            }
+
+            renderTeacherBookings();
+        }
+
+        function renderTeacherBookings() {
+            const listEl = document.getElementById('dashBookingsContainer');
+            const badgeCount = document.getElementById('dashRequestsBadgeCount');
+            if (!listEl) return;
+
+            let myBookings = [];
+            if (currentTutor) {
+                myBookings = BOOKINGS.filter(b => b.teacherId === currentTutor.id);
+            } else if (currentUser) {
+                myBookings = BOOKINGS.filter(b => b.parentEmail === currentUser.email || b.parentPhone === currentUser.phone);
+            }
+
+            if (badgeCount) badgeCount.innerText = myBookings.length;
+
+            if (myBookings.length === 0) {
+                listEl.innerHTML = `
+                    <p style="color:var(--text-muted); font-size:0.80rem; text-align:center; padding:16px;">
+                        ${currentLang === 'fr' ? 'Aucune demande pour le moment. Vos réservations de cours apparaîtront ici.' : 'No bookings yet. Lesson requests will appear here.'}
+                    </p>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = myBookings.map(b => `
+                <div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--primary); border-radius:8px; padding:10px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="color:white; font-size:0.88rem;">${b.parentName}</strong>
+                        <span style="font-size:0.75rem; color:var(--primary); font-weight:700;"><i class="fa-solid fa-phone"></i> ${b.parentPhone}</span>
+                    </div>
+                    <p style="font-size:0.80rem; color:#cbd5e1; margin-top:2px;"><strong>Matière :</strong> ${b.subject} • <strong>Classe :</strong> ${b.studentClass}</p>
+                    <p style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${b.address} • Créneaux: ${b.prefDays}</p>
+                    <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                        <a href="https://wa.me/${b.parentPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour ${b.parentName}, j'ai bien reçu votre demande de répétition sur R.A.D.`)}" target="_blank" style="background:#25d366; color:white; padding:4px 10px; border-radius:15px; font-size:0.72rem; text-decoration:none; font-weight:700;">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= BOOKING MODAL =================
+        function openBookingModal(teacherId) {
+            if (!isUserAuthenticated()) {
+                showToast(currentLang === 'fr' ? "Veuillez vous connecter pour réserver un cours." : "Please sign in to book a lesson.");
+                openAuthModal('login');
+                return;
+            }
+
+            const t = TUTORS.find(tut => tut.id === teacherId);
+            if (!t) return;
+
+            document.getElementById('bookTutorId').value = t.id;
+            document.getElementById('bookTutorTargetInfo').innerText = `${t.name} (${t.rate})`;
+            
+            if (currentUser) {
+                document.getElementById('bParentName').value = currentUser.name || '';
+                document.getElementById('bPhone').value = currentUser.phone || '';
+            }
+
+            document.getElementById('modalBooking').style.display = 'flex';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('modalBooking').style.display = 'none';
+        }
+
+        function closeBookingOnBg(e) {
+            if (e.target.id === 'modalBooking') closeBookingModal();
+        }
+
+        function submitBookingForm(e) {
+            e.preventDefault();
+
+            const tutorId = document.getElementById('bookTutorId').value;
+            const parentName = document.getElementById('bParentName').value.trim();
+            const sClass = document.getElementById('bClass').value.trim();
+            const subject = document.getElementById('bSubject').value.trim();
+            const address = document.getElementById('bAddress').value.trim();
+            const phone = document.getElementById('bPhone').value.trim();
+            const days = document.getElementById('bDays').value.trim();
+
+            const newB = {
+                id: 'book-' + Date.now(),
+                teacherId: tutorId,
+                parentName: parentName,
+                parentPhone: phone,
+                parentEmail: currentUser ? currentUser.email : '',
+                studentClass: sClass,
+                subject: subject,
+                address: address,
+                prefDays: days,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            BOOKINGS.unshift(newB);
+            saveState();
+
+            closeBookingModal();
+            showToast(currentLang === 'fr' ? "Demande envoyée avec succès au professeur !" : "Request sent successfully to tutor!");
+
+            const tutor = TUTORS.find(tut => tut.id === tutorId);
+            if (tutor && tutor.phone) {
+                const waUrl = `https://wa.me/${tutor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Bonjour Prof. ${tutor.name}, je suis ${parentName}. Je viens de faire une demande de répétition à domicile R.A.D pour mon enfant en ${sClass} (${subject}) à ${address}.`)}`;
+                window.open(waUrl, '_blank');
+            }
+        }
+
+        // ================= ADMIN PIN MODAL & LOGIN =================
+        function openAdminPinModal() {
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('modalAdminPin').style.display = 'flex';
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('modalAdminPin').style.display = 'none';
+        }
+
+        function closeAdminPinOnBg(e) {
+            if (e.target.id === 'modalAdminPin') closeAdminPinModal();
+        }
+
+        function submitAdminPinForm(e) {
+            e.preventDefault();
+
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === '2026') {
+                isAdminLoggedIn = true;
+                closeAdminPinModal();
+                showToast(currentLang === 'fr' ? "Accès Administrateur Déverrouillé !" : "Admin Access Unlocked!");
+                document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+                document.getElementById('tab-admin').classList.add('active');
+                renderAdminTable();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showToast(currentLang === 'fr' ? "Code PIN Administrateur incorrect." : "Incorrect Admin PIN.");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchTab('home');
+            showToast(currentLang === 'fr' ? "Session Administrateur fermée." : "Admin session closed.");
+        }
+
+        function adminResetDatabase() {
+            if (confirm(currentLang === 'fr' ? "Voulez-vous vraiment effacer tous les enseignants et réinitialiser la base de données à zéro ?" : "Do you really want to reset the database and clear all records?")) {
+                TUTORS = [];
+                BOOKINGS = [];
+                USERS = [];
+                currentUser = null;
+                currentTutor = null;
+                saveState();
+                renderAdminTable();
+                renderTutorsDirectory();
+                updateTeacherDashboard();
+                showToast(currentLang === 'fr' ? "Base de données entièrement vidée et réinitialisée !" : "Database successfully wiped and reset!");
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            if (!tbody) return;
+
+            if (TUTORS.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:25px; color:var(--text-muted);">
+                            <i class="fa-solid fa-folder-open" style="font-size:1.8rem; margin-bottom:6px; display:block; color:var(--primary);"></i>
+                            ${currentLang === 'fr' ? 'Aucun enseignant dans la base de données. Tous les profils enregistrés apparaîtront ici.' : 'No tutors in database. New registered tutors will appear here.'}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = TUTORS.map(t => {
+                const isCert = t.status === 'certified';
+
+                return `
+                    <tr style="border-bottom:1px solid var(--border-light);">
+                        <td style="padding:8px 6px;">
+                            <img src="${t.photoUrl || 'icons/icon-192.png'}" style="width:38px; height:38px; border-radius:50%; object-fit:cover;" alt="Photo">
+                        </td>
+                        <td style="padding:8px 6px;">
+                            <strong style="color:white;">${t.name}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.72rem;">${t.phone}</span>
+                        </td>
+                        <td style="padding:8px 6px;">
+                            <span style="color:var(--gold-light); font-weight:700; font-size:0.75rem;">${t.diplomaTitle}</span>
+                        </td>
+                        <td style="padding:8px 6px;">
+                            <button onclick="inspectTutorDocs('${t.id}')" style="background:rgba(0,210,255,0.15); border:1px solid var(--primary); color:var(--primary); padding:3px 6px; border-radius:6px; font-size:0.70rem; cursor:pointer;">
+                                <i class="fa-solid fa-eye"></i> Pièces
+                            </button>
+                        </td>
+                        <td style="padding:8px 6px;">
+                            ${isCert ? `
+                                <span style="background:rgba(16,185,129,0.2); color:#6ee7b7; padding:2px 6px; border-radius:8px; font-weight:800; font-size:0.68rem;">
+                                    <i class="fa-solid fa-check"></i> Certifié
+                                </span>
+                            ` : `
+                                <span style="background:rgba(245,158,11,0.2); color:#fde047; padding:2px 6px; border-radius:8px; font-weight:800; font-size:0.68rem;">
+                                    <i class="fa-solid fa-hourglass"></i> En attente
+                                </span>
+                            `}
+                        </td>
+                        <td style="padding:8px 6px;">
+                            <div style="display:flex; gap:4px; align-items:center;">
+                                ${!isCert ? `
+                                    <button onclick="adminValidateTutor('${t.id}')" style="background:var(--green-gradient); color:#06122c; border:none; padding:4px 8px; border-radius:6px; font-weight:800; font-size:0.70rem; cursor:pointer;" title="Valider Badge">
+                                        <i class="fa-solid fa-shield-check"></i>
+                                    </button>
+                                ` : `
+                                    <button onclick="adminRevokeTutor('${t.id}')" style="background:rgba(245,158,11,0.2); border:1px solid var(--gold); color:var(--gold-light); padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Suspendre Badge">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                `}
+                                <button onclick="openAdminEditTutor('${t.id}')" style="background:rgba(0,210,255,0.2); border:1px solid var(--primary); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Modifier / Éditer">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button onclick="adminDeleteTutor('${t.id}')" style="background:rgba(239,68,68,0.2); border:1px solid var(--red); color:#fca5a5; padding:4px 8px; border-radius:6px; font-size:0.70rem; cursor:pointer;" title="Corbeille / Supprimer">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function adminValidateTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            t.status = 'certified';
+            t.badgeCode = 'CERT-RAD-2026-' + String(Math.floor(Math.random() * 900 + 100));
+
+            if (currentTutor && currentTutor.id === t.id) currentTutor = t;
+
+            saveState();
+            renderAdminTable();
+            renderTutorsDirectory();
+            updateTeacherDashboard();
+            showToast(`Badge accordé à ${t.name} !`);
+        }
+
+        function adminRevokeTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            t.status = 'pending';
+            t.badgeCode = null;
+
+            if (currentTutor && currentTutor.id === t.id) currentTutor = t;
+
+            saveState();
+            renderAdminTable();
+            renderTutorsDirectory();
+            updateTeacherDashboard();
+            showToast(`Badge suspendu pour ${t.name}.`);
+        }
+
+        function adminDeleteTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            if (confirm(`Voulez-vous vraiment supprimer définitivement le profil de "${t.name}" ?`)) {
+                TUTORS = TUTORS.filter(tut => tut.id !== id);
+                if (currentTutor && currentTutor.id === id) currentTutor = null;
+
+                saveState();
+                renderAdminTable();
+                renderTutorsDirectory();
+                updateTeacherDashboard();
+                showToast(`Profil de "${t.name}" supprimé.`);
+            }
+        }
+
+        function openAdminEditTutor(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            document.getElementById('editTutorId').value = t.id;
+            document.getElementById('editName').value = t.name || '';
+            document.getElementById('editPhone').value = t.phone || '';
+            document.getElementById('editRate').value = t.rate || '';
+            document.getElementById('editDiploma').value = t.diplomaTitle || '';
+            document.getElementById('editSubjects').value = (t.subjects || []).join(', ');
+            document.getElementById('editAreas').value = t.areas || '';
+
+            document.getElementById('modalAdminEdit').style.display = 'flex';
+        }
+
+        function closeAdminEdit() {
+            document.getElementById('modalAdminEdit').style.display = 'none';
+        }
+
+        function closeAdminEditOnBg(e) {
+            if (e.target.id === 'modalAdminEdit') closeAdminEdit();
+        }
+
+        function saveAdminEditTutor(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('editTutorId').value;
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            t.name = document.getElementById('editName').value.trim();
+            t.phone = document.getElementById('editPhone').value.trim();
+            t.rate = document.getElementById('editRate').value.trim();
+            t.diplomaTitle = document.getElementById('editDiploma').value.trim();
+            t.subjects = document.getElementById('editSubjects').value.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+            t.areas = document.getElementById('editAreas').value.trim();
+
+            if (currentTutor && currentTutor.id === t.id) currentTutor = t;
+
+            saveState();
+            closeAdminEdit();
+            renderAdminTable();
+            renderTutorsDirectory();
+            updateTeacherDashboard();
+            showToast("Modifications enregistrées avec succès !");
+        }
+
+        function inspectTutorDocs(id) {
+            const t = TUTORS.find(tut => tut.id === id);
+            if (!t) return;
+
+            document.getElementById('inspectTutorHeader').innerText = `${t.name} • ${t.diplomaTitle}`;
+            document.getElementById('inspectContentBox').innerHTML = `
+                <div style="margin-bottom:12px;">
+                    <h4 style="font-size:0.80rem; color:var(--gold-light); margin-bottom:3px;"><i class="fa-solid fa-id-card"></i> CNI / Récépissé :</h4>
+                    ${t.cniDocUrl ? `<img src="${t.cniDocUrl}" style="width:100%; max-height:150px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="CNI">` : `<p style="color:var(--text-muted); font-size:0.75rem;">Aucune CNI téléchargée</p>`}
+                </div>
+                <div style="margin-bottom:12px;">
+                    <h4 style="font-size:0.80rem; color:var(--green-light); margin-bottom:3px;"><i class="fa-solid fa-graduation-cap"></i> Diplôme Universitaire :</h4>
+                    ${t.diplomaDocUrl ? `<img src="${t.diplomaDocUrl}" style="width:100%; max-height:150px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:black;" alt="Diplôme">` : `<p style="color:var(--text-muted); font-size:0.75rem;">Aucun diplôme téléchargé</p>`}
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn-submit-certif" style="flex:1; justify-content:center; padding:10px; font-size:0.82rem;" onclick="adminValidateTutor('${t.id}'); closeInspector();">
+                        <i class="fa-solid fa-shield-check"></i> Valider & Accorder le Badge
+                    </button>
+                    <button onclick="closeInspector()" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-light); color:white; padding:8px 12px; border-radius:20px; font-size:0.75rem; cursor:pointer;">
+                        Fermer
+                    </button>
+                </div>
+            `;
+            document.getElementById('modalInspector').style.display = 'flex';
+        }
+
+        function closeInspector() {
+            document.getElementById('modalInspector').style.display = 'none';
+        }
+
+        function closeInspectorOnBg(e) {
+            if (e.target.id === 'modalInspector') closeInspector();
+        }
+
+        // ================= INITIALIZATION =================
+        setLanguage(currentLang);
+        renderTutorsDirectory();
+        updateTeacherDashboard();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                reg.update();
+            }).catch(e => console.log('SW error', e));
+        }
+    </script>
+</body>
+</html>
