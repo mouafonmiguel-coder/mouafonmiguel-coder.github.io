@@ -1,12 +1,12 @@
 {
-  "name": "REPET-PRO — Cours de Répétition & Enseignants Certifiés",
-  "short_name": "RepetPro",
+  "name": "R.A.D — Répétiteur à Domicile",
+  "short_name": "R.A.D",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0a192f",
-  "theme_color": "#0a192f",
+  "background_color": "#06122c",
+  "theme_color": "#06122c",
   "orientation": "portrait-primary",
-  "description": "Plateforme de mise en relation de cours de répétition à domicile avec certification et vérification rigoureuse des enseignants (CNI, Diplômes, Badge vérifié).",
+  "description": "Répétiteur à Domicile (R.A.D) — Plateforme de mise en relation de cours de répétition à domicile avec certification rigoureuse des enseignants (CNI, Diplômes, Badge vérifié).",
   "icons": [
     {
       "src": "./icons/icon-192.png",
