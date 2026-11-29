@@ -2453,52 +2453,125 @@
             }
         }
 
-        // Real-Time Cloud Database Synchronization (KVDB Global Cloud Storage)
+        // Real-Time Cloud Database Synchronization (Multi-User Safe & Auto-Merging)
         const CLOUD_DB_URL = "https://kvdb.io/P3tNgFR7SBnBPpV7rxQZzS/rosy_tabou_guestbook_live";
-        const CACHE_KEY = "rosy_live_guestbook_cache_v3";
+        const CACHE_KEY = "rosy_live_guestbook_cache_v5";
         let currentMessages = [];
 
-        // Purge old demo cache
-        try {
-            localStorage.removeItem("rosy_cloud_msgs_cache");
-            localStorage.removeItem("rosy_messages");
-        } catch (e) {}
+        // Permanent restored base messages to guarantee no historical message is lost
+        const INITIAL_SAVED_MESSAGES = [
+            {
+                id: "1795969202640",
+                name: "FÉLIX DAWAÏ",
+                message: "🎉 Joyeux anniversaire, Lydie ! 🎂\nEn ce jour spécial, je te souhaite une vie remplie de bonheur, de paix, de santé, de réussite et de belles opportunités. Que cette nouvelle année de ta vie t'ouvre des portes que tu n'imaginais même pas, qu'elle fasse naître de magnifiques projets et t'apporte la force de réaliser tes rêves.\nQue Dieu veille sur toi, guide tes pas et t'accorde bien au-delà de ce que tu espères. Profite pleinement de cette journée, car tu mérites de célébrer la vie avec joie et gratitude.\nJoyeux anniversaire et que le meilleur soit toujours devant toi ! 🎁🥳",
+                date: "29 novembre 2026",
+                likes: 1,
+                photos: [],
+                video: null
+            },
+            {
+                id: "1795968500000",
+                name: "Japhet Cabrel Assonna",
+                message: "• Joyeux anniversaire,merci d'être toujours là et de semer autant de bonheur autour de toi.\n• Que cette journée soit aussi lumineuse et douce que ton sourire. Bon anniversaire notre épouse. 🎂🎂🎂🍷🍾🍾",
+                date: "29 novembre 2026",
+                likes: 99,
+                photos: [],
+                video: null
+            },
+            {
+                id: "1795967194545",
+                name: "Stella ❤️",
+                message: "En ce jour très spécial je voudrais remercier l'Éternel tout puissant d'avoir mis sur mon chemin une  tata extraordinaire 🥺❤️,une belle âme toujours prête à aider les autres sans rien attendre en retour, une tata avec le cœur sur la main, la mère des enfants 😌\nUne femme qui m'inspire beaucoup de façon positive 😌 sur tout les aspects de la vie \nQue le très haut continue de te combler par ses grâces abondamment et de couvre de son précieux sang 🙏🏽🧎🏽\n\n   Heureux jour de naissance 🎂 Tata lydie❤️",
+                date: "29 novembre 2026",
+                likes: 1,
+                photos: [],
+                video: null
+            },
+            {
+                id: "1795966000000",
+                name: "James Dellano",
+                message: "Heureux Jour d'anniversaire à toi ma grande !\nJe te souhaite un chaleureux anniversaire à toi d'avance. Puisse tous tes vœux secrets se concrétiser 🎂🎉",
+                date: "29 novembre 2026",
+                likes: 1,
+                photos: [],
+                video: null
+            },
+            {
+                id: "1795231103433",
+                name: "Rosy Tabou🥰",
+                message: "HBD to me 🥰",
+                date: "21 novembre 2026",
+                likes: 5,
+                photos: ["photos/rosy_portrait_clean.jpg"],
+                video: null
+            }
+        ];
 
-        function cleanMessagesArray(arr) {
-            if (!Array.isArray(arr)) return [];
-            return arr.filter(m => m && m.id !== "1" && m.id !== "2" && m.name !== "Théa" && m.name !== "Famille & Proches");
+        function mergeMessageLists(...lists) {
+            const map = new Map();
+            INITIAL_SAVED_MESSAGES.forEach(m => map.set(m.id, m));
+
+            lists.forEach(list => {
+                if (Array.isArray(list)) {
+                    list.forEach(m => {
+                        if (m && m.id && m.name && m.message) {
+                            if (map.has(m.id)) {
+                                const existing = map.get(m.id);
+                                map.set(m.id, {
+                                    ...existing,
+                                    ...m,
+                                    likes: Math.max(existing.likes || 0, m.likes || 0),
+                                    photos: (m.photos && m.photos.length) ? m.photos : (existing.photos || []),
+                                    video: m.video || existing.video || null
+                                });
+                            } else {
+                                map.set(m.id, m);
+                            }
+                        }
+                    });
+                }
+            });
+
+            return Array.from(map.values()).sort((a, b) => {
+                const idA = Number(a.id) || 0;
+                const idB = Number(b.id) || 0;
+                return idB - idA;
+            });
         }
 
         async function fetchCloudMessages() {
+            let cloudList = [];
             try {
+                const url = CLOUD_DB_URL + "?t=" + Date.now();
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 2500);
-                const res = await fetch(CLOUD_DB_URL, { signal: controller.signal });
+                const timeoutId = setTimeout(() => controller.abort(), 7000);
+                const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
                 clearTimeout(timeoutId);
                 if (res.ok) {
                     const data = await res.json();
                     if (Array.isArray(data)) {
-                        currentMessages = cleanMessagesArray(data);
-                        try { localStorage.setItem(CACHE_KEY, JSON.stringify(currentMessages)); } catch(e){}
-                        renderMessages();
-                        return;
+                        cloudList = data;
                     }
                 }
             } catch (err) {
-                // Silently fallback to cached or clean state
+                console.warn("Live cloud fetch fallback:", err);
             }
 
+            let localList = [];
             try {
                 const cached = localStorage.getItem(CACHE_KEY);
-                currentMessages = cached ? cleanMessagesArray(JSON.parse(cached)) : [];
-            } catch (e) {
-                currentMessages = [];
-            }
+                if (cached) localList = JSON.parse(cached);
+            } catch (e) {}
+
+            currentMessages = mergeMessageLists(localList, cloudList);
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify(currentMessages));
+            } catch (e) {}
             renderMessages();
         }
 
         async function saveCloudMessages(msgs) {
-            currentMessages = cleanMessagesArray(msgs);
+            currentMessages = mergeMessageLists(msgs);
             try {
                 localStorage.setItem(CACHE_KEY, JSON.stringify(currentMessages));
             } catch (e) {}
@@ -2510,13 +2583,16 @@
                     body: JSON.stringify(currentMessages)
                 });
             } catch (err) {
-                console.log("Erreur de sauvegarde cloud:", err);
+                console.warn("Erreur de sauvegarde cloud:", err);
             }
         }
 
         function renderMessages() {
             const container = document.getElementById("messages-container");
             if (!container) return;
+
+            const countEl = document.getElementById("msg-count");
+            if (countEl) countEl.textContent = currentMessages.length;
 
             if (currentMessages.length === 0) {
                 container.innerHTML = `
@@ -2534,7 +2610,7 @@
                 if (m.photos && m.photos.length > 0) {
                     photosHtml = `<div class="msg-media-grid">` + 
                         m.photos.map(p => {
-                            const pSrc = typeof p === 'string' ? p : p.src;
+                            const pSrc = typeof p === 'string' ? p : (p.src || p);
                             return `<img src="${pSrc}" class="msg-media-img" alt="Photo jointe" onclick="openLightbox('${pSrc}')">`;
                         }).join("") + 
                     `</div>`;
@@ -2553,14 +2629,14 @@
                     <article class="message-card">
                         <div class="msg-header">
                             <div class="msg-author-wrap">
-                                <div class="msg-avatar">${m.name.charAt(0).toUpperCase()}</div>
+                                <div class="msg-avatar">${escapeHtml((m.name || "A").charAt(0).toUpperCase())}</div>
                                 <div>
                                     <div class="msg-author">${escapeHtml(m.name)}</div>
-                                    <div class="msg-date">${m.date}</div>
+                                    <div class="msg-date">${m.date || "29 novembre 2026"}</div>
                                 </div>
                             </div>
                         </div>
-                        <p class="msg-content">${escapeHtml(m.message)}</p>
+                        <p class="msg-content">${escapeHtml(m.message).replace(/\n/g, '<br>')}</p>
                         ${photosHtml}
                         ${videoHtml}
                         <div class="msg-footer">
@@ -2583,7 +2659,7 @@
             const submitBtn = document.getElementById("btn-submit-guestbook");
             const originalBtnText = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = "<span>⏳ ENVOI EN COURS...</span>";
+            submitBtn.innerHTML = "<span>⏳ ENVOI & SYNCHRONISATION...</span>";
 
             const now = new Date();
             const dateStr = now.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2594,12 +2670,43 @@
                 message: message,
                 date: dateStr,
                 likes: 1,
-                photos: [...attachedPhotos],
+                photos: attachedPhotos.map(p => typeof p === 'string' ? p : p.src),
                 video: attachedVideo
             };
 
-            const updatedMsgs = [newMsg, ...currentMessages];
-            await saveCloudMessages(updatedMsgs);
+            // 1. Immediately add to local state and update UI
+            currentMessages = mergeMessageLists(currentMessages, [newMsg]);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(currentMessages)); } catch(e){}
+            renderMessages();
+
+            // 2. Fetch fresh remote messages to prevent race-condition overwrite
+            let latestRemote = [];
+            try {
+                const res = await fetch(CLOUD_DB_URL + "?t=" + Date.now(), { cache: "no-store" });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) latestRemote = data;
+                }
+            } catch(err) {
+                console.warn("Pre-save fetch warning:", err);
+            }
+
+            // 3. Final unified merge
+            const finalMerged = mergeMessageLists(latestRemote, currentMessages, [newMsg]);
+            currentMessages = finalMerged;
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(finalMerged)); } catch(e){}
+            renderMessages();
+
+            // 4. Save to Cloud DB
+            try {
+                await fetch(CLOUD_DB_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(finalMerged)
+                });
+            } catch (err) {
+                console.error("Cloud sync error:", err);
+            }
 
             // Reset form
             document.getElementById("sender-name").value = "";
@@ -2613,11 +2720,11 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnText;
 
-            alert("✨ Merci infiniment ! Votre message et vos médias ont été enregistrés avec succès dans le Livre d'Or officiel de Rosy Tabou Love. 💖");
+            alert("✨ Merci infiniment " + name + " ! Votre message a été publié avec succès et est visible par tout le monde. 💖");
         }
 
         async function likeMessage(id) {
-            const updated = currentMessages.map(m => {
+            let updated = currentMessages.map(m => {
                 if (m.id === id) {
                     return { ...m, likes: (m.likes || 0) + 1 };
                 }
@@ -2627,6 +2734,7 @@
         }
 
         function escapeHtml(text) {
+            if (!text) return "";
             const div = document.createElement("div");
             div.textContent = text;
             return div.innerHTML;
@@ -2634,8 +2742,8 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             fetchCloudMessages();
-            // Polling automatique pour actualiser les nouveaux messages toutes les 15 secondes
-            setInterval(fetchCloudMessages, 15000);
+            // Polling automatique pour actualiser les nouveaux messages toutes les 6 secondes
+            setInterval(fetchCloudMessages, 6000);
 
             // Update live share URL text and link href
             try {
@@ -2647,7 +2755,7 @@
                 }
             } catch (e) {}
         });
-    </script>
+</script>
 
 <script>
 // File safety fallback: ensures images always display even if uploaded without photos/ folder
