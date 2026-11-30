@@ -2222,7 +2222,7 @@
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
-                        const maxDim = 1000;
+                        const maxDim = 320; // Lightweight thumbnail for fast cloud sync
                         let w = img.width;
                         let h = img.height;
                         if (w > maxDim || h > maxDim) {
@@ -2239,7 +2239,7 @@
                         canvas.height = h;
                         const ctx = canvas.getContext("2d");
                         ctx.drawImage(img, 0, 0, w, h);
-                        const compressedBase64 = canvas.toDataURL("image/jpeg", 0.82);
+                        const compressedBase64 = canvas.toDataURL("image/jpeg", 0.45);
                         
                         const approxSize = Math.round((compressedBase64.length * 3) / 4 / 1024);
                         attachedPhotos.push({
@@ -2455,7 +2455,9 @@
 
         // Real-Time Cloud Database Synchronization (Multi-User Safe & Auto-Merging)
         const CLOUD_DB_URL = "https://kvdb.io/P3tNgFR7SBnBPpV7rxQZzS/rosy_tabou_guestbook_live";
-        const CACHE_KEY = "rosy_live_guestbook_cache_v5";
+        const CLOUD_DB_BACKUP_URL = "https://kvdb.io/P3tNgFR7SBnBPpV7rxQZzS/rosy_messages";
+        const CACHE_KEY = "rosy_live_guestbook_cache_v6";
+        const OUTBOX_KEY = "rosy_pending_outbox_v6";
         let currentMessages = [];
 
         // Permanent restored base messages to guarantee no historical message is lost
@@ -2654,15 +2656,21 @@
             const name = document.getElementById("sender-name").value.trim();
             const message = document.getElementById("sender-message").value.trim();
 
-            if (!name || !message) return;
+            if (!name || !message) {
+                alert("Veuillez renseigner votre nom et votre message.");
+                return;
+            }
 
             const submitBtn = document.getElementById("btn-submit-guestbook");
             const originalBtnText = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = "<span>⏳ ENVOI & SYNCHRONISATION...</span>";
+            submitBtn.innerHTML = "<span>⏳ ENVOI EN COURS...</span>";
 
             const now = new Date();
             const dateStr = now.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            // Ensure attached photos are light strings
+            const cleanPhotos = attachedPhotos.map(p => typeof p === 'string' ? p : p.src).filter(Boolean);
 
             const newMsg = {
                 id: Date.now().toString(),
@@ -2670,45 +2678,22 @@
                 message: message,
                 date: dateStr,
                 likes: 1,
-                photos: attachedPhotos.map(p => typeof p === 'string' ? p : p.src),
-                video: attachedVideo
+                photos: cleanPhotos,
+                video: null
             };
 
-            // 1. Immediately add to local state and update UI
+            // 1. Instantly display in UI & cache locally
             currentMessages = mergeMessageLists(currentMessages, [newMsg]);
             try { localStorage.setItem(CACHE_KEY, JSON.stringify(currentMessages)); } catch(e){}
             renderMessages();
 
-            // 2. Fetch fresh remote messages to prevent race-condition overwrite
-            let latestRemote = [];
-            try {
-                const res = await fetch(CLOUD_DB_URL + "?t=" + Date.now(), { cache: "no-store" });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data)) latestRemote = data;
-                }
-            } catch(err) {
-                console.warn("Pre-save fetch warning:", err);
-            }
+            // 2. Add to persistent outbox queue
+            addToOutbox(newMsg);
 
-            // 3. Final unified merge
-            const finalMerged = mergeMessageLists(latestRemote, currentMessages, [newMsg]);
-            currentMessages = finalMerged;
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify(finalMerged)); } catch(e){}
-            renderMessages();
+            // 3. Trigger immediate cloud push with retry
+            await syncOutboxWithCloud();
 
-            // 4. Save to Cloud DB
-            try {
-                await fetch(CLOUD_DB_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(finalMerged)
-                });
-            } catch (err) {
-                console.error("Cloud sync error:", err);
-            }
-
-            // Reset form
+            // Reset form fields
             document.getElementById("sender-name").value = "";
             document.getElementById("sender-message").value = "";
             updateCharCounter(document.getElementById("sender-message"));
@@ -2720,7 +2705,99 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnText;
 
-            alert("✨ Merci infiniment " + name + " ! Votre message a été publié avec succès et est visible par tout le monde. 💖");
+            alert("✨ Merci infiniment " + name + " ! Votre message de vœux a été publié avec succès. 💖");
+        }
+
+        function addToOutbox(msg) {
+            try {
+                let outbox = [];
+                const raw = localStorage.getItem(OUTBOX_KEY);
+                if (raw) outbox = JSON.parse(raw);
+                if (!outbox.some(m => m.id === msg.id)) {
+                    outbox.push(msg);
+                }
+                localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox));
+            } catch(e) {}
+        }
+
+        function getOutbox() {
+            try {
+                const raw = localStorage.getItem(OUTBOX_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch(e) {
+                return [];
+            }
+        }
+
+        function clearOutboxItem(id) {
+            try {
+                let outbox = getOutbox().filter(m => m.id !== id);
+                localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox));
+            } catch(e) {}
+        }
+
+        async function syncOutboxWithCloud() {
+            const outbox = getOutbox();
+            
+            // 1. Fetch latest remote messages
+            let latestRemote = [];
+            try {
+                const res = await fetch(CLOUD_DB_URL + "?t=" + Date.now(), { cache: "no-store" });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) latestRemote = data;
+                }
+            } catch(err) {
+                console.warn("Outbox pre-fetch notice:", err);
+            }
+
+            // 2. Merge everything together
+            const finalMerged = mergeMessageLists(latestRemote, currentMessages, outbox);
+            currentMessages = finalMerged;
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(finalMerged)); } catch(e){}
+            renderMessages();
+
+            // 3. Prepare ultra-light payload (guard against KVDB payload limits)
+            const sanitizedList = finalMerged.map(m => ({
+                id: m.id,
+                name: m.name,
+                message: m.message,
+                date: m.date,
+                likes: m.likes || 1,
+                photos: (m.photos || []).filter(p => typeof p === 'string' && p.length < 35000),
+                video: null
+            }));
+
+            // 4. Send to Cloud DB
+            try {
+                const postRes = await fetch(CLOUD_DB_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(sanitizedList)
+                });
+                
+                if (postRes.ok) {
+                    // Successfully synced -> clear synced items from outbox
+                    outbox.forEach(m => clearOutboxItem(m.id));
+                    // Backup sync
+                    fetch(CLOUD_DB_BACKUP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(sanitizedList)
+                    }).catch(() => {});
+                } else if (postRes.status === 413) {
+                    // Payload too large -> strip photos completely and retry
+                    const stripped = sanitizedList.map(m => ({ ...m, photos: [] }));
+                    await fetch(CLOUD_DB_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(stripped)
+                    });
+                    outbox.forEach(m => clearOutboxItem(m.id));
+                }
+            } catch (err) {
+                console.warn("Cloud sync will retry shortly:", err);
+            }
         }
 
         async function likeMessage(id) {
@@ -2742,8 +2819,17 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             fetchCloudMessages();
-            // Polling automatique pour actualiser les nouveaux messages toutes les 6 secondes
-            setInterval(fetchCloudMessages, 6000);
+            // Flusher les messages en attente s'il y en a
+            if (typeof getOutbox === 'function' && getOutbox().length > 0) {
+                syncOutboxWithCloud();
+            }
+            // Polling automatique pour actualiser les nouveaux messages toutes les 5 secondes
+            setInterval(fetchCloudMessages, 5000);
+            setInterval(() => {
+                if (typeof getOutbox === 'function' && getOutbox().length > 0) {
+                    syncOutboxWithCloud();
+                }
+            }, 4000);
 
             // Update live share URL text and link href
             try {
