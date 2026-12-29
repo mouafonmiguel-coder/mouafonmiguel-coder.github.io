@@ -1354,11 +1354,6 @@
                     Mettre en Ligne ce Flux Vidéo &rarr;
                 </button>
             </div>
-
-            <!-- Alerte Communauté WhatsApp -->
-            <button onclick="sharePastorLiveAlertWa()" style="width:100%; background:#25D366; color:#070d1e; border:none; padding:11px; border-radius:10px; font-weight:900; font-size:0.82rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
-                <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> 📢 Alerter la communauté sur WhatsApp en 1 Clic
-            </button>
         </div>
 
         <!-- LIEN DISCRET DE CONNEXION PASTEUR POUR LE PASTEUR RAOUL (EN BAS) -->
@@ -1757,12 +1752,6 @@
                 if (loginPrompt) loginPrompt.style.display = 'block';
                 if (roleText) roleText.innerText = 'Fidèle & Intercesseur';
             }
-        }
-
-        function sharePastorLiveAlertWa() {
-            const appUrl = window.location.href;
-            const msg = encodeURIComponent("🕊️ MINISTÈRE LES VISIONNAIRES : Le Pasteur Raoul vient de lancer le Direct de Prière ! Rejoignez ici : " + appUrl);
-            window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
         }
 
         function loginPastor() {
