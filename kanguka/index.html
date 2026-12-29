@@ -1157,7 +1157,7 @@
                 <i class="fa-solid fa-tower-broadcast"></i>
             </div>
             <div>
-                <div style="font-weight:900; font-size:0.88rem; letter-spacing:0.3px;">🔴 LE PASTEUR EST EN DIRECT !</div>
+                <div style="font-weight:900; font-size:0.88rem; letter-spacing:0.3px;">🔴 PASTEUR RAOUL EST EN DIRECT !</div>
                 <div style="font-size:0.75rem; color:#fef08a;">Moment de Prière & Intercession — Cliquez pour rejoindre</div>
             </div>
         </div>
@@ -1259,10 +1259,10 @@
             <div class="live-video-screen" id="liveVideoContainer" style="position:relative;">
                 <div class="live-badge-overlay" id="liveScreenBadge">
                     <div class="live-dot" id="liveScreenDot"></div> 
-                    <span id="liveStatusText">EN DIRECT AVEC LE PASTEUR</span>
+                    <span id="liveStatusText">PASTEUR ACTUELLEMENT HORS-LIGNE</span>
                 </div>
 
-                <!-- BOUTON D'ARRÊT DIRECT SUR LA VIDÉO -->
+                <!-- BOUTON D'ARRÊT DIRECT SUR LA VIDÉO (POUR LE PASTEUR) -->
                 <button id="directVideoStopBtn" onclick="stopPastorPhoneCamera()" style="display:none; position:absolute; top:12px; right:12px; z-index:50; background:#ef4444; color:white; border:2px solid #ffffff; padding:8px 16px; border-radius:30px; font-weight:900; font-size:0.84rem; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.6);">
                     <i class="fa-solid fa-stop"></i> Arrêter le Direct
                 </button>
@@ -1283,7 +1283,7 @@
                     <div class="sacred-emblem-live" id="pastorAvatarLive">
                         <i class="fa-solid fa-dove"></i>
                     </div>
-                    <h3 style="font-size: 1.18rem; color: #ffffff; font-weight:900; margin-bottom:3px; letter-spacing:0.3px;" id="livePastorName">PASTEUR PAUL</h3>
+                    <h3 style="font-size: 1.18rem; color: #ffffff; font-weight:900; margin-bottom:3px; letter-spacing:0.3px;" id="livePastorName">PASTEUR RAOUL</h3>
                     <p style="font-size: 0.84rem; color: var(--gold-light); font-weight:600;" id="liveThemeText">Prière & Réveil Spirituel</p>
                 </div>
                 
@@ -1293,20 +1293,7 @@
             </div>
         </div>
 
-        <!-- BOUTONS OFFICIELS : LANCER LE DIRECT & ARRÊTER LE DIRECT (TOUJOURS VISIBLES & INTUITIFS) -->
-        <div style="margin: 12px 18px; display: flex; flex-direction: column; gap: 10px;">
-            <!-- BOUTON 1: LANCER LE LIVE (VISIBLE QUAND HORS-LIGNE) -->
-            <button id="btnMainStartLive" onclick="triggerStartLiveFromDirect()" style="width: 100%; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: white; border: 2px solid #fecaca; padding: 15px 20px; border-radius: 14px; font-weight: 900; font-size: 1.02rem; cursor: pointer; box-shadow: 0 4px 18px rgba(239,68,68,0.45); display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;">
-                <i class="fa-solid fa-tower-broadcast" style="font-size: 1.25rem;"></i> 🔴 LANCER LE DIRECT (ALLUMER LA CAMÉRA)
-            </button>
-
-            <!-- BOUTON 2: ARRÊTER LE LIVE (VISIBLE QUAND EN DIRECT) -->
-            <button id="btnMainStopLive" onclick="stopPastorPhoneCamera()" style="display: none; width: 100%; background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); color: white; border: 2px solid #ffffff; padding: 15px 20px; border-radius: 14px; font-weight: 900; font-size: 1.02rem; cursor: pointer; box-shadow: 0 4px 18px rgba(239,68,68,0.55); display: flex; align-items: center; justify-content: center; gap: 10px;">
-                <i class="fa-solid fa-circle-stop" style="font-size: 1.25rem;"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
-            </button>
-        </div>
-
-        <!-- ACTIONS DE PRIÈRE EN DIRECT AVEC LE PASTEUR -->
+        <!-- ACTIONS DE PRIÈRE EN DIRECT AVEC LE PASTEUR (VISIBLE POUR TOUS LES FIDÈLES) -->
         <div class="live-actions-card">
             <h3 style="font-size:0.95rem; color:var(--gold-light); display:flex; align-items:center; gap:8px;">
                 <i class="fa-solid fa-hands-praying"></i> PRIÈRE EN DIRECT
@@ -1319,24 +1306,34 @@
             </button>
         </div>
 
-        <!-- ESPACE RÉSERVÉ AU PASTEUR (INVISIBLE POUR LES FIDÈLES TANT QU'IL N'EST PAS CONNECTÉ) -->
-        <div class="pastor-admin-box" id="pastorAdminBox">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <strong style="color:var(--gold-light); font-size:0.95rem;">
-                    <i class="fa-solid fa-crown" style="color:var(--gold); margin-right:6px;"></i> 
-                    Studio de Diffusion du Pasteur
+        <!-- STUDIO DU PASTEUR RAOUL (VISIBLE UNIQUEMENT QUAND CONNECTÉ EN TANT QUE PASTEUR AVEC LE PIN) -->
+        <div class="pastor-admin-box" id="pastorAdminBox" style="display:none; background:linear-gradient(135deg, #0e1a38 0%, #081024 100%); border:2px solid var(--gold); border-radius:16px; margin:14px 18px; padding:16px; box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <strong style="color:var(--gold-light); font-size:1rem; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-crown" style="color:var(--gold);"></i> 
+                    Studio de Diffusion — Pasteur Raoul
                 </strong>
-                <button onclick="logoutPastor()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red-live); color:#fca5a5; padding:4px 10px; border-radius:20px; font-size:0.72rem; cursor:pointer;">
+                <button onclick="logoutPastor()" style="background:rgba(239, 68, 68, 0.2); border:1px solid var(--red-live); color:#fca5a5; padding:5px 12px; border-radius:20px; font-size:0.72rem; cursor:pointer; font-weight:700;">
                     Déconnexion
+                </button>
+            </div>
+
+            <!-- BOUTONS PRINCIPAUX DE DIFFUSION -->
+            <div style="margin-bottom:16px; display:flex; flex-direction:column; gap:10px;">
+                <button id="btnStartCam" onclick="startPastorPhoneCamera()" style="width:100%; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; padding:14px; border-radius:12px; font-weight:900; font-size:0.98rem; cursor:pointer; box-shadow:0 4px 15px rgba(239,68,68,0.4); display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fa-solid fa-tower-broadcast"></i> 🔴 LANCER LE DIRECT (ALLUMER MA CAMÉRA)
+                </button>
+                <button id="btnStopCam" onclick="stopPastorPhoneCamera()" style="display:none; width:100%; background:linear-gradient(135deg, #334155 0%, #1e293b 100%); color:#fca5a5; border:2px solid #ef4444; padding:14px; border-radius:12px; font-weight:900; font-size:0.98rem; cursor:pointer; display:none; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fa-solid fa-circle-stop" style="color:#ef4444;"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
                 </button>
             </div>
             
             <!-- Option 0: Programmer le Prochain Rendez-vous de Prière -->
-            <div style="background:rgba(212,175,55,0.1); border:1.5px solid var(--gold); padding:12px; border-radius:12px; margin-bottom:12px;">
-                <h5 style="color:var(--gold-light); font-size:0.86rem; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+            <div style="background:rgba(212,175,55,0.08); border:1px solid var(--gold); padding:12px; border-radius:12px; margin-bottom:12px;">
+                <h5 style="color:var(--gold-light); font-size:0.84rem; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
                     <i class="fa-solid fa-calendar-check" style="color:var(--gold);"></i> Fixer le Prochain Rendez-vous de Prière
                 </h5>
-                <p style="font-size:0.75rem; color:#cbd5e1; margin-bottom:8px;">
+                <p style="font-size:0.74rem; color:#cbd5e1; margin-bottom:8px;">
                     Indiquez le jour et l'heure du prochain direct (affiché aux fidèles quand vous êtes hors-ligne) :
                 </p>
                 <div style="display:flex; gap:8px; margin-bottom:6px;">
@@ -1345,58 +1342,33 @@
                         Enregistrer
                     </button>
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem;">
-                    <span id="currentSavedScheduleLabel" style="color:var(--blue-accent); font-weight:600;"></span>
-                    <button type="button" onclick="clearPastorSchedule()" style="background:none; border:none; color:#fca5a5; font-size:0.72rem; cursor:pointer; text-decoration:underline;">
-                        Effacer
-                    </button>
-                </div>
-            </div>
-
-            <!-- Option 1: Live Caméra Directe -->
-            <div style="background:rgba(255,255,255,0.06); padding:12px; border-radius:12px; margin-bottom:12px;">
-                <h5 style="color:var(--gold-light); font-size:0.84rem; margin-bottom:4px;">
-                    <i class="fa-solid fa-camera"></i> 1. Démarrer ma Caméra de Téléphone
-                </h5>
-                <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
-                    Allume votre caméra directement dans l'application pour prêcher aux fidèles :
-                </p>
-                <div style="display:flex; gap:8px;">
-                    <button onclick="startPastorPhoneCamera()" id="btnStartCam" style="flex:1; background:var(--red-live); color:white; border:none; padding:10px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;">
-                        Allumer ma Caméra & Prêcher
-                    </button>
-                    <button onclick="stopPastorPhoneCamera()" id="btnStopCam" style="background:#334155; color:white; border:none; padding:10px 14px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer; display:none;">
-                        Arrêter
-                    </button>
-                </div>
             </div>
 
             <!-- Option 2: Lien Externe (Facebook Live / YouTube) -->
-            <div style="background:rgba(255,255,255,0.06); padding:12px; border-radius:12px; margin-bottom:12px;">
+            <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border-light); padding:12px; border-radius:12px; margin-bottom:12px;">
                 <h5 style="color:var(--blue-accent); font-size:0.84rem; margin-bottom:4px;">
-                    <i class="fa-solid fa-link"></i> 2. Ou Diffuser un Lien Facebook / YouTube Live
+                    <i class="fa-solid fa-link"></i> Diffuser un Lien YouTube Live / Facebook
                 </h5>
-                <input type="text" id="liveStreamUrlInput" placeholder="Coller le lien de votre live..." style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:8px 12px; border-radius:8px; color:white; font-size:0.78rem; outline:none; margin-bottom:8px;">
-                <button onclick="applyCustomLiveStream()" style="width:100%; background:var(--gold); color:#070d1e; border:none; padding:8px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;">
+                <input type="text" id="liveStreamUrlInput" placeholder="Coller le lien de votre live YouTube..." style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--border-light); padding:8px 12px; border-radius:8px; color:white; font-size:0.78rem; outline:none; margin-bottom:8px;">
+                <button onclick="applyCustomLiveStream()" style="width:100%; background:var(--gold); color:#070d1e; border:none; padding:9px; border-radius:8px; font-weight:800; font-size:0.78rem; cursor:pointer;">
                     Mettre en Ligne ce Flux Vidéo &rarr;
                 </button>
             </div>
 
-            <!-- Option 3: Fidèles en Prière & Mains Posées en Direct -->
-            <div style="background:rgba(255,255,255,0.06); padding:12px; border-radius:12px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <h5 style="color:var(--gold-light); font-size:0.84rem; margin:0;">
-                        <i class="fa-solid fa-hands-praying" style="color:var(--gold);"></i> 3. Fidèles en Prière & Mains Levées
-                    </h5>
-                    <span id="pastorLivePrayerCount" style="font-size:0.75rem; background:var(--gold); color:#070d1e; padding:2px 8px; border-radius:12px; font-weight:800;">0</span>
-                </div>
-                <div id="pastorLivePrayerList" style="max-height:130px; overflow-y:auto; font-size:0.78rem;">
-                    <p style="color:var(--text-muted); font-size:0.75rem;">Les noms des fidèles qui posent la main ou demandent la prière s'afficheront ici en temps réel.</p>
-                </div>
-            </div>
+            <!-- Alerte Communauté WhatsApp -->
+            <button onclick="sharePastorLiveAlertWa()" style="width:100%; background:#25D366; color:#070d1e; border:none; padding:11px; border-radius:10px; font-weight:900; font-size:0.82rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> 📢 Alerter la communauté sur WhatsApp en 1 Clic
+            </button>
         </div>
 
-        <!-- CHAT LIVE RÉEL -->
+        <!-- LIEN DISCRET DE CONNEXION PASTEUR POUR LE PASTEUR RAOUL (EN BAS) -->
+        <div id="pastorLoginPromptCard" style="text-align:center; padding:12px 18px; margin-top:8px;">
+            <button onclick="promptPastorDirectLogin()" style="background:none; border:none; color:var(--text-muted); font-size:0.76rem; text-decoration:underline; cursor:pointer;">
+                <i class="fa-solid fa-lock" style="color:var(--gold);"></i> Vous êtes le Pasteur Raoul ? Connexion au Studio
+            </button>
+        </div>
+
+        <!-- CHAT LIVE RÉEL (POUR TOUS LES FIDÈLES) -->
         <div class="live-chat-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <h3 style="font-size:0.95rem; color:var(--gold-light);"><i class="fa-solid fa-comments"></i> Prières & Messages en Direct</h3>
@@ -1752,25 +1724,45 @@
             pendingModalAction = null;
         }
 
+        function promptPastorDirectLogin() {
+            showCustomPrompt("Connexion Studio Pasteur", "Entrez le Code PIN Pasteur (ex: 7777) :", (pin) => {
+                if (pin && (pin.trim() === '7777' || pin.trim() === '1234')) {
+                    isPastorLoggedIn = true;
+                    localStorage.setItem('kanguka_is_pastor_auth', JSON.stringify(true));
+                    checkPastorAuth();
+                    showToast("Bienvenue Pasteur Raoul ! Studio débloqué.");
+                } else {
+                    showCustomAlert("Accès Refusé", "Code PIN incorrect. Seul le Pasteur Raoul a accès aux commandes de diffusion.", '<i class="fa-solid fa-lock" style="color:var(--red-live);"></i>');
+                }
+            });
+        }
+
         function checkPastorAuth() {
             const adminBox = document.getElementById('pastorAdminBox');
             const pastorProfileBox = document.getElementById('pastorProfileBox');
             const pastorLoginSection = document.getElementById('pastorLoginSection');
+            const loginPrompt = document.getElementById('pastorLoginPromptCard');
             const roleText = document.getElementById('userProfileRole');
 
             if (isPastorLoggedIn) {
                 if (adminBox) adminBox.style.display = 'block';
                 if (pastorProfileBox) pastorProfileBox.style.display = 'block';
                 if (pastorLoginSection) pastorLoginSection.style.display = 'none';
-                if (roleText) roleText.innerHTML = '<span style="color:var(--gold-light);">Espace Pasteur (Connecté)</span>';
+                if (loginPrompt) loginPrompt.style.display = 'none';
+                if (roleText) roleText.innerHTML = '<span style="color:var(--gold-light);">Pasteur Raoul / Administrateur</span>';
             } else {
                 if (adminBox) adminBox.style.display = 'none';
                 if (pastorProfileBox) pastorProfileBox.style.display = 'none';
                 if (pastorLoginSection) pastorLoginSection.style.display = 'block';
-                if (roleText) roleText.innerText = 'Espace Fidèle & Disciple';
+                if (loginPrompt) loginPrompt.style.display = 'block';
+                if (roleText) roleText.innerText = 'Fidèle & Intercesseur';
             }
-            updateDailyEpisodeUI();
-            renderPastorConfidentialPrayers();
+        }
+
+        function sharePastorLiveAlertWa() {
+            const appUrl = window.location.href;
+            const msg = encodeURIComponent("🕊️ MINISTÈRE LES VISIONNAIRES : Le Pasteur Raoul vient de lancer le Direct de Prière ! Rejoignez ici : " + appUrl);
+            window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
         }
 
         function loginPastor() {
@@ -2778,7 +2770,7 @@
 
             // Update Names in Profile & Live
             if (isPastorLoggedIn) {
-                const pastorName = savedName ? (savedName.toLowerCase().startsWith('pasteur') ? savedName : 'Pasteur ' + savedName) : 'Pasteur Paul';
+                const pastorName = savedName ? (savedName.toLowerCase().startsWith('pasteur') ? savedName : 'Pasteur ' + savedName) : 'Pasteur Raoul';
                 if (nameDisplay) nameDisplay.innerHTML = `<span style="color:var(--gold-light);">${pastorName}</span>`;
                 if (roleDisplay) roleDisplay.innerText = "Ministère & Prédication de Réveil";
                 if (livePastorName) livePastorName.innerText = pastorName.toUpperCase();
@@ -2939,7 +2931,7 @@
 
         function getOfficialPastorName() {
             const saved = localStorage.getItem('kanguka_pastor_name') || localStorage.getItem('kanguka_user_name');
-            if (!saved) return 'PASTEUR PAUL';
+            if (!saved) return 'PASTEUR RAOUL';
             return saved.toLowerCase().startsWith('pasteur') ? saved.toUpperCase() : 'PASTEUR ' + saved.toUpperCase();
         }
 
