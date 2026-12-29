@@ -1238,6 +1238,10 @@
     <main id="tab-live" class="tab-view">
         <!-- LIVE STREAM SCREEN -->
         <div class="live-stream-box" id="mainLiveBox">
+            <!-- BOUTON D'ARRÊT RAPIDE DU DIRECT (VISIBLE DES QUE LA CAMERA EST ALLUMÉE) -->
+            <button id="floatingStopCamBtn" onclick="stopPastorPhoneCamera()" style="display:none; width:100%; margin-bottom:12px; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; padding:12px 18px; border-radius:12px; font-weight:900; font-size:0.95rem; cursor:pointer; box-shadow:0 4px 18px rgba(239,68,68,0.5); text-align:center; animation:pulse 2s infinite;">
+                <i class="fa-solid fa-stop"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
+            </button>
             <div class="live-video-screen" id="liveVideoContainer">
                 <div class="live-badge-overlay" id="liveScreenBadge">
                     <div class="live-dot" id="liveScreenDot"></div> 
@@ -1858,6 +1862,8 @@
                 document.getElementById('defaultPastorAvatarBox').style.display = 'none';
                 document.getElementById('btnStartCam').style.display = 'none';
                 document.getElementById('btnStopCam').style.display = 'block';
+                const floatBtn = document.getElementById('floatingStopCamBtn');
+                if (floatBtn) floatBtn.style.display = 'block';
 
                 setLiveState(true);
                 showToast("Votre Caméra est En Direct !");
@@ -1876,6 +1882,8 @@
             document.getElementById('defaultPastorAvatarBox').style.display = 'block';
             document.getElementById('btnStartCam').style.display = 'block';
             document.getElementById('btnStopCam').style.display = 'none';
+            const floatBtn = document.getElementById('floatingStopCamBtn');
+            if (floatBtn) floatBtn.style.display = 'none';
 
             setLiveState(false);
             showToast("Live caméra arrêté.");
