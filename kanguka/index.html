@@ -1784,6 +1784,8 @@
             const mainStart = document.getElementById('btnMainStartLive');
             const mainStop = document.getElementById('btnMainStopLive');
             const directBtn = document.getElementById('directVideoStopBtn');
+            const btnStartCam = document.getElementById('btnStartCam');
+            const btnStopCam = document.getElementById('btnStopCam');
 
             if (isPastorLive) {
                 if (topBadge) topBadge.classList.remove('offline');
@@ -1803,9 +1805,11 @@
 
                 if (mainStart) mainStart.style.display = 'none';
                 if (mainStop) mainStop.style.display = 'flex';
-                if (directBtn && cameraStream) directBtn.style.display = 'block';
+                if (directBtn) directBtn.style.display = cameraStream ? 'block' : 'none';
+                if (btnStartCam) btnStartCam.style.display = 'none';
+                if (btnStopCam) btnStopCam.style.display = 'block';
 
-                if (liveEmbedUrl) {
+                if (liveEmbedUrl && !cameraStream) {
                     if (frameBox) frameBox.style.display = 'block';
                     if (iframe) iframe.src = liveEmbedUrl;
                 } else {
@@ -1828,12 +1832,14 @@
                 
                 const savedSchedule = localStorage.getItem('kanguka_pastor_schedule');
                 if (themeText) {
-                    themeText.innerText = savedSchedule ? 'Prochain direct : ' + savedSchedule : 'En attente de programmation par le Pasteur';
+                    themeText.innerText = savedSchedule ? 'Prochain direct : ' + savedSchedule : 'Prière & Intercession en Direct';
                 }
 
                 if (mainStart) mainStart.style.display = 'flex';
                 if (mainStop) mainStop.style.display = 'none';
                 if (directBtn) directBtn.style.display = 'none';
+                if (btnStartCam) btnStartCam.style.display = 'block';
+                if (btnStopCam) btnStopCam.style.display = 'none';
 
                 if (frameBox) frameBox.style.display = 'none';
                 if (iframe) iframe.src = '';
@@ -1845,6 +1851,95 @@
             localStorage.setItem('kanguka_is_live', JSON.stringify(isPastorLive));
             updateLiveUI();
             showToast(state ? "Le Pasteur est maintenant EN DIRECT !" : "Le direct a été clôturé.");
+        }
+
+        // ================= LIVE STREAM & CAMERA CONTROLS =================
+        function triggerStartLiveFromDirect() {
+            startPastorPhoneCamera();
+        }
+
+        async function startPastorPhoneCamera() {
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showCustomAlert("Non Supporté", "Votre navigateur ne supporte pas l'accès direct à la caméra. Utilisez Google Chrome ou Safari.", '<i class="fa-solid fa-triangle-exclamation" style="color:var(--red-live);"></i>');
+                    return;
+                }
+
+                showToast("Ouverture de la caméra...");
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: true
+                });
+
+                const videoEl = document.getElementById('nativePastorVideo');
+                if (videoEl) {
+                    videoEl.srcObject = cameraStream;
+                    videoEl.style.display = 'block';
+                    try {
+                        await videoEl.play();
+                    } catch(e) {}
+                }
+
+                const avatarBox = document.getElementById('defaultPastorAvatarBox');
+                if (avatarBox) avatarBox.style.display = 'none';
+
+                isPastorLive = true;
+                localStorage.setItem('kanguka_is_live', JSON.stringify(true));
+                updateLiveUI();
+                showToast("🔴 VOUS ÊTES EN DIRECT ! Caméra allumée.");
+            } catch (err) {
+                console.error("Erreur camera:", err);
+                // Fallback video-only if mic blocked
+                try {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: 'user' },
+                        audio: false
+                    });
+                    const videoEl = document.getElementById('nativePastorVideo');
+                    if (videoEl) {
+                        videoEl.srcObject = cameraStream;
+                        videoEl.style.display = 'block';
+                        videoEl.play();
+                    }
+                    const avatarBox = document.getElementById('defaultPastorAvatarBox');
+                    if (avatarBox) avatarBox.style.display = 'none';
+
+                    isPastorLive = true;
+                    localStorage.setItem('kanguka_is_live', JSON.stringify(true));
+                    updateLiveUI();
+                    showToast("🔴 EN DIRECT (Caméra allumée sans micro).");
+                } catch(err2) {
+                    showCustomAlert("Autorisation Caméra", "Veuillez autoriser l'accès à votre Caméra et Micro dans les paramètres de votre navigateur pour prêcher en direct.", '<i class="fa-solid fa-camera" style="color:var(--gold);"></i>');
+                }
+            }
+        }
+
+        function stopPastorPhoneCamera() {
+            if (cameraStream) {
+                try {
+                    cameraStream.getTracks().forEach(t => t.stop());
+                } catch(e){}
+                cameraStream = null;
+            }
+
+            const videoEl = document.getElementById('nativePastorVideo');
+            if (videoEl) {
+                if (videoEl.srcObject) {
+                    try {
+                        videoEl.srcObject.getTracks().forEach(t => t.stop());
+                    } catch(e){}
+                    videoEl.srcObject = null;
+                }
+                videoEl.style.display = 'none';
+            }
+
+            const avatarBox = document.getElementById('defaultPastorAvatarBox');
+            if (avatarBox) avatarBox.style.display = 'block';
+
+            isPastorLive = false;
+            localStorage.setItem('kanguka_is_live', JSON.stringify(false));
+            updateLiveUI();
+            showToast("🛑 Direct arrêté et caméra coupée.");
         }
 
         function applyCustomLiveStream() {
