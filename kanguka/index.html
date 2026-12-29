@@ -1238,15 +1238,16 @@
     <main id="tab-live" class="tab-view">
         <!-- LIVE STREAM SCREEN -->
         <div class="live-stream-box" id="mainLiveBox">
-            <!-- BOUTON D'ARRÊT RAPIDE DU DIRECT (VISIBLE DES QUE LA CAMERA EST ALLUMÉE) -->
-            <button id="floatingStopCamBtn" onclick="stopPastorPhoneCamera()" style="display:none; width:100%; margin-bottom:12px; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; padding:12px 18px; border-radius:12px; font-weight:900; font-size:0.95rem; cursor:pointer; box-shadow:0 4px 18px rgba(239,68,68,0.5); text-align:center; animation:pulse 2s infinite;">
-                <i class="fa-solid fa-stop"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
-            </button>
-            <div class="live-video-screen" id="liveVideoContainer">
+            <div class="live-video-screen" id="liveVideoContainer" style="position:relative;">
                 <div class="live-badge-overlay" id="liveScreenBadge">
                     <div class="live-dot" id="liveScreenDot"></div> 
                     <span id="liveStatusText">EN DIRECT AVEC LE PASTEUR</span>
                 </div>
+
+                <!-- BOUTON D'ARRÊT DIRECT SUR LA VIDÉO -->
+                <button id="directVideoStopBtn" onclick="stopPastorPhoneCamera()" style="display:none; position:absolute; top:12px; right:12px; z-index:50; background:#ef4444; color:white; border:2px solid #ffffff; padding:8px 16px; border-radius:30px; font-weight:900; font-size:0.84rem; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.6);">
+                    <i class="fa-solid fa-stop"></i> Arrêter le Direct
+                </button>
                 
                 <!-- Native Camera Stream for Pastor -->
                 <video id="nativePastorVideo" autoplay playsinline muted></video>
@@ -1263,6 +1264,13 @@
                 <div id="liveStreamFrameBox" style="display:none; width:100%; margin-top:10px;">
                     <iframe id="liveIframe" width="100%" height="200" style="border-radius:12px; border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
+            </div>
+
+            <!-- GRAND BOUTON ROUGE TRÈS VISIBLE QUAND LE DIRECT EST EN COURS -->
+            <div id="liveActiveControlsBar" style="display:none; margin-top:12px;">
+                <button onclick="stopPastorPhoneCamera()" style="width:100%; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; padding:14px; border-radius:14px; font-weight:900; font-size:0.95rem; cursor:pointer; box-shadow:0 4px 18px rgba(239,68,68,0.5); display:flex; align-items:center; justify-content:center; gap:10px;">
+                    <i class="fa-solid fa-circle-stop" style="font-size:1.2rem;"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
+                </button>
             </div>
         </div>
 
@@ -1860,10 +1868,18 @@
                 videoEl.srcObject = cameraStream;
                 videoEl.style.display = 'block';
                 document.getElementById('defaultPastorAvatarBox').style.display = 'none';
-                document.getElementById('btnStartCam').style.display = 'none';
-                document.getElementById('btnStopCam').style.display = 'block';
-                const floatBtn = document.getElementById('floatingStopCamBtn');
-                if (floatBtn) floatBtn.style.display = 'block';
+                
+                const btnStart = document.getElementById('btnStartCam');
+                if (btnStart) btnStart.style.display = 'none';
+                
+                const btnStop = document.getElementById('btnStopCam');
+                if (btnStop) btnStop.style.display = 'block';
+
+                const directBtn = document.getElementById('directVideoStopBtn');
+                if (directBtn) directBtn.style.display = 'block';
+
+                const activeBar = document.getElementById('liveActiveControlsBar');
+                if (activeBar) activeBar.style.display = 'block';
 
                 setLiveState(true);
                 showToast("Votre Caméra est En Direct !");
@@ -1874,9 +1890,39 @@
 
         function stopPastorPhoneCamera() {
             if (cameraStream) {
-                cameraStream.getTracks().forEach(t => t.stop());
+                try {
+                    cameraStream.getTracks().forEach(t => t.stop());
+                } catch(e){}
                 cameraStream = null;
             }
+            const videoEl = document.getElementById('nativePastorVideo');
+            if (videoEl) {
+                if (videoEl.srcObject) {
+                    try {
+                        videoEl.srcObject.getTracks().forEach(t => t.stop());
+                    } catch(e){}
+                    videoEl.srcObject = null;
+                }
+                videoEl.style.display = 'none';
+            }
+            const avatarBox = document.getElementById('defaultPastorAvatarBox');
+            if (avatarBox) avatarBox.style.display = 'block';
+
+            const btnStart = document.getElementById('btnStartCam');
+            if (btnStart) btnStart.style.display = 'block';
+
+            const btnStop = document.getElementById('btnStopCam');
+            if (btnStop) btnStop.style.display = 'none';
+
+            const directBtn = document.getElementById('directVideoStopBtn');
+            if (directBtn) directBtn.style.display = 'none';
+
+            const activeBar = document.getElementById('liveActiveControlsBar');
+            if (activeBar) activeBar.style.display = 'none';
+
+            setLiveState(false);
+            showToast("Caméra et direct arrêtés.");
+        }
             const videoEl = document.getElementById('nativePastorVideo');
             videoEl.style.display = 'none';
             document.getElementById('defaultPastorAvatarBox').style.display = 'block';
