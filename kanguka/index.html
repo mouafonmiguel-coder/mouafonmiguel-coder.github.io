@@ -1106,6 +1106,7 @@
             text-align: center;
         }
     </style>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
 
@@ -1266,16 +1267,24 @@
                     <i class="fa-solid fa-stop"></i> Arrêter le Direct
                 </button>
                 
-                <!-- Native Camera Stream for Pastor -->
-                <video id="nativePastorVideo" autoplay playsinline muted></video>
+                <!-- Native Camera Stream for Pastor (Local Preview) -->
+                <video id="nativePastorVideo" autoplay playsinline muted style="width:100%; border-radius:12px; display:none; object-fit:cover; border:1px solid var(--gold);"></video>
 
-                <!-- Official Holy Spirit Dove Emblem (Clean & Sacred - No Fake Stock Photo) -->
+                <!-- Remote Live Stream for Faithfuls on other phones (Live Audio & Video) -->
+                <video id="faithfulLiveVideo" autoplay playsinline controls style="width:100%; border-radius:12px; display:none; object-fit:cover; border:1px solid var(--gold);"></video>
+
+                <!-- Unmute prompt banner if browser blocks audio autoplay -->
+                <div id="unmuteAudioBanner" onclick="unmuteFaithfulLiveAudio()" style="display:none; position:absolute; bottom:12px; left:12px; right:12px; background:linear-gradient(135deg, rgba(15,28,63,0.95), rgba(7,13,30,0.95)); border:1.5px solid var(--gold); border-radius:10px; padding:10px 14px; text-align:center; color:var(--gold-light); font-weight:800; font-size:0.82rem; cursor:pointer; z-index:40; box-shadow:0 4px 15px rgba(0,0,0,0.7);">
+                    <i class="fa-solid fa-volume-high" style="color:var(--gold);"></i> 🔊 Cliquez ici pour écouter la voix du Pasteur en direct !
+                </div>
+
+                <!-- Official Holy Spirit Dove Emblem / Pastor Avatar -->
                 <div id="defaultPastorAvatarBox">
                     <div class="sacred-emblem-live" id="pastorAvatarLive">
                         <i class="fa-solid fa-dove"></i>
                     </div>
-                    <h3 style="font-size: 1.15rem; color: #ffffff; font-weight:800; margin-bottom:2px;" id="livePastorName">MINISTÈRE DE RÉVEIL & PRIÈRE</h3>
-                    <p style="font-size: 0.82rem; color: var(--gold-light); font-weight:600;" id="liveThemeText">Prière & Intercession en Direct</p>
+                    <h3 style="font-size: 1.18rem; color: #ffffff; font-weight:900; margin-bottom:3px; letter-spacing:0.3px;" id="livePastorName">PASTEUR PAUL</h3>
+                    <p style="font-size: 0.84rem; color: var(--gold-light); font-weight:600;" id="liveThemeText">Prière & Réveil Spirituel</p>
                 </div>
                 
                 <div id="liveStreamFrameBox" style="display:none; width:100%; margin-top:10px;">
@@ -1902,9 +1911,10 @@
 
                 isPastorLive = true;
                 localStorage.setItem('kanguka_is_live', JSON.stringify(true));
+                initPastorWebRTCBroadcaster(cameraStream);
                 updateLiveUI();
                 publishCloudLiveState(true);
-                showToast("🔴 VOUS ÊTES EN DIRECT ! Tous les fidèles sont alertés.");
+                showToast("🔴 VOUS ÊTES EN DIRECT ! Voix et vidéo transmises à tous les fidèles.");
             } catch (err) {
                 console.error("Erreur camera:", err);
                 // Fallback video-only if mic blocked
@@ -1953,6 +1963,12 @@
 
             const avatarBox = document.getElementById('defaultPastorAvatarBox');
             if (avatarBox) avatarBox.style.display = 'block';
+
+            if (pastorPeer) {
+                try { pastorPeer.destroy(); } catch(e){}
+                pastorPeer = null;
+            }
+            disconnectFaithfulLiveView();
 
             isPastorLive = false;
             localStorage.setItem('kanguka_is_live', JSON.stringify(false));
@@ -2915,7 +2931,142 @@
             }
         }
 
-                // ================= CLOUD REALTIME SYNC (NTFY / SSE & POLLING) =================
+                        // ================= WEBRTC LIVE BROADCAST & CLOUD SYNC =================
+        const WEBRTC_ROOM_ID = 'visionnaires_pastor_broadcast_cameroon_2026';
+        let pastorPeer = null;
+        let faithfulPeer = null;
+        let activeFaithfulCall = null;
+
+        function getOfficialPastorName() {
+            const saved = localStorage.getItem('kanguka_pastor_name') || localStorage.getItem('kanguka_user_name');
+            if (!saved) return 'PASTEUR PAUL';
+            return saved.toLowerCase().startsWith('pasteur') ? saved.toUpperCase() : 'PASTEUR ' + saved.toUpperCase();
+        }
+
+        function unmuteFaithfulLiveAudio() {
+            const remoteVid = document.getElementById('faithfulLiveVideo');
+            if (remoteVid) {
+                remoteVid.muted = false;
+                remoteVid.play().catch(() => {});
+            }
+            const banner = document.getElementById('unmuteAudioBanner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // START WEBRTC BROADCASTER (ON PASTOR PHONE)
+        function initPastorWebRTCBroadcaster(stream) {
+            try {
+                if (!window.Peer) return;
+                if (pastorPeer) {
+                    try { pastorPeer.destroy(); } catch(e){}
+                }
+
+                pastorPeer = new Peer(WEBRTC_ROOM_ID, { debug: 1 });
+
+                pastorPeer.on('open', (id) => {
+                    console.log('✅ Pastor WebRTC Broadcaster actif sur la Room :', id);
+                });
+
+                pastorPeer.on('call', (call) => {
+                    console.log('📞 Un fidèle se connecte au direct audio/vidéo !');
+                    call.answer(stream); // Send Pastor's camera + microphone stream to faithful
+                });
+
+                pastorPeer.on('error', (err) => {
+                    if (err.type === 'unavailable-id') {
+                        console.warn('Room ID déjà ouvert (reconnexion pastor peer)...');
+                    }
+                });
+            } catch(e) {
+                console.warn('WebRTC Pastor Error:', e);
+            }
+        }
+
+        // CONNECT FAITHFUL TO PASTOR LIVE STREAM (ON FAITHFUL PHONES)
+        function connectFaithfulToPastorLive() {
+            try {
+                if (!window.Peer || !isPastorLive) return;
+                if (cameraStream) return; // Pastor shouldn't connect to himself as faithful
+
+                const remoteVid = document.getElementById('faithfulLiveVideo');
+                const avatarBox = document.getElementById('defaultPastorAvatarBox');
+                const unmuteBanner = document.getElementById('unmuteAudioBanner');
+
+                if (faithfulPeer) {
+                    try { faithfulPeer.destroy(); } catch(e){}
+                }
+
+                const faithfulId = 'faithful_' + Math.random().toString(36).substr(2, 8);
+                faithfulPeer = new Peer(faithfulId, { debug: 1 });
+
+                faithfulPeer.on('open', () => {
+                    // Create dummy audio canvas stream to initiate call
+                    let dummyStream = null;
+                    try {
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        const dest = ctx.createMediaStreamDestination();
+                        dummyStream = dest.stream;
+                    } catch(e) {
+                        dummyStream = new MediaStream();
+                    }
+
+                    activeFaithfulCall = faithfulPeer.call(WEBRTC_ROOM_ID, dummyStream);
+
+                    activeFaithfulCall.on('stream', (remoteStream) => {
+                        console.log('🎉 Flux Audio/Vidéo du Pasteur reçu en direct !');
+                        if (remoteVid) {
+                            remoteVid.srcObject = remoteStream;
+                            remoteVid.style.display = 'block';
+                            remoteVid.muted = false;
+                            
+                            const playPromise = remoteVid.play();
+                            if (playPromise !== undefined) {
+                                playPromise.catch(() => {
+                                    // Autoplay blocked by browser -> show unmute banner
+                                    remoteVid.muted = true;
+                                    remoteVid.play().catch(() => {});
+                                    if (unmuteBanner) unmuteBanner.style.display = 'block';
+                                });
+                            }
+                        }
+                        if (avatarBox) avatarBox.style.display = 'none';
+                    });
+
+                    activeFaithfulCall.on('close', () => {
+                        disconnectFaithfulLiveView();
+                    });
+                });
+
+                faithfulPeer.on('error', (err) => {
+                    console.log('Faithful WebRTC info:', err.type);
+                });
+            } catch(e) {
+                console.warn('Faithful connect error:', e);
+            }
+        }
+
+        function disconnectFaithfulLiveView() {
+            const remoteVid = document.getElementById('faithfulLiveVideo');
+            if (remoteVid) {
+                if (remoteVid.srcObject) {
+                    try { remoteVid.srcObject.getTracks().forEach(t => t.stop()); } catch(e){}
+                    remoteVid.srcObject = null;
+                }
+                remoteVid.style.display = 'none';
+            }
+            const avatarBox = document.getElementById('defaultPastorAvatarBox');
+            if (avatarBox) avatarBox.style.display = 'block';
+            const unmuteBanner = document.getElementById('unmuteAudioBanner');
+            if (unmuteBanner) unmuteBanner.style.display = 'none';
+
+            if (faithfulPeer) {
+                try { faithfulPeer.destroy(); } catch(e){}
+                faithfulPeer = null;
+            }
+        }
+
+
+        // ================= CLOUD REALTIME SYNC (NTFY / SSE & POLLING) =================
         const CLOUD_LIVE_STATE_TOPIC = 'visionnaires_live_state_2026';
         const CLOUD_LIVE_CHAT_TOPIC = 'visionnaires_live_chat_2026';
         let cloudStateEventSource = null;
@@ -2942,7 +3093,7 @@
             try {
                 const payload = {
                     isLive: liveStatus,
-                    pastorName: localStorage.getItem('kanguka_pastor_name') || 'Pasteur Paul',
+                    pastorName: getOfficialPastorName(),
                     theme: 'Prière Prophétique & Réveil Spirituel',
                     streamUrl: streamUrl || '',
                     timestamp: Date.now()
@@ -2982,6 +3133,16 @@
             isPastorLive = newIsLive;
             localStorage.setItem('kanguka_is_live', JSON.stringify(isPastorLive));
 
+            // Sync Pastor Name & Theme to ALL phones
+            if (stateData.pastorName) {
+                const nameEl = document.getElementById('livePastorName');
+                if (nameEl) nameEl.innerText = stateData.pastorName;
+            }
+            if (stateData.theme) {
+                const themeEl = document.getElementById('liveThemeText');
+                if (themeEl) themeEl.innerText = stateData.theme;
+            }
+
             if (stateData.streamUrl) {
                 liveEmbedUrl = stateData.streamUrl;
                 localStorage.setItem('kanguka_live_url', liveEmbedUrl);
@@ -2999,10 +3160,15 @@
                 }
                 if (!prevIsLive) {
                     playLiveChimeSound();
-                    showToast("🕊️ LE PASTEUR VIENT DE LANCER LE DIRECT !");
+                    showToast("🕊️ " + (stateData.pastorName || 'LE PASTEUR') + " EST EN DIRECT !");
+                }
+                // Connect faithful device to pastor audio/video stream
+                if (!cameraStream) {
+                    connectFaithfulToPastorLive();
                 }
             } else {
                 if (banner) banner.style.display = 'none';
+                disconnectFaithfulLiveView();
             }
         }
 
