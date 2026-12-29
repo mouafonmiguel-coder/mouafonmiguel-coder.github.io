@@ -1265,13 +1265,19 @@
                     <iframe id="liveIframe" width="100%" height="200" style="border-radius:12px; border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             </div>
+        </div>
 
-            <!-- GRAND BOUTON ROUGE TRÈS VISIBLE QUAND LE DIRECT EST EN COURS -->
-            <div id="liveActiveControlsBar" style="display:none; margin-top:12px;">
-                <button onclick="stopPastorPhoneCamera()" style="width:100%; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; padding:14px; border-radius:14px; font-weight:900; font-size:0.95rem; cursor:pointer; box-shadow:0 4px 18px rgba(239,68,68,0.5); display:flex; align-items:center; justify-content:center; gap:10px;">
-                    <i class="fa-solid fa-circle-stop" style="font-size:1.2rem;"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
-                </button>
-            </div>
+        <!-- BOUTONS OFFICIELS : LANCER LE DIRECT & ARRÊTER LE DIRECT (TOUJOURS VISIBLES & INTUITIFS) -->
+        <div style="margin: 12px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <!-- BOUTON 1: LANCER LE LIVE (VISIBLE QUAND HORS-LIGNE) -->
+            <button id="btnMainStartLive" onclick="triggerStartLiveFromDirect()" style="width: 100%; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: white; border: 2px solid #fecaca; padding: 15px 20px; border-radius: 14px; font-weight: 900; font-size: 1.02rem; cursor: pointer; box-shadow: 0 4px 18px rgba(239,68,68,0.45); display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;">
+                <i class="fa-solid fa-tower-broadcast" style="font-size: 1.25rem;"></i> 🔴 LANCER LE DIRECT (ALLUMER LA CAMÉRA)
+            </button>
+
+            <!-- BOUTON 2: ARRÊTER LE LIVE (VISIBLE QUAND EN DIRECT) -->
+            <button id="btnMainStopLive" onclick="stopPastorPhoneCamera()" style="display: none; width: 100%; background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); color: white; border: 2px solid #ffffff; padding: 15px 20px; border-radius: 14px; font-weight: 900; font-size: 1.02rem; cursor: pointer; box-shadow: 0 4px 18px rgba(239,68,68,0.55); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <i class="fa-solid fa-circle-stop" style="font-size: 1.25rem;"></i> 🛑 ARRÊTER LE DIRECT & COUPER LA CAMÉRA
+            </button>
         </div>
 
         <!-- ACTIONS DE PRIÈRE EN DIRECT AVEC LE PASTEUR -->
@@ -1775,153 +1781,63 @@
             const themeText = document.getElementById('liveThemeText');
             const frameBox = document.getElementById('liveStreamFrameBox');
             const iframe = document.getElementById('liveIframe');
+            const mainStart = document.getElementById('btnMainStartLive');
+            const mainStop = document.getElementById('btnMainStopLive');
+            const directBtn = document.getElementById('directVideoStopBtn');
 
             if (isPastorLive) {
-                topBadge.classList.remove('offline');
-                topDot.classList.remove('offline');
-                topText.innerText = 'DIRECT';
-                bottomBadge.classList.remove('offline');
-                bottomBadge.innerText = 'LIVE';
-                bottomIcon.style.color = 'var(--red-live)';
-                mainBox.classList.remove('offline');
-                screenBadge.classList.remove('offline');
-                screenDot.classList.remove('offline');
-                statusText.innerText = 'EN DIRECT AVEC LE PASTEUR';
-                avatar.classList.remove('offline');
-                themeText.innerText = 'Prière Prophétique & Délivrance en Direct';
+                if (topBadge) topBadge.classList.remove('offline');
+                if (topDot) topDot.classList.remove('offline');
+                if (topText) topText.innerText = 'DIRECT';
+                if (bottomBadge) {
+                    bottomBadge.classList.remove('offline');
+                    bottomBadge.innerText = 'LIVE';
+                }
+                if (bottomIcon) bottomIcon.style.color = 'var(--red-live)';
+                if (mainBox) mainBox.classList.remove('offline');
+                if (screenBadge) screenBadge.classList.remove('offline');
+                if (screenDot) screenDot.classList.remove('offline');
+                if (statusText) statusText.innerText = 'EN DIRECT AVEC LE PASTEUR';
+                if (avatar) avatar.classList.remove('offline');
+                if (themeText) themeText.innerText = 'Prière Prophétique & Délivrance en Direct';
+
+                if (mainStart) mainStart.style.display = 'none';
+                if (mainStop) mainStop.style.display = 'flex';
+                if (directBtn && cameraStream) directBtn.style.display = 'block';
 
                 if (liveEmbedUrl) {
-                    frameBox.style.display = 'block';
-                    iframe.src = liveEmbedUrl;
+                    if (frameBox) frameBox.style.display = 'block';
+                    if (iframe) iframe.src = liveEmbedUrl;
                 } else {
-                    frameBox.style.display = 'none';
+                    if (frameBox) frameBox.style.display = 'none';
                 }
             } else {
-                topBadge.classList.add('offline');
-                topDot.classList.add('offline');
-                topText.innerText = 'HORS-LIGNE';
-                bottomBadge.classList.add('offline');
-                bottomBadge.innerText = 'OFF';
-                bottomIcon.style.color = '#94a3b8';
-                mainBox.classList.add('offline');
-                screenBadge.classList.add('offline');
-                screenDot.classList.add('offline');
-                statusText.innerText = 'PASTEUR ACTUELLEMENT HORS-LIGNE';
-                avatar.classList.add('offline');
-                const schedule = localStorage.getItem('kanguka_pastor_schedule') || '';
-                if (schedule) {
-                    themeText.innerText = `Prochain rendez-vous de prière : ${schedule}`;
-                } else {
-                    themeText.innerText = 'En attente de programmation par le Pasteur';
+                if (topBadge) topBadge.classList.add('offline');
+                if (topDot) topDot.classList.add('offline');
+                if (topText) topText.innerText = 'HORS-LIGNE';
+                if (bottomBadge) {
+                    bottomBadge.classList.add('offline');
+                    bottomBadge.innerText = 'OFF';
                 }
-                frameBox.style.display = 'none';
-            }
-        }
-
-        // PROGRAMMATION DU PROCHAIN RENDEZ-VOUS DE PRIÈRE PAR LE PASTEUR
-        let pastorSchedule = localStorage.getItem('kanguka_pastor_schedule') || '';
-
-        function savePastorSchedule() {
-            const input = document.getElementById('pastorScheduleInput');
-            const val = input ? input.value.trim() : '';
-            if (!val) {
-                showCustomAlert("Rendez-vous", "Veuillez préciser le jour et l'heure (ex: Dimanche 06h00 ou Mercredi 19h30).");
-                return;
-            }
-            pastorSchedule = val;
-            localStorage.setItem('kanguka_pastor_schedule', pastorSchedule);
-            updateLiveUI();
-            updatePastorScheduleUI();
-            showToast("Prochain rendez-vous de prière enregistré avec succès !");
-        }
-
-        function clearPastorSchedule() {
-            pastorSchedule = '';
-            localStorage.removeItem('kanguka_pastor_schedule');
-            const input = document.getElementById('pastorScheduleInput');
-            if (input) input.value = '';
-            updateLiveUI();
-            updatePastorScheduleUI();
-            showToast("Programmation du rendez-vous effacée.");
-        }
-
-        function updatePastorScheduleUI() {
-            const input = document.getElementById('pastorScheduleInput');
-            const label = document.getElementById('currentSavedScheduleLabel');
-            if (input && pastorSchedule) {
-                input.value = pastorSchedule;
-            }
-            if (label) {
-                label.innerText = pastorSchedule ? `Programmé : ${pastorSchedule}` : 'Aucun rendez-vous fixé.';
-            }
-        }
-
-        // START PASTOR PHONE CAMERA
-        async function startPastorPhoneCamera() {
-            try {
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'user' },
-                    audio: true
-                });
-
-                const videoEl = document.getElementById('nativePastorVideo');
-                videoEl.srcObject = cameraStream;
-                videoEl.style.display = 'block';
-                document.getElementById('defaultPastorAvatarBox').style.display = 'none';
+                if (bottomIcon) bottomIcon.style.color = 'var(--text-muted)';
+                if (mainBox) mainBox.classList.add('offline');
+                if (screenBadge) screenBadge.classList.add('offline');
+                if (screenDot) screenDot.classList.add('offline');
+                if (statusText) statusText.innerText = 'PASTEUR ACTUELLEMENT HORS-LIGNE';
+                if (avatar) avatar.classList.add('offline');
                 
-                const btnStart = document.getElementById('btnStartCam');
-                if (btnStart) btnStart.style.display = 'none';
-                
-                const btnStop = document.getElementById('btnStopCam');
-                if (btnStop) btnStop.style.display = 'block';
-
-                const directBtn = document.getElementById('directVideoStopBtn');
-                if (directBtn) directBtn.style.display = 'block';
-
-                const activeBar = document.getElementById('liveActiveControlsBar');
-                if (activeBar) activeBar.style.display = 'block';
-
-                setLiveState(true);
-                showToast("Votre Caméra est En Direct !");
-            } catch (err) {
-                showCustomAlert("Autorisation Caméra", "Veuillez autoriser l'accès à la caméra et au micro sur votre téléphone.");
-            }
-        }
-
-        function stopPastorPhoneCamera() {
-            if (cameraStream) {
-                try {
-                    cameraStream.getTracks().forEach(t => t.stop());
-                } catch(e){}
-                cameraStream = null;
-            }
-            const videoEl = document.getElementById('nativePastorVideo');
-            if (videoEl) {
-                if (videoEl.srcObject) {
-                    try {
-                        videoEl.srcObject.getTracks().forEach(t => t.stop());
-                    } catch(e){}
-                    videoEl.srcObject = null;
+                const savedSchedule = localStorage.getItem('kanguka_pastor_schedule');
+                if (themeText) {
+                    themeText.innerText = savedSchedule ? 'Prochain direct : ' + savedSchedule : 'En attente de programmation par le Pasteur';
                 }
-                videoEl.style.display = 'none';
+
+                if (mainStart) mainStart.style.display = 'flex';
+                if (mainStop) mainStop.style.display = 'none';
+                if (directBtn) directBtn.style.display = 'none';
+
+                if (frameBox) frameBox.style.display = 'none';
+                if (iframe) iframe.src = '';
             }
-            const avatarBox = document.getElementById('defaultPastorAvatarBox');
-            if (avatarBox) avatarBox.style.display = 'block';
-
-            const btnStart = document.getElementById('btnStartCam');
-            if (btnStart) btnStart.style.display = 'block';
-
-            const btnStop = document.getElementById('btnStopCam');
-            if (btnStop) btnStop.style.display = 'none';
-
-            const directBtn = document.getElementById('directVideoStopBtn');
-            if (directBtn) directBtn.style.display = 'none';
-
-            const activeBar = document.getElementById('liveActiveControlsBar');
-            if (activeBar) activeBar.style.display = 'none';
-
-            setLiveState(false);
-            showToast("Caméra et direct arrêtés.");
         }
 
         function setLiveState(state) {
