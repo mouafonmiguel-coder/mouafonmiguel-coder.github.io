@@ -1149,6 +1149,23 @@
         </div>
     </header>
 
+    <!-- FLOATING CLOUD LIVE NOTIFICATION BANNER (SURGIT INSTANTANÉMENT QUAND LE PASTEUR LANCE LE DIRECT) -->
+    <div id="cloudLiveAlertBanner" onclick="switchTab('live')" style="display:none; position:fixed; top:62px; left:12px; right:12px; z-index:9999; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:white; border:2px solid #fecaca; border-radius:14px; padding:12px 16px; box-shadow:0 8px 30px rgba(239,68,68,0.6); cursor:pointer; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:white; color:#b91c1c; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;">
+                <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+            <div>
+                <div style="font-weight:900; font-size:0.88rem; letter-spacing:0.3px;">🔴 LE PASTEUR EST EN DIRECT !</div>
+                <div style="font-size:0.75rem; color:#fef08a;">Moment de Prière & Intercession — Cliquez pour rejoindre</div>
+            </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.25); border-radius:20px; padding:6px 14px; font-weight:800; font-size:0.75rem; white-space:nowrap; flex-shrink:0;">
+            Rejoindre &rarr;
+        </div>
+    </div>
+
+
     <!-- HIDDEN FILE INPUT TO LOAD REAL MP3 FROM PHONE -->
     <input type="file" id="realMp3FileInput" accept="audio/*" style="display:none;" onchange="handleMp3Upload(event)">
 
@@ -1886,7 +1903,8 @@
                 isPastorLive = true;
                 localStorage.setItem('kanguka_is_live', JSON.stringify(true));
                 updateLiveUI();
-                showToast("🔴 VOUS ÊTES EN DIRECT ! Caméra allumée.");
+                publishCloudLiveState(true);
+                showToast("🔴 VOUS ÊTES EN DIRECT ! Tous les fidèles sont alertés.");
             } catch (err) {
                 console.error("Erreur camera:", err);
                 // Fallback video-only if mic blocked
@@ -1939,7 +1957,8 @@
             isPastorLive = false;
             localStorage.setItem('kanguka_is_live', JSON.stringify(false));
             updateLiveUI();
-            showToast("🛑 Direct arrêté et caméra coupée.");
+            publishCloudLiveState(false);
+            showToast("🛑 Direct arrêté et clôturé pour tous les fidèles.");
         }
 
         function applyCustomLiveStream() {
@@ -1956,7 +1975,8 @@
             liveEmbedUrl = embedUrl;
             localStorage.setItem('kanguka_live_url', liveEmbedUrl);
             setLiveState(true);
-            showToast("Flux vidéo mis en ligne avec succès !");
+            publishCloudLiveState(true, embedUrl);
+            showToast("Flux vidéo diffusé à tous les fidèles dans le Cloud !");
         }
 
         function saveState() {
@@ -1995,6 +2015,11 @@
 
             if (targetTab) targetTab.classList.add('active');
             if (targetNav) targetNav.classList.add('active');
+
+            if (tabId === 'live') {
+                const banner = document.getElementById('cloudLiveAlertBanner');
+                if (banner) banner.style.display = 'none';
+            }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2890,7 +2915,180 @@
             }
         }
 
+                // ================= CLOUD REALTIME SYNC (NTFY / SSE & POLLING) =================
+        const CLOUD_LIVE_STATE_TOPIC = 'visionnaires_live_state_2026';
+        const CLOUD_LIVE_CHAT_TOPIC = 'visionnaires_live_chat_2026';
+        let cloudStateEventSource = null;
+        let cloudChatEventSource = null;
+
+        function playLiveChimeSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25); // A5
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+            } catch(e){}
+        }
+
+        async function publishCloudLiveState(liveStatus, streamUrl = '') {
+            try {
+                const payload = {
+                    isLive: liveStatus,
+                    pastorName: localStorage.getItem('kanguka_pastor_name') || 'Pasteur Paul',
+                    theme: 'Prière Prophétique & Réveil Spirituel',
+                    streamUrl: streamUrl || '',
+                    timestamp: Date.now()
+                };
+                await fetch('https://ntfy.sh/' + CLOUD_LIVE_STATE_TOPIC, {
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: { 'Title': liveStatus ? 'LIVE EN COURS' : 'LIVE TERMINE' }
+                });
+                console.log('✅ Cloud Live State synchronisé :', liveStatus);
+            } catch(e) {
+                console.warn('Erreur publish cloud state:', e);
+            }
+        }
+
+        async function publishCloudChatMessage(type, author, text) {
+            try {
+                const payload = {
+                    type: type,
+                    author: author,
+                    text: text,
+                    time: new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date()),
+                    timestamp: Date.now()
+                };
+                await fetch('https://ntfy.sh/' + CLOUD_LIVE_CHAT_TOPIC, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+            } catch(e){}
+        }
+
+        function handleIncomingCloudLiveState(stateData) {
+            if (!stateData) return;
+            const newIsLive = !!stateData.isLive;
+            const prevIsLive = isPastorLive;
+
+            isPastorLive = newIsLive;
+            localStorage.setItem('kanguka_is_live', JSON.stringify(isPastorLive));
+
+            if (stateData.streamUrl) {
+                liveEmbedUrl = stateData.streamUrl;
+                localStorage.setItem('kanguka_live_url', liveEmbedUrl);
+            }
+
+            updateLiveUI();
+
+            const banner = document.getElementById('cloudLiveAlertBanner');
+            const activeTab = document.querySelector('.tab-view.active');
+            const isViewingLive = activeTab && activeTab.id === 'tab-live';
+
+            if (isPastorLive) {
+                if (!isViewingLive && banner) {
+                    banner.style.display = 'flex';
+                }
+                if (!prevIsLive) {
+                    playLiveChimeSound();
+                    showToast("🕊️ LE PASTEUR VIENT DE LANCER LE DIRECT !");
+                }
+            } else {
+                if (banner) banner.style.display = 'none';
+            }
+        }
+
+        function handleIncomingCloudChatMessage(msgData) {
+            if (!msgData || !msgData.text) return;
+            const chatBox = document.getElementById('liveChatMessages');
+            if (!chatBox) return;
+
+            // Check if already in chat (prevent duplicates)
+            const msgId = 'msg-' + msgData.timestamp + '-' + msgData.author;
+            if (document.getElementById(msgId)) return;
+
+            const bubble = document.createElement('div');
+            bubble.id = msgId;
+            bubble.className = msgData.type === 'PRAYER' ? 'chat-bubble prayer-req' : 'chat-bubble';
+            bubble.innerHTML = `<strong>${msgData.author}</strong> : ${msgData.text} <span class="time">${msgData.time || ''}</span>`;
+            chatBox.appendChild(bubble);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function initCloudRealtimeSync() {
+            // 1. Initial State Fetch from Cloud
+            fetch('https://ntfy.sh/' + CLOUD_LIVE_STATE_TOPIC + '/json?poll=1&since=12h')
+                .then(r => r.text())
+                .then(textData => {
+                    const lines = textData.trim().split('\n').filter(Boolean);
+                    if (lines.length > 0) {
+                        try {
+                            const lastEntry = JSON.parse(lines[lines.length - 1]);
+                            if (lastEntry && lastEntry.message) {
+                                const parsed = JSON.parse(lastEntry.message);
+                                handleIncomingCloudLiveState(parsed);
+                            }
+                        } catch(e){}
+                    }
+                }).catch(() => {});
+
+            // 2. Realtime SSE Connection for Live State
+            try {
+                if (window.EventSource) {
+                    cloudStateEventSource = new EventSource('https://ntfy.sh/' + CLOUD_LIVE_STATE_TOPIC + '/sse');
+                    cloudStateEventSource.onmessage = (e) => {
+                        try {
+                            const eventData = JSON.parse(e.data);
+                            if (eventData && eventData.message) {
+                                const parsed = JSON.parse(eventData.message);
+                                handleIncomingCloudLiveState(parsed);
+                            }
+                        } catch(err){}
+                    };
+
+                    cloudChatEventSource = new EventSource('https://ntfy.sh/' + CLOUD_LIVE_CHAT_TOPIC + '/sse');
+                    cloudChatEventSource.onmessage = (e) => {
+                        try {
+                            const eventData = JSON.parse(e.data);
+                            if (eventData && eventData.message) {
+                                const parsed = JSON.parse(eventData.message);
+                                handleIncomingCloudChatMessage(parsed);
+                            }
+                        } catch(err){}
+                    };
+                }
+            } catch(e){}
+
+            // 3. Fallback Polling every 6 seconds
+            setInterval(() => {
+                fetch('https://ntfy.sh/' + CLOUD_LIVE_STATE_TOPIC + '/json?poll=1&since=10m')
+                    .then(r => r.text())
+                    .then(textData => {
+                        const lines = textData.trim().split('\n').filter(Boolean);
+                        if (lines.length > 0) {
+                            try {
+                                const lastEntry = JSON.parse(lines[lines.length - 1]);
+                                if (lastEntry && lastEntry.message) {
+                                    const parsed = JSON.parse(lastEntry.message);
+                                    handleIncomingCloudLiveState(parsed);
+                                }
+                            } catch(e){}
+                        }
+                    }).catch(() => {});
+            }, 6000);
+        }
+
+
         // INITIALIZE
+        initCloudRealtimeSync();
         const savedUserName = localStorage.getItem('kanguka_user_name') || '';
         if (savedUserName) {
             syncAuthorInputs(savedUserName);
