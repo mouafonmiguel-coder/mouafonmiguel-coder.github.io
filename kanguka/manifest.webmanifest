@@ -1,11 +1,11 @@
 {
-  "name": "KANGUKA — Réveil Spirituel Quotidien",
-  "short_name": "Kanguka",
+  "name": "LES VISIONNAIRES — Réveil Spirituel & Prière",
+  "short_name": "Visionnaires",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#070d1e",
   "theme_color": "#0a192f",
-  "description": "Émissions quotidiennes, enseignements, prières et témoignages de réveil spirituel.",
+  "description": "Émissions quotidiennes, enseignements, prières et témoignages - Les Visionnaires.",
   "icons": [
     {
       "src": "./icon-192.png",
