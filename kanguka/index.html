@@ -1923,17 +1923,6 @@
             setLiveState(false);
             showToast("Caméra et direct arrêtés.");
         }
-            const videoEl = document.getElementById('nativePastorVideo');
-            videoEl.style.display = 'none';
-            document.getElementById('defaultPastorAvatarBox').style.display = 'block';
-            document.getElementById('btnStartCam').style.display = 'block';
-            document.getElementById('btnStopCam').style.display = 'none';
-            const floatBtn = document.getElementById('floatingStopCamBtn');
-            if (floatBtn) floatBtn.style.display = 'none';
-
-            setLiveState(false);
-            showToast("Live caméra arrêté.");
-        }
 
         function setLiveState(state) {
             isPastorLive = state;
